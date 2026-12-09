@@ -728,208 +728,106 @@ body{background:var(--bg);color:var(--text)}
 @media(max-width:760px){.tools-page-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:9px}.tools-page-nav a{flex:0 0 auto}}
 
 
-/* EXACT DOOMSDAY DARK-GREEN THEME — matched to user reference */
-:root{
-  --bg:#020a05;
-  --ink:#e8f5ec;
-  --green:#159447;
-  --leaf:#66e58a;
-  --soft:#0b2412;
-  --sun:#102b18;
-  --text:#b9cdbf;
-  --line:#21472b;
-  --forest:#06170b;
-  --forest-2:#0a2411;
-  --lime:#65e887;
-  --white:#0a170d;
-  color-scheme:dark;
-}
-html{background:#020a05!important}
-body{
-  background:#020a05!important;
-  color:#b9cdbf!important;
-}
-body>.wrap:first-child{
-  background:rgba(2,10,5,.97)!important;
-  border-bottom:1px solid #174326!important;
-  box-shadow:0 7px 24px rgba(0,0,0,.26)!important;
-}
-body>.wrap:first-child header{background:transparent!important}
-.logo,nav a{color:#e2f2e7!important}
-nav a:hover{color:#6ee88e!important}
-.gemini-header-brand{
-  background:#071a0c!important;
-  border:1px solid #28683a!important;
-  box-shadow:0 0 18px rgba(43,190,91,.12)!important;
-}
-.gemini-header-copy strong{color:#e7f7eb!important}
-.gemini-header-copy small{color:#79df94!important}
-.lang select{
-  color:#e3f2e7!important;
-  background-color:#07180c!important;
-  border-color:#285837!important;
-}
-.auth .btn-login,.userbox .btn-login{
-  background:#07180c!important;color:#e4f3e8!important;
-  border:1px solid #347449!important;
-}
-.btn-account{
-  background:#0b2412!important;color:#e9f8ed!important;
-  border:1px solid #35794b!important;
-}
-.view,.view>div,.view .wrap,#view-home,#view-tools,#tools{
-  background:transparent!important;
-  color:#b9cdbf!important;
-}
-.hero{background:transparent!important}
-.hero h1,.hub h1,.sec h2,.sec h3,.view h2,.view h3{
-  color:#e8f5ec!important;
-}
-.sub,.lead,.fine,.sec p,.card p,.sc p{
-  color:#b3c8b9!important;
-}
-.badge{
-  color:#baf5c9!important;
-  background:#0b2a15!important;
-  border:1px solid #28683a!important;
-}
-.chip{
-  color:#d7eadd!important;
-  background:#07190c!important;
-  border-color:#245333!important;
-}
-.chip svg{stroke:#5ce080!important}
-.cta a{border-radius:999px!important}
-.cta .primary,.go,.gemini-scan-button{
-  background:linear-gradient(110deg,#13a34a 0%,#20c45b 100%)!important;
-  color:#031207!important;
-  border:1px solid #54e47b!important;
-  box-shadow:0 0 0 1px rgba(83,229,125,.16),0 7px 24px rgba(16,163,74,.2)!important;
-}
-.cta .primary:hover,.go:hover,.gemini-scan-button:hover{
-  background:linear-gradient(110deg,#19b653,#2bd56b)!important;
-  color:#021006!important;
-}
-.cta .secondary,.ex{
-  background:#06170a!important;
-  color:#9aefb0!important;
-  border:1px solid #347449!important;
-}
-.cta .secondary:hover,.ex:hover{background:#0b2813!important}
-.squiggle path{stroke:#62e487!important}
-.scam-showcase{
-  background:#06180b!important;
-  color:#e8f5ec!important;
-  border-top:1px solid #174326!important;
-  border-bottom:1px solid #174326!important;
-}
-.scam-showcase h2,.scam-card h3{color:#e8f5ec!important}
-.scam-card p,.scam-scroll-hint{color:#b9cdbf!important}
-.scam-card-visual{background:#0b2111!important;border:1px solid #21472b!important}
-.tools-page-nav{
-  background:#06150a!important;
-  border:1px solid #21472b!important;
-  box-shadow:0 8px 26px rgba(0,0,0,.22)!important;
-}
-.tools-page-nav a{
-  background:#0a1d0e!important;
-  color:#cfe4d4!important;
-  border-color:#1e472b!important;
-}
-.tools-page-nav a:hover{
-  background:#10321a!important;border-color:#3d8955!important;
-}
-.tools-page-nav a.is-active{
-  background:#159447!important;border-color:#4bdb73!important;color:#041309!important;
-}
-.panel,.card,.res,.tool-workspace .panel,.hero-art-card,
-.sc,#advanced-protection .feature-card,#scanner .sc,
-.gemini-mini-window,.gemini-loading-card,.review-panel,
-.defence-stat,.workspace-output,.workspace-item,.feature-note,
-.result-review-cta,.review-activity-list,.review-queue{
-  background:#07170b!important;
-  color:#c0d2c5!important;
-  border-color:#21472b!important;
-  box-shadow:0 8px 24px rgba(0,0,0,.2)!important;
-}
-.card h3,.panel label,.panel h3,.sc h3,
-#advanced-protection .feature-card h3,
-.hero-art-header strong,.hero-art-footer strong,
-.gemini-mini-name,.gemini-mini-window .gemini-loading-title,
-.gemini-loading-title,.result-review-cta strong{
-  color:#e5f3e9!important;
-}
-.panel p,.card p,.sc p,#advanced-protection .feature-card p,
-.hero-art-header small,.hero-art-footer small,
-.gemini-mini-window .gemini-loading-sub,.gemini-loading-sub,
-.result-review-cta p,.fine{
-  color:#adc4b4!important;
-}
-.panel input[type=text],.panel textarea,#incidentDate,#incidentAmount,
-#incidentRef,#incidentPlatform,#complaintDraft,#incidentDescription,
-.panel select,.panel input:not([type=file]){
-  background:#020d06!important;color:#e4f2e8!important;
-  border:1px solid #2a5737!important;
-}
-.panel input::placeholder,.panel textarea::placeholder{
-  color:#789281!important;
-}
-.panel input[type=file]{
-  background:#06150a!important;color:#c0d4c5!important;
-  border:1px dashed #347449!important;
-}
-.panel input[type=checkbox],.checklist input,.quiz-question input{
-  accent-color:#30c765!important;
-}
-.res.safe{background:#071b0e!important;border-color:#25965a!important}
-.res.care{background:#1b1708!important;border-color:#b9852e!important}
-.res.bad{background:#200d0d!important;border-color:#b84b4b!important}
-.res h3,.res .adv{color:#e5f3e9!important}
-.meter{background:#183622!important}
-.safe .dot,.safe .meter i{background:#2ac46a!important}
-.gemini-privacy,.gemini-model-badge{
-  background:#0a2010!important;color:#c4d9ca!important;
-  border:1px solid #285c37!important;
-}
-.gemini-model-badge strong,.gemini-result-label{color:#82efa0!important}
-.gemini-model-badge>span:last-child,.gemini-mini-version{color:#a6c5ae!important}
-.gemini-loading-card{
-  background:linear-gradient(130deg,#07170b,#0b2111 65%,#102b18)!important;
-  border:1px solid #28603a!important;
-}
-.gemini-loading-title{color:#e8f5ec!important}
-.gemini-loading-sub,.gemini-loading-file{color:#a9c5b0!important}
-.gemini-spinner{
-  border-color:#1b3d26!important;
-  border-top-color:#27c45f!important;
-  border-right-color:#8bf0a4!important;
-}
-.gemini-mini-header{background:#0a2010!important;border-color:#21472b!important}
-.gemini-mini-logo{background:#10321a!important}
-.gemini-mini-window .scan-stage-list span{
-  color:#b4cbb9!important;background:#0b2111!important;border-color:#21472b!important;
-}
-.gemini-mini-window .scan-stage-list span.is-current{
-  color:#9cf0b2!important;background:#10351b!important;border-color:#347449!important;
-}
-.gemini-mini-window .scan-stage-list span.is-done{
-  color:#9cf0b2!important;background:#0c2c17!important;border-color:#28683a!important;
-}
-.scan-progress-track,.gemini-mini-window .scan-progress-track{background:#1a3923!important}
-.scan-progress-track i{background:linear-gradient(90deg,#159447,#70ea91,#159447)!important}
-.tab{background:#07170b!important;color:#d3e7d8!important;border-color:#285637!important}
-.tab.on{background:#159447!important;color:#041309!important;border-color:#42d56e!important}
-.steps li,.checklist label,.quiz-question label{color:#c2d5c8!important}
-.alt,.sec.alt{background:#06150a!important;color:#c1d3c6!important}
-footer{border-color:#21472b!important;color:#8da995!important}
-dialog{background:#07170b!important;color:#c0d2c5!important;border:1px solid #285637!important}
-dialog h2{color:#e8f5ec!important}
-dialog input,dialog select{background:#020d06!important;color:#e8f5ec!important;border-color:#285637!important}
-::selection{background:#1c8d47!important;color:#fff!important}
-@media(max-width:760px){
- body>.wrap:first-child{background:rgba(2,10,5,.98)!important}
- .tools-page-nav{background:#06150a!important}
-}
+/* DOOMSDAY THEME — dark forest green palette; visual-only override */
+:root{color-scheme:dark;--bg:#030a05;--ink:#e4f8e8;--green:#35e66f;--leaf:#8cff9f;--soft:#0b2111;--sun:#102b17;--text:#a4c6aa;--line:#244b2d}
+html{background:#030a05}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(27,112,48,.24),transparent 36%),radial-gradient(ellipse at 90% 13%,rgba(41,124,57,.12),transparent 31%),linear-gradient(180deg,#030a05 0%,#07140a 48%,#030a05 100%);color:#a4c6aa}
+header{border-bottom:1px solid rgba(91,220,112,.22);background:rgba(3,10,5,.88)}
+.logo{color:#effff1;text-shadow:0 0 22px rgba(77,255,112,.17)}
+.logo svg{filter:drop-shadow(0 0 8px rgba(77,255,112,.28))}
+nav a{color:#c0ddc5}
+nav a:hover{color:#8cff9f}
+.lang select,.btn-login,.btn-account{background-color:#0b1c0f;color:#e6f8e9;border-color:#2b5935}
+.btn-account{background:#12391c;border:1px solid #3be875}
+.btn-login:hover,.lang select:hover,.btn-account:hover{background:#174523;border-color:#8cff9f}
+.hero{position:relative}
+.badge,.chip{background:#0d2513;color:#a0ffae;border:1px solid #285d35;box-shadow:inset 0 0 18px rgba(53,230,111,.045)}
+h1,h2,h3,.sec h2,.hub h1{color:#e8f9eb}
+.sub,.lead,.tag{color:#a9c9af}
+.sub b{color:#8cff9f}
+.cta .primary,.go{background:linear-gradient(110deg,#167b36,#25c957);border-color:#45ef78;color:#031006;box-shadow:0 0 20px rgba(53,230,111,.16)}
+.cta .primary:hover,.go:hover{background:linear-gradient(110deg,#23bd50,#72ff8d);color:#031006}
+.cta .secondary,.ex{color:#a0ffae;background:#091a0d;border-color:#347344}
+.cta .secondary:hover,.ex:hover{background:#12351b;border-color:#79ff91}
+.sec h2{text-shadow:0 0 18px rgba(76,245,112,.10)}
+.panel,.card,.sc,#scanner .sc,#advanced-protection .feature-card,.res,.gemini-mini-window,dialog{background:linear-gradient(145deg,#0d1b11,#08120b)!important;color:#b9d5be;border-color:#294a30!important;box-shadow:0 12px 34px rgba(0,0,0,.30),inset 0 1px 0 rgba(170,255,180,.035)}
+.panel label,.card h3,.sc h3,.feature-card h3{color:#e3f6e6}
+.panel input[type=text],.panel textarea,#incidentDate,#incidentAmount,#incidentRef,#incidentPlatform,#complaintDraft,#incidentDescription{color:#e4f8e7;background:#050e07;border-color:#31563a}
+.panel input[type=text]::placeholder,.panel textarea::placeholder{color:#78977e}
+.panel input[type=file]{color:#cde4d1;background:#08160b;border-color:#3a7145}
+.tabs .tab{color:#b0cdb5;background:#08160b;border-color:#2d5035}
+.tabs .tab.on{color:#031006;background:#61ef7f;border-color:#61ef7f}
+.tab:hover{border-color:#83ff98}
+.back,.open,.linkbtn,.res a{color:#83f99a}
+.alt{background:linear-gradient(145deg,#08160b,#101b11)!important;border:1px solid #29472f}
+.steps li,.quiz-question strong{color:#d8efdc}
+footer{color:#8eaa94}
+.sc,.feature-card{background:#09160c!important;border-color:#294a31!important}
+.sc img,.feature-card img{background:#061008!important}
+.sc .txt,.feature-card .feature-body{background:transparent}
+.sc p,.feature-card p{color:#a4c3aa}
+.sc .open,.feature-action{color:#82f898}
+.scam-showcase{background:radial-gradient(ellipse at 50% 0%,rgba(32,120,49,.22),transparent 55%),linear-gradient(135deg,#061109,#0b1b0e 70%,#10190d)!important;border-top:1px solid #285334;border-bottom:1px solid #285334}
+.scam-showcase h2{color:#eaffed}
+.scam-card p{color:#b2cfb7}
+.scam-card-visual{background:#0d1c10;box-shadow:0 8px 24px rgba(0,0,0,.38)}
+.scam-scroll-hint{color:#b0d2b7}
+.gemini-model-badge{background:linear-gradient(100deg,#0b2111,#101d11);border-color:#315c39;color:#b3ffc0}
+.gemini-model-badge strong{color:#effff1}
+.gemini-model-badge>span:last-child{color:#a0bda5}
+.gemini-privacy{color:#aecbb4;background:#091a0d;border-color:#2b5034}
+.gemini-mini-window{background:linear-gradient(145deg,#102014,#08130a)!important;border-color:#386445!important;box-shadow:0 12px 36px rgba(0,0,0,.40),0 0 22px rgba(53,230,111,.07)}
+.gemini-mini-header{background:linear-gradient(110deg,#142b18,#0c1a0f);border-color:#2b4d32}
+.gemini-mini-name,.gemini-mini-window .gemini-loading-title{color:#edfff0}
+.gemini-mini-version,.gemini-mini-window .gemini-loading-sub{color:#a6c4ac}
+.gemini-mini-logo{background:#172b1b}
+.gemini-mini-window .scan-stage-list span{color:#aecbb4;background:#09180c;border-color:#2b4a31}
+.gemini-mini-window .scan-stage-list span.is-current{color:#b4ffc0;background:#12321a;border-color:#3b824a}
+.gemini-mini-window .scan-stage-list span.is-done{color:#a5f3bf;background:#10291a;border-color:#34734a}
+.gemini-mini-window .scan-progress-track{background:#1a3020}
+.gemini-mini-window .scan-progress-track i{background:linear-gradient(90deg,#1d9b43,#65f681,#b1ff8a)}
+.gemini-mini-window .gemini-loading-file{color:#a3c1a9}
+.scan-live-pill{color:#a7ffc0;background:#10301a}
+.scan-live-pill:before{background:#43e879}
+.gemini-spinner{border-color:#294832;border-top-color:#65f681;border-right-color:#b4ff8a}
+.scan-progress-track{background:#1a3020}
+.scan-progress-track i{background:linear-gradient(90deg,#16863a,#58f078,#aaff84)}
+.scan-stage-list span{color:#a4c1aa;background:#0a190d;border-color:#2a4931}
+.scan-stage-list span.is-current{color:#b2ffc0;background:#113019;border-color:#3c8049}
+.scan-stage-list span.is-done{color:#a5f3bf;background:#10291a;border-color:#34734a}
+.res.safe{border-color:#26975a!important}
+.res.safe .dot,.res.safe .meter i{background:#45e879}
+.res.care{border-color:#b18a35!important}
+.res.care .dot,.res.care .meter i{background:#e6b84c}
+.res.bad{border-color:#a63c42!important}
+.res.bad .dot,.res.bad .meter i{background:#ee5962}
+.res h3{color:#e8f8eb}
+.meter{background:#1b3020}
+.fine{color:#a0bca6}
+.workspace-item{border-color:#294631}
+.workspace-item strong{color:#e1f5e4}
+.checklist label,.quiz-question label{color:#bdd7c2}
+.checklist input,.quiz-question input{accent-color:#48e978}
+#businessProgress,#quizResult{color:#8df6a0}
+dialog::backdrop{background:rgba(1,7,3,.86)}
+dialog h2{color:#e8f8eb}
+.google{background:#0c1b0f;color:#effff1;border-color:#35583b}
+.google:hover{background:#14291a}
+.note{color:#a0bca6}
+#msg{color:#ff7d82}
+.linkbtn:hover{color:#b6ffc0}
+button:disabled{filter:saturate(.78)}
+::selection{background:#1b6e32;color:#f2fff4}
+:focus-visible{outline-color:#80ff95}
+@media(prefers-reduced-motion:reduce){.logo svg{filter:none}}
+/* Page 2 navigation retains its separate-page layout in the matching palette */
+.tools-page-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 28px;padding:11px;background:#08160b;border:1px solid #294a30;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.tools-page-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 13px;border:1px solid #244b2d;border-radius:10px;background:#0b2111;color:#c0ddc5;font-size:12px;font-weight:800;white-space:nowrap}
+.tools-page-nav a:hover{background:#12351b;border-color:#79ff91;color:#e8f9eb}
+.tools-page-nav a.is-active{background:#35e66f;border-color:#61ef7f;color:#031006}
+.tools-page-nav a:focus-visible{outline:3px solid #8cff9f;outline-offset:3px}
+@media(max-width:760px){.tools-page-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:9px}.tools-page-nav a{flex:0 0 auto}}
+
 
 </style>
 </head>
@@ -1005,31 +903,45 @@ dialog input,dialog select{background:#020d06!important;color:#e8f5ec!important;
   </div>
  </section>
 
- <section class="art hero-art" aria-hidden="true">
-  <div class="hero-art-card">
-   <div class="hero-art-header">
-    <span class="hero-art-mark"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 5.5v6.2c0 5.1-3.4 8.1-8 10-4.6-1.9-8-4.9-8-10V5.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.3 2.3 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    <span><strong>ScamShield</strong><small>Digital safety check</small></span>
-    <span class="hero-art-status"><i></i> ACTIVE</span>
-   </div>
-   <div class="hero-art-visual">
-    <svg viewBox="0 0 340 250">
-     <defs><linearGradient id="heroShieldFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efffc4"/><stop offset="1" stop-color="#e1e8df"/></linearGradient></defs>
-     <circle cx="170" cy="118" r="96" fill="#f3f4ef"/>
-     <circle cx="170" cy="118" r="76" fill="none" stroke="#e1e8df" stroke-width="1.5" stroke-dasharray="4 7"/>
-     <path d="M170 39 229 61v48c0 42-25 69-59 87-34-18-59-45-59-87V61z" fill="url(#heroShieldFill)" stroke="#153d35" stroke-width="4" stroke-linejoin="round"/>
-     <path d="m139 116 21 21 43-47" fill="none" stroke="#153d35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-     <circle cx="73" cy="65" r="7" fill="#b7d77a"/><circle cx="266" cy="170" r="6" fill="#a9c76a"/>
-     <path d="M58 181h54M228 42h42" stroke="#d5e4bd" stroke-width="3" stroke-linecap="round"/>
-     <path d="M83 196h34M238 202h24" stroke="#d2e2f8" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-   </div>
-   <div class="hero-art-footer">
-    <div><strong>Rule-based checks</strong><small>Fast first-pass screening</small></div>
-    <span class="hero-art-plus">+</span>
-    <div><strong>Gemini AI</strong><small>Additional content review</small></div>
-   </div>
-  </div>
+ <section class="art" aria-hidden="true">
+  <svg class="main" viewBox="0 0 540 560">
+   <path d="M90 330C60 200 150 90 280 90s210 80 230 190-60 230-200 240S120 450 90 330z" fill="#eaf3ff"/>
+   <g stroke="#f5b82e" stroke-width="5" stroke-linecap="round"><path d="M95 345 120 355M110 320 130 345M440 40 450 70M470 70 495 55M480 100 500 100"/></g>
+   <g transform="rotate(-6 270 300)">
+    <rect x="175" y="130" width="200" height="350" rx="30" fill="#fff" stroke="#1f3b6e" stroke-width="9"/>
+    <rect x="240" y="130" width="70" height="14" rx="7" fill="#1f3b6e"/>
+    <path d="M215 215 227 204 237 213 247 204 259 215" fill="none"/>
+    <circle cx="275" cy="300" r="48" fill="#d9e9ff"/>
+    <path d="m252 300 17 18 31-36" fill="none" stroke="#60a5fa" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="205" y="212" font-size="19" font-weight="800" fill="#1f3b6e">ScamShield</text>
+    <text x="205" y="388" font-size="30" font-weight="800" fill="#1f3b6e">Looks safe</text>
+    <text x="205" y="412" font-size="15" fill="#5a6b85">No threat found</text>
+    <rect x="215" y="428" width="120" height="34" rx="17" fill="#60a5fa"/>
+    <text x="275" y="451" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Done</text>
+   </g>
+   <g transform="translate(405 150)">
+    <path d="M0-80 70-55V10C70 60 35 85 0 105-35 85-70 60-70 10V-55z" fill="#bcdcff" stroke="#60a5fa" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="-18" cy="-8" r="7" fill="#1f3b6e"/><circle cx="22" cy="-8" r="7" fill="#1f3b6e"/>
+    <path d="M-16 14Q2 30 22 14" fill="none" stroke="#1f3b6e" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-34" cy="8" r="8" fill="#f6a89a" opacity=".8"/><circle cx="38" cy="8" r="8" fill="#f6a89a" opacity=".8"/>
+   </g>
+   <!-- girl -->
+   <path d="M20 560Q30 440 110 430Q190 440 200 560z" fill="#5b9bf5"/>
+   <circle cx="115" cy="380" r="36" fill="#ffd9bf"/>
+   <path d="M72 385C60 330 100 320 130 330c35 10 40 50 28 80-10-30-40-40-86-25z" fill="#1f3b6e"/>
+   <circle cx="127" cy="385" r="3" fill="#1f3b6e"/><circle cx="147" cy="385" r="3" fill="#1f3b6e"/>
+   <rect x="150" y="440" width="34" height="58" rx="6" fill="#1f3b6e" transform="rotate(20 167 470)"/>
+   <!-- boy -->
+   <path d="M385 560Q395 460 450 455Q510 460 525 560z" fill="#fcc83b"/>
+   <circle cx="455" cy="400" r="36" fill="#f3c9a5"/>
+   <path d="M418 398C415 355 495 350 494 398 480 380 445 376 418 398z" fill="#1f3b6e"/>
+   <g fill="none" stroke="#1f3b6e" stroke-width="3"><circle cx="443" cy="403" r="9"/><circle cx="468" cy="403" r="9"/></g>
+   <path d="M444 422Q456 432 468 422" fill="none" stroke="#1f3b6e" stroke-width="3" stroke-linecap="round"/>
+   <rect x="365" y="500" width="130" height="50" rx="6" fill="#98a8b8" transform="rotate(-6 430 525)"/>
+  </svg>
+  <div class="pill p1"><i>&#10003;</i> Link checked</div>
+  <div class="pill p2"><i>&#9654;</i> Media verified</div>
+  <div class="pill p3"><i>&#10003;</i> QR code is safe</div>
  </section>
 </main>
 </div>
