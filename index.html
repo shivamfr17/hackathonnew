@@ -969,6 +969,7 @@ function showUser(session){
  document.getElementById("authBtns").hidden=!!u;
  document.getElementById("userBox").hidden=!u;
  if(u){
+  cloudHistory=[];
   document.getElementById("userName").textContent=(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email||"";
   if(dlg.open)dlg.close();
   setTimeout(()=>{ensureProfile(u).then(loadCloudHistory).catch(e=>console.warn("ScamShield account sync failed:",e))},0);
@@ -1072,12 +1073,13 @@ function extractIndicator(text){
  try{const u=new URL(/^https?:\/\//i.test(m[0])?m[0]:"https://"+m[0]);return u.hostname.toLowerCase().replace(/^www\./,"")}catch(e){return ""}
 }
 function scannerLabel(){return ({url:"URL",message:"Message",email:"Email",screenshot:"Screenshot",qr:"QR code",file:"File / media"})[location.hash.slice(1)]||"Scan"}
-function visibleHistory(){return currentUser&&Array.isArray(cloudHistory)?cloudHistory:getHistory()}
+function visibleHistory(){return currentUser?(Array.isArray(cloudHistory)?cloudHistory:[]):getHistory()}
 function saveScanSummary(o){
  const score=typeof o.score==="number"?Math.max(0,Math.min(100,o.score)):null;
  const item={id:(Date.now()+Math.random()).toString(36),date:new Date().toISOString(),scanner:scannerLabel(),title:o.title||TITLE[o.lv||level(score||0)],level:o.lv||level(score||0),score,indicator:currentIndicator||"",signals:(o.reasons||[]).filter(x=>!/^Text we read:|^The QR code contains:/i.test(x)).length};
- const h=getHistory();h.unshift(item);putHistory(h);renderVault();renderDNA();
- if(currentUser&&sb)void saveCloudScan(item);
+ if(currentUser&&sb){void saveCloudScan(item);}
+ else{const h=getHistory();h.unshift(item);putHistory(h);}
+ renderVault();renderDNA();
 }
 function renderVault(){
  const host=$("vaultList");if(!host)return;host.replaceChildren();const h=visibleHistory();
