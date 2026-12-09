@@ -727,6 +727,210 @@ body{background:var(--bg);color:var(--text)}
 .tools-page-nav a:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
 @media(max-width:760px){.tools-page-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:9px}.tools-page-nav a{flex:0 0 auto}}
 
+
+/* EXACT DOOMSDAY DARK-GREEN THEME — matched to user reference */
+:root{
+  --bg:#020a05;
+  --ink:#e8f5ec;
+  --green:#159447;
+  --leaf:#66e58a;
+  --soft:#0b2412;
+  --sun:#102b18;
+  --text:#b9cdbf;
+  --line:#21472b;
+  --forest:#06170b;
+  --forest-2:#0a2411;
+  --lime:#65e887;
+  --white:#0a170d;
+  color-scheme:dark;
+}
+html{background:#020a05!important}
+body{
+  background:#020a05!important;
+  color:#b9cdbf!important;
+}
+body>.wrap:first-child{
+  background:rgba(2,10,5,.97)!important;
+  border-bottom:1px solid #174326!important;
+  box-shadow:0 7px 24px rgba(0,0,0,.26)!important;
+}
+body>.wrap:first-child header{background:transparent!important}
+.logo,nav a{color:#e2f2e7!important}
+nav a:hover{color:#6ee88e!important}
+.gemini-header-brand{
+  background:#071a0c!important;
+  border:1px solid #28683a!important;
+  box-shadow:0 0 18px rgba(43,190,91,.12)!important;
+}
+.gemini-header-copy strong{color:#e7f7eb!important}
+.gemini-header-copy small{color:#79df94!important}
+.lang select{
+  color:#e3f2e7!important;
+  background-color:#07180c!important;
+  border-color:#285837!important;
+}
+.auth .btn-login,.userbox .btn-login{
+  background:#07180c!important;color:#e4f3e8!important;
+  border:1px solid #347449!important;
+}
+.btn-account{
+  background:#0b2412!important;color:#e9f8ed!important;
+  border:1px solid #35794b!important;
+}
+.view,.view>div,.view .wrap,#view-home,#view-tools,#tools{
+  background:transparent!important;
+  color:#b9cdbf!important;
+}
+.hero{background:transparent!important}
+.hero h1,.hub h1,.sec h2,.sec h3,.view h2,.view h3{
+  color:#e8f5ec!important;
+}
+.sub,.lead,.fine,.sec p,.card p,.sc p{
+  color:#b3c8b9!important;
+}
+.badge{
+  color:#baf5c9!important;
+  background:#0b2a15!important;
+  border:1px solid #28683a!important;
+}
+.chip{
+  color:#d7eadd!important;
+  background:#07190c!important;
+  border-color:#245333!important;
+}
+.chip svg{stroke:#5ce080!important}
+.cta a{border-radius:999px!important}
+.cta .primary,.go,.gemini-scan-button{
+  background:linear-gradient(110deg,#13a34a 0%,#20c45b 100%)!important;
+  color:#031207!important;
+  border:1px solid #54e47b!important;
+  box-shadow:0 0 0 1px rgba(83,229,125,.16),0 7px 24px rgba(16,163,74,.2)!important;
+}
+.cta .primary:hover,.go:hover,.gemini-scan-button:hover{
+  background:linear-gradient(110deg,#19b653,#2bd56b)!important;
+  color:#021006!important;
+}
+.cta .secondary,.ex{
+  background:#06170a!important;
+  color:#9aefb0!important;
+  border:1px solid #347449!important;
+}
+.cta .secondary:hover,.ex:hover{background:#0b2813!important}
+.squiggle path{stroke:#62e487!important}
+.scam-showcase{
+  background:#06180b!important;
+  color:#e8f5ec!important;
+  border-top:1px solid #174326!important;
+  border-bottom:1px solid #174326!important;
+}
+.scam-showcase h2,.scam-card h3{color:#e8f5ec!important}
+.scam-card p,.scam-scroll-hint{color:#b9cdbf!important}
+.scam-card-visual{background:#0b2111!important;border:1px solid #21472b!important}
+.tools-page-nav{
+  background:#06150a!important;
+  border:1px solid #21472b!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.22)!important;
+}
+.tools-page-nav a{
+  background:#0a1d0e!important;
+  color:#cfe4d4!important;
+  border-color:#1e472b!important;
+}
+.tools-page-nav a:hover{
+  background:#10321a!important;border-color:#3d8955!important;
+}
+.tools-page-nav a.is-active{
+  background:#159447!important;border-color:#4bdb73!important;color:#041309!important;
+}
+.panel,.card,.res,.tool-workspace .panel,.hero-art-card,
+.sc,#advanced-protection .feature-card,#scanner .sc,
+.gemini-mini-window,.gemini-loading-card,.review-panel,
+.defence-stat,.workspace-output,.workspace-item,.feature-note,
+.result-review-cta,.review-activity-list,.review-queue{
+  background:#07170b!important;
+  color:#c0d2c5!important;
+  border-color:#21472b!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2)!important;
+}
+.card h3,.panel label,.panel h3,.sc h3,
+#advanced-protection .feature-card h3,
+.hero-art-header strong,.hero-art-footer strong,
+.gemini-mini-name,.gemini-mini-window .gemini-loading-title,
+.gemini-loading-title,.result-review-cta strong{
+  color:#e5f3e9!important;
+}
+.panel p,.card p,.sc p,#advanced-protection .feature-card p,
+.hero-art-header small,.hero-art-footer small,
+.gemini-mini-window .gemini-loading-sub,.gemini-loading-sub,
+.result-review-cta p,.fine{
+  color:#adc4b4!important;
+}
+.panel input[type=text],.panel textarea,#incidentDate,#incidentAmount,
+#incidentRef,#incidentPlatform,#complaintDraft,#incidentDescription,
+.panel select,.panel input:not([type=file]){
+  background:#020d06!important;color:#e4f2e8!important;
+  border:1px solid #2a5737!important;
+}
+.panel input::placeholder,.panel textarea::placeholder{
+  color:#789281!important;
+}
+.panel input[type=file]{
+  background:#06150a!important;color:#c0d4c5!important;
+  border:1px dashed #347449!important;
+}
+.panel input[type=checkbox],.checklist input,.quiz-question input{
+  accent-color:#30c765!important;
+}
+.res.safe{background:#071b0e!important;border-color:#25965a!important}
+.res.care{background:#1b1708!important;border-color:#b9852e!important}
+.res.bad{background:#200d0d!important;border-color:#b84b4b!important}
+.res h3,.res .adv{color:#e5f3e9!important}
+.meter{background:#183622!important}
+.safe .dot,.safe .meter i{background:#2ac46a!important}
+.gemini-privacy,.gemini-model-badge{
+  background:#0a2010!important;color:#c4d9ca!important;
+  border:1px solid #285c37!important;
+}
+.gemini-model-badge strong,.gemini-result-label{color:#82efa0!important}
+.gemini-model-badge>span:last-child,.gemini-mini-version{color:#a6c5ae!important}
+.gemini-loading-card{
+  background:linear-gradient(130deg,#07170b,#0b2111 65%,#102b18)!important;
+  border:1px solid #28603a!important;
+}
+.gemini-loading-title{color:#e8f5ec!important}
+.gemini-loading-sub,.gemini-loading-file{color:#a9c5b0!important}
+.gemini-spinner{
+  border-color:#1b3d26!important;
+  border-top-color:#27c45f!important;
+  border-right-color:#8bf0a4!important;
+}
+.gemini-mini-header{background:#0a2010!important;border-color:#21472b!important}
+.gemini-mini-logo{background:#10321a!important}
+.gemini-mini-window .scan-stage-list span{
+  color:#b4cbb9!important;background:#0b2111!important;border-color:#21472b!important;
+}
+.gemini-mini-window .scan-stage-list span.is-current{
+  color:#9cf0b2!important;background:#10351b!important;border-color:#347449!important;
+}
+.gemini-mini-window .scan-stage-list span.is-done{
+  color:#9cf0b2!important;background:#0c2c17!important;border-color:#28683a!important;
+}
+.scan-progress-track,.gemini-mini-window .scan-progress-track{background:#1a3923!important}
+.scan-progress-track i{background:linear-gradient(90deg,#159447,#70ea91,#159447)!important}
+.tab{background:#07170b!important;color:#d3e7d8!important;border-color:#285637!important}
+.tab.on{background:#159447!important;color:#041309!important;border-color:#42d56e!important}
+.steps li,.checklist label,.quiz-question label{color:#c2d5c8!important}
+.alt,.sec.alt{background:#06150a!important;color:#c1d3c6!important}
+footer{border-color:#21472b!important;color:#8da995!important}
+dialog{background:#07170b!important;color:#c0d2c5!important;border:1px solid #285637!important}
+dialog h2{color:#e8f5ec!important}
+dialog input,dialog select{background:#020d06!important;color:#e8f5ec!important;border-color:#285637!important}
+::selection{background:#1c8d47!important;color:#fff!important}
+@media(max-width:760px){
+ body>.wrap:first-child{background:rgba(2,10,5,.98)!important}
+ .tools-page-nav{background:#06150a!important}
+}
+
 </style>
 </head>
 <body>
