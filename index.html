@@ -764,6 +764,59 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 .gemini-scan-button:disabled{opacity:.82;cursor:wait;filter:none}
 @media(max-width:560px){.gemini-scan-button{width:100%;min-width:0}}
 
+
+/* Floating Ask Gemini support chat */
+.gemini-help-launcher{
+ position:fixed;right:22px;bottom:22px;z-index:99990;
+ display:flex;align-items:center;gap:10px;padding:11px 16px 11px 11px;
+ border:1px solid rgba(140,255,159,.62);border-radius:999px;
+ background:linear-gradient(120deg,#07190c,#12391c 72%,#0b2512);
+ color:#eaffed;box-shadow:0 10px 32px rgba(0,0,0,.45),0 0 22px rgba(53,230,111,.16);
+ font:800 14px/1 inherit;letter-spacing:.01em;cursor:pointer;
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.gemini-help-launcher:hover{transform:translateY(-2px);border-color:#8cff9f;box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 28px rgba(53,230,111,.24)}
+.gemini-help-launcher:focus-visible,.gemini-chat-close:focus-visible,.gemini-chat-send:focus-visible{outline:2px solid #8cff9f;outline-offset:3px}
+.gemini-help-launcher .gemini-help-mark{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#f4fff6}
+.gemini-help-launcher svg{width:24px;height:24px;display:block}
+.gemini-help-panel{
+ position:fixed;right:22px;bottom:84px;z-index:99991;
+ width:min(372px,calc(100vw - 28px));height:min(510px,calc(100dvh - 116px));
+ display:flex;flex-direction:column;overflow:hidden;
+ border:1px solid rgba(92,174,109,.45);border-radius:18px;
+ background:linear-gradient(160deg,#07140a 0%,#030a05 100%);
+ color:#e4f8e8;box-shadow:0 20px 65px rgba(0,0,0,.58),0 0 26px rgba(53,230,111,.10);
+}
+.gemini-help-panel[hidden]{display:none!important}
+.gemini-chat-head{display:flex;align-items:center;gap:10px;padding:14px 15px;border-bottom:1px solid rgba(140,255,159,.16);background:rgba(11,33,17,.88)}
+.gemini-chat-head-mark{width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px;border-radius:11px;background:#f5fff7}
+.gemini-chat-head-mark svg{width:29px;height:29px}
+.gemini-chat-head-copy{min-width:0;flex:1}
+.gemini-chat-head-copy strong{display:block;font-size:14px;letter-spacing:.01em}
+.gemini-chat-head-copy small{display:block;margin-top:3px;color:#a4c6aa;font-size:11px}
+.gemini-chat-close{width:32px;height:32px;border:1px solid rgba(164,198,170,.2);border-radius:9px;background:transparent;color:#ccebd1;font-size:21px;line-height:1;cursor:pointer}
+.gemini-chat-close:hover{background:rgba(140,255,159,.1)}
+.gemini-chat-messages{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:11px;padding:15px 13px;scroll-behavior:smooth}
+.gemini-chat-row{display:flex;flex-direction:column;align-items:flex-start;max-width:91%;gap:4px}
+.gemini-chat-row.user{align-self:flex-end;align-items:flex-end}
+.gemini-chat-author{padding:0 3px;color:#8ebc98;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.gemini-chat-bubble{padding:10px 12px;border:1px solid rgba(111,177,123,.18);border-radius:13px 13px 13px 4px;background:#0b2111;color:#e4f8e8;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.gemini-chat-row.user .gemini-chat-bubble{border-color:rgba(53,230,111,.25);border-radius:13px 13px 4px 13px;background:#12351b;color:#effff1}
+.gemini-chat-row.typing .gemini-chat-bubble{color:#a4c6aa;font-style:italic}
+.gemini-chat-footnote{padding:0 14px 9px;color:#799c80;font-size:10px;line-height:1.4}
+.gemini-chat-form{display:flex;align-items:flex-end;gap:8px;padding:10px;border-top:1px solid rgba(140,255,159,.14);background:rgba(3,10,5,.82)}
+.gemini-chat-input{flex:1;min-width:0;max-height:100px;min-height:40px;resize:none;padding:10px 11px;border:1px solid #244b2d;border-radius:12px;background:#07140a;color:#e4f8e8;font:13px/1.4 inherit;outline:none}
+.gemini-chat-input:focus{border-color:#35e66f;box-shadow:0 0 0 2px rgba(53,230,111,.1)}
+.gemini-chat-input::placeholder{color:#789b7f}
+.gemini-chat-send{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid #35e66f;border-radius:12px;background:#174b25;color:#f0fff2;cursor:pointer}
+.gemini-chat-send:hover{background:#216a32}
+.gemini-chat-send:disabled{opacity:.5;cursor:wait}
+.gemini-chat-send svg{width:18px;height:18px}
+.gemini-chat-status{min-height:17px;padding:0 13px 7px;color:#ffcf8a;font-size:11px}
+@media(max-width:560px){
+ .gemini-help-launcher{right:14px;bottom:14px;padding:10px 13px 10px 10px}
+ .gemini-help-panel{right:12px;bottom:76px;width:calc(100vw - 24px);height:min(500px,calc(100dvh - 96px))}
+}
 </style>
 </head>
 <body>
@@ -2524,7 +2577,131 @@ function setupReviewDashboard(){
  getDemoReviewRows();
  $("demoRequestReviewBtn").addEventListener("click",requestDemoFalsePositive);
  $("resetReviewDemoBtn").addEventListener("click",()=>{
-  saveDemoReviewRows(phase2DemoSeed());
+  saveDe
+<!-- Floating Gemini help chat -->
+<button id="geminiHelpLauncher" class="gemini-help-launcher" type="button" aria-label="Ask Gemini for help" aria-expanded="false" aria-controls="geminiHelpPanel">
+ <span class="gemini-help-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><defs><linearGradient id="geminiHelpGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiHelpGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span>
+ <span>Ask Gemini</span>
+</button>
+<section id="geminiHelpPanel" class="gemini-help-panel" aria-label="Ask Gemini chat" aria-hidden="true" hidden>
+ <div class="gemini-chat-head">
+  <span class="gemini-chat-head-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="geminiChatGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiChatGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span>
+  <div class="gemini-chat-head-copy"><strong>Ask Gemini</strong><small>ScamShield AI assistant</small></div>
+  <button id="geminiChatClose" class="gemini-chat-close" type="button" aria-label="Close Gemini chat">×</button>
+ </div>
+ <div id="geminiChatMessages" class="gemini-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+ <div class="gemini-chat-footnote">Gemini can make mistakes. Never share OTPs, passwords or UPI PINs.</div>
+ <form id="geminiChatForm" class="gemini-chat-form">
+  <textarea id="geminiChatInput" class="gemini-chat-input" rows="1" maxlength="3000" placeholder="Message Gemini…" aria-label="Message Gemini"></textarea>
+  <button id="geminiChatSend" class="gemini-chat-send" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+ </form>
+ <div id="geminiChatStatus" class="gemini-chat-status" role="status" aria-live="polite"></div>
+</section>
+<script>
+(function setupGeminiHelpChat(){
+ const launcher=document.getElementById("geminiHelpLauncher");
+ const panel=document.getElementById("geminiHelpPanel");
+ const closeButton=document.getElementById("geminiChatClose");
+ const messagesHost=document.getElementById("geminiChatMessages");
+ const form=document.getElementById("geminiChatForm");
+ const input=document.getElementById("geminiChatInput");
+ const sendButton=document.getElementById("geminiChatSend");
+ const status=document.getElementById("geminiChatStatus");
+ if(!launcher||!panel||!form)return;
+
+ let conversation=[];
+ let sending=false;
+
+ function addMessage(role,text,kind){
+  const row=document.createElement("div");
+  row.className="gemini-chat-row "+(role==="user"?"user":"assistant")+(kind?" "+kind:"");
+  const author=document.createElement("span");
+  author.className="gemini-chat-author";
+  author.textContent=role==="user"?"You":"Gemini";
+  const bubble=document.createElement("div");
+  bubble.className="gemini-chat-bubble";
+  bubble.textContent=text;
+  row.append(author,bubble);
+  messagesHost.append(row);
+  messagesHost.scrollTop=messagesHost.scrollHeight;
+  return row;
+ }
+
+ addMessage("model","Hi! I'm Gemini. Ask me anything about ScamShield, online safety or how to handle a suspicious message.");
+
+ function openChat(){
+  panel.hidden=false;
+  panel.setAttribute("aria-hidden","false");
+  launcher.setAttribute("aria-expanded","true");
+  input.focus();
+ }
+ function closeChat(){
+  panel.hidden=true;
+  panel.setAttribute("aria-hidden","true");
+  launcher.setAttribute("aria-expanded","false");
+  launcher.focus();
+ }
+ launcher.addEventListener("click",()=>panel.hidden?openChat():closeChat());
+ closeButton.addEventListener("click",closeChat);
+
+ async function sendMessage(event){
+  event.preventDefault();
+  if(sending)return;
+  const message=input.value.trim();
+  if(!message)return;
+  if(!window.sb||!window.currentUser){
+   addMessage("model","Please sign in with Google using the account button at the top of the page to chat with Gemini.");
+   status.textContent="Sign-in is required for protected Gemini access.";
+   return;
+  }
+
+  conversation.push({role:"user",text:message});
+  if(conversation.length>10)conversation=conversation.slice(-10);
+  addMessage("user",message);
+  input.value="";
+  status.textContent="";
+  sending=true;sendButton.disabled=true;input.disabled=true;
+  const typing=addMessage("model","Gemini is thinking…","typing");
+  try{
+   const languageMap={en:"English",hi:"Hindi",mr:"Marathi",bn:"Bengali",ta:"Tamil",te:"Telugu",gu:"Gujarati",kn:"Kannada",ml:"Malayalam",pa:"Punjabi"};
+   const language=languageMap[document.getElementById("langSel")?.value]||"English";
+   const {data,error}=await window.sb.functions.invoke("scamshield-gemini",{
+    body:{action:"chat",messages:conversation,language}
+   });
+   typing.remove();
+   if(error){
+    let message=error.message||"Gemini request failed.";
+    try{
+     const response=error.context;
+     if(response&&typeof response.clone==="function"){
+      const payload=await response.clone().json();
+      if(payload&&payload.error)message=payload.error;
+     }
+    }catch(e){}
+    throw new Error(message);
+   }
+   const reply=data&&typeof data.reply==="string"?data.reply.trim():"";
+   if(!reply)throw new Error("Gemini returned an empty answer. Please try again.");
+   conversation.push({role:"model",text:reply});
+   if(conversation.length>10)conversation=conversation.slice(-10);
+   addMessage("model",reply);
+  }catch(error){
+   typing.remove();
+   conversation.pop();
+   addMessage("model","I couldn't connect to Gemini: "+(error.message||"Please try again."));
+   status.textContent="Check your connection and try again.";
+  }finally{
+   sending=false;sendButton.disabled=false;input.disabled=false;input.focus();
+  }
+ }
+ form.addEventListener("submit",sendMessage);
+ input.addEventListener("keydown",event=>{
+  if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();form.requestSubmit()}
+ });
+})();
+</script>
+
+moReviewRows(phase2DemoSeed());
   renderReviewDashboard();
   $("demoRequestStatus").textContent="Demo reset. The false-positive challenge is ready to replay.";
  });
