@@ -90,6 +90,7 @@ dialog p{margin-bottom:22px}
 .tab:hover{border-color:var(--leaf)}
 .tab.on{background:var(--green);border-color:var(--green);color:#fff}
 .panel{background:#fff;border:1.5px solid #dde8f7;border-radius:22px;padding:24px;max-width:760px}
+.gemini-privacy{max-width:760px;margin:12px 0 18px;padding:12px 16px;border:1px solid #c9dcfb;border-radius:14px;background:#f0f6ff;color:#395477;font-size:13px;line-height:1.55}
 .panel label{display:block;font-weight:700;color:var(--ink);margin-bottom:8px}
 .panel input[type=text],.panel textarea{width:100%;font:inherit;border:1.5px solid #dde8f7;border-radius:14px;padding:13px 16px;color:var(--ink);background:#fafcff}
 .panel textarea{min-height:130px;resize:vertical}
@@ -703,6 +704,7 @@ footer{padding:20px 0 40px;font-size:14px;text-align:center}
  <a class="back" href="#check">&larr; All scanners</a>
  <h2 id="scTitle"></h2>
  <p class="lead" id="scDesc"></p>
+ <p class="gemini-privacy">Gemini AI review is available after Google sign-in. Submitted text and supported media are sent to Google for analysis. Do not include passwords, OTPs, UPI PINs, Aadhaar/PAN numbers or full bank/card details. AI results can be wrong.</p>
  <div class="panel" id="p-link">
   <label for="in-link">Paste the link</label>
   <input id="in-link" type="text" placeholder="https://example.com/offer" autocomplete="off">
@@ -1105,8 +1107,16 @@ function show(o){
   const m=el("div","meter"),i=el("i");i.style.width=Math.max(6,o.score)+"%";m.append(i);
   box.append(m,el("p","fine","Risk score: "+o.score+" out of 100"));
  }
- if(o.reasons&&o.reasons.length)box.append(list(o.reasons));
- else if(o.empty)box.append(el("p",null,o.empty));
+ if(o.ai){
+  box.append(el("p","adv","Gemini AI analysis"));
+  if(o.ai.summary)box.append(el("p",null,o.ai.summary));
+  if(o.ai.reasons&&o.ai.reasons.length)box.append(list(o.ai.reasons));
+  if(typeof o.localScore==="number")box.append(el("p","fine","Additional local rule-check score: "+o.localScore+"/100"));
+ }
+ if(o.reasons&&o.reasons.length){
+  if(o.ai)box.append(el("p","adv","Additional local warning signs"));
+  box.append(list(o.reasons));
+ }else if(o.empty)box.append(el("p",null,o.empty));
  if(o.preview)box.append(o.preview);
  box.append(el("p","adv",o.advice||ADV[lv]));
  if(o.tips){box.append(el("p","adv","How to check it yourself:"),list(o.tips))}
@@ -1115,6 +1125,86 @@ function show(o){
  resBox.replaceChildren(box);
  box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+
+// Gemini AI bridge. The API key stays in Supabase Edge Function Secrets, never in this public page.
+const GEMINI_MEDIA_MIME = new Set([
+ "image/jpeg","image/png","image/webp",
+ "audio/mpeg","audio/mp3","audio/wav","audio/ogg","audio/flac",
+ "video/mp4","video/webm","application/pdf","text/plain"
+]);
+function geminiBase64(buffer){
+ const bytes=new Uint8Array(buffer);let binary="";
+ for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+ return btoa(binary);
+}
+function addNote(o,text){
+ o.note=[o.note,text].filter(Boolean).join(" ");
+ return o;
+}
+async function addGeminiAnalysis(base,scanner,{content="",file=null}={}){
+ const result={...base,reasons:[...(base.reasons||[])]};
+ if(!sb)return addNote(result,"Gemini AI is unavailable because the Supabase connection is not ready.");
+ let session=null;
+ try{
+  const auth=await sb.auth.getSession();
+  session=auth.data&&auth.data.session;
+ }catch(e){}
+ if(!session||!session.access_token){
+  return addNote(result,"Gemini AI requires Google sign-in. This result uses ScamShield's local checks only.");
+ }
+ const body={
+  scanner,
+  content:String(content||"").slice(0,16000),
+  language:({en:"English",hi:"Hindi",mr:"Marathi",bn:"Bengali",ta:"Tamil",te:"Telugu",gu:"Gujarati",kn:"Kannada",ml:"Malayalam",pa:"Punjabi"})[$("langSel")?.value]||"English"
+ };
+ if(file){
+  const mime=(file.type||"").toLowerCase();
+  if(!GEMINI_MEDIA_MIME.has(mime)){
+   return addNote(result,"Gemini could not read this file type. The local file-name/type checks are shown instead.");
+  }
+  if(file.size>8*1024*1024){
+   return addNote(result,"This file is larger than the 8 MB Gemini upload limit. The local checks are shown instead.");
+  }
+  try{
+   body.media={mimeType:mime,data:geminiBase64(await file.arrayBuffer())};
+  }catch(e){
+   return addNote(result,"The file could not be prepared for Gemini. The local checks are shown instead.");
+  }
+ }
+ try{
+  const {data,error}=await sb.functions.invoke("scamshield-gemini",{body});
+  if(error){
+   let message=error.message||"Gemini request failed.";
+   try{
+    const response=error.context;
+    if(response&&typeof response.clone==="function"){
+     const payload=await response.clone().json();
+     if(payload&&payload.error)message=payload.error;
+    }
+   }catch(e){}
+   return addNote(result,"Gemini AI was not available: "+message);
+  }
+  const ai=data&&data.analysis;
+  if(!ai||!["safe","care","bad"].includes(ai.risk_level)||typeof ai.risk_score!=="number"){
+   return addNote(result,"Gemini returned an incomplete result. The local checks are shown instead.");
+  }
+  result.localScore=typeof base.score==="number"?base.score:null;
+  result.score=Math.max(0,Math.min(100,Math.round(ai.risk_score)));
+  result.lv=ai.risk_level;
+  result.title=ai.title||"Gemini AI review";
+  result.ai=ai;
+  result.advice=ai.advice||"Verify through the organisation's official app or phone number.";
+  result.tips=Array.isArray(ai.tips)?ai.tips:[];
+  result.note=[
+   ai.limitations||"",
+   "Gemini AI can make mistakes and cannot guarantee safety. Your submitted content is sent to Google for analysis. Do not submit passwords, OTPs, UPI PINs, Aadhaar/PAN numbers or full card/account details."
+  ].filter(Boolean).join(" ");
+  return result;
+ }catch(e){
+  return addNote(result,"Gemini AI could not connect. The local checks are shown instead.");
+ }
+}
+
 const need=t=>show({lv:"care",title:"Nothing to check yet",advice:t,skipHistory:true});
 
 /* QR */
@@ -1235,25 +1325,25 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=async()=>{
  try{
   if(k==="link"){
    const v=$("in-link").value.trim();if(!v)return need("Paste a link first.");
-   currentIndicator=extractIndicator(v);const a=analyzeUrl(v);a.empty="No warning signs matched the rules in this link.";a.note="This is a local rule-based check. It does not visit the website, inspect its certificate, follow redirects or query a live phishing database. A low score does not prove a site is safe.";show(a);
+   currentIndicator=extractIndicator(v);const a=analyzeUrl(v);a.empty="No warning signs matched the rules in this link.";a.note="Local link checks do not open the website, follow redirects or query a live phishing database.";show(await addGeminiAnalysis(a,"url",{content:"URL to review: "+v}));
   }else if(k==="message"){
    const v=$("in-message").value.trim();if(!v)return need("Paste a message first.");
-   currentIndicator=extractIndicator(v);const a=analyzeMessage(v);a.empty="No warning signs matched the rules in this message.";a.note="This is a text-pattern check, not an AI verdict. Scammers also write calmly. Verify unexpected requests through a trusted channel.";show(a);
+   currentIndicator=extractIndicator(v);const a=analyzeMessage(v);a.empty="No warning signs matched the rules in this message.";a.note="Verify unexpected requests through a trusted channel.";show(await addGeminiAnalysis(a,"message",{content:v}));
   }else if(k==="email"){
    const body=$("in-email").value.trim(),from=$("in-from").value.trim();
    if(!body&&!from)return need("Paste the email first.");
-   currentIndicator=extractIndicator((from||"")+" "+body);const a=analyzeEmail(from,body);a.empty="No warning signs matched the rules in this email.";a.note="This does not verify the sender's identity or email headers. Do not open unexpected attachments or links, even from people you know.";show(a);
+   currentIndicator=extractIndicator((from||"")+" "+body);const a=analyzeEmail(from,body);a.empty="No warning signs matched the rules in this email.";a.note="The sender's identity and email headers are not independently verified. Do not open unexpected attachments.";show(await addGeminiAnalysis(a,"email",{content:"From: "+from+"\nEmail body:\n"+body}));
   }else if(k==="shot"){
    const f=$("in-shot").files[0];if(!f)return need("Add a screenshot first.");
-   currentIndicator="";show(await checkShot(f));
+   currentIndicator="";const a=await checkShot(f);const extracted=(a.reasons||[]).find(x=>String(x).startsWith("Text we read:"))||"";show(await addGeminiAnalysis(a,"screenshot",{content:extracted,file:f}));
   }else if(k==="qr"){
    const f=$("in-qr").files[0];if(!f)return need("Add a photo of the QR code first.");
    const data=await readQR(f);
    if(!data)return show({lv:"care",title:"No QR code found",advice:"Try a clearer, closer photo of just the QR code."});
-   currentIndicator=extractIndicator(data);show(checkQRText(data));
+   currentIndicator=extractIndicator(data);show(await addGeminiAnalysis(checkQRText(data),"qr",{content:"Decoded QR content: "+data,file:f}));
   }else{
    const f=$("in-file").files[0];if(!f)return need("Add a file first.");
-   currentIndicator="";show(/^(image|video|audio)\//.test(f.type)?await checkMedia(f):await checkFile(f));
+   currentIndicator="";const a=/^(image|video|audio)\//.test(f.type)?await checkMedia(f):await checkFile(f);const meta="File name: "+f.name+"\nMIME type: "+(f.type||"unknown")+"\nSize: "+f.size+" bytes.";show(await addGeminiAnalysis(a,"file",{content:meta,file:f}));
   }
  }catch(e){show({lv:"care",title:"Could not check this",advice:"Something went wrong. Try again or use a different file."})}
 });
