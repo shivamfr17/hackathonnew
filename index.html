@@ -805,7 +805,7 @@ footer{padding:20px 0 40px;font-size:14px;text-align:center}
  <p class="note" data-i="suNote">You can still check things without an account.</p>
 </dialog>
 
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ---------- Languages ---------- */
 const T = {
@@ -909,39 +909,81 @@ document.getElementById("switchMode").onclick=()=>setMode(mode==="login"?"signup
 document.getElementById("closeSignup").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
-/* ---------- Google login (Supabase) ----------
-   1) Paste your Supabase Project URL and anon key below.
-   2) In Supabase: Authentication > Providers > Google > turn it ON.
-   Google handles both "create account" and "log in" with the same button. */
-const SUPABASE_URL="PASTE_YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_ANON_KEY";
+/* ---------- ScamShield Supabase connection ---------- */
+const SUPABASE_URL="https://abwhnnjjcwqjrqlufhpm.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_u7NqATZQH2ZEzQZ-DGUSBg_aqnChDCL";
 let sb=null;
-if(window.supabase && !SUPABASE_URL.startsWith("PASTE")){
- sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentUser=null;
+let cloudHistory=null;
+if(window.supabase && window.supabase.createClient){
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+ });
+}
+async function ensureProfile(user){
+ if(!sb||!user)return;
+ const metadata=user.user_metadata||{};
+ const displayName=metadata.full_name||metadata.name||user.email||"ScamShield user";
+ const avatarUrl=metadata.avatar_url||metadata.picture||null;
+ const {error}=await sb.from("profiles").upsert({
+  id:user.id,display_name:displayName,avatar_url:avatarUrl,updated_at:new Date().toISOString()
+ },{onConflict:"id"});
+ if(error)console.warn("ScamShield profile sync failed:",error.message);
+}
+function mapCloudScan(row){
+ return {id:row.id,date:row.created_at,scanner:row.scanner,title:row.title,
+  level:row.risk_level,score:row.risk_score,indicator:row.indicator||"",signals:row.signal_count||0};
+}
+async function loadCloudHistory(){
+ if(!sb||!currentUser){cloudHistory=null;renderVault();renderDNA();return}
+ const {data,error}=await sb.from("scan_history")
+  .select("id,scanner,title,risk_level,risk_score,indicator,signal_count,created_at")
+  .eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(60);
+ if(error){console.warn("Cloud scan history could not load:",error.message);return}
+ cloudHistory=(data||[]).map(mapCloudScan);
+ renderVault();renderDNA();
+}
+async function saveCloudScan(item){
+ if(!sb||!currentUser)return;
+ const {error}=await sb.from("scan_history").insert({
+  user_id:currentUser.id,scanner:item.scanner,title:item.title,risk_level:item.level,
+  risk_score:item.score,indicator:item.indicator||null,signal_count:item.signals
+ });
+ if(error){console.warn("Cloud scan summary could not be saved:",error.message);return}
+ await loadCloudHistory();
 }
 async function signInWithGoogle(){
- if(!sb){msg.textContent="Google sign-in is not configured in this copy. You can use every scanner as a guest; no account is required.";return}
- try{const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)msg.textContent=error.message}
- catch(e){msg.textContent="Sign-in could not start. Please continue as a guest."}
+ if(!sb){msg.textContent="The security connection could not load. Please refresh and try again.";return}
+ msg.textContent="Opening secure Google sign-in…";
+ try{
+  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+  if(error)msg.textContent=error.message;
+ }catch(e){msg.textContent="Sign-in could not start. Please try again."}
 }
 document.getElementById("googleBtn").addEventListener("click",signInWithGoogle);
 
 /* ---------- Show who is logged in ---------- */
 function showUser(session){
  const u=session&&session.user;
+ currentUser=u||null;
  document.getElementById("authBtns").hidden=!!u;
  document.getElementById("userBox").hidden=!u;
  if(u){
-  document.getElementById("userName").textContent=(u.user_metadata&&u.user_metadata.full_name)||u.email||"";
+  document.getElementById("userName").textContent=(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email||"";
   if(dlg.open)dlg.close();
+  setTimeout(()=>{ensureProfile(u).then(loadCloudHistory).catch(e=>console.warn("ScamShield account sync failed:",e))},0);
+ }else{
+  cloudHistory=null;
+  renderVault();renderDNA();
  }
 }
 document.getElementById("continueGuest").addEventListener("click",()=>{
  document.getElementById("authBtns").hidden=true;document.getElementById("userBox").hidden=false;
  document.getElementById("userName").textContent="Guest mode";dlg.close();
 });
-document.getElementById("logoutBtn").addEventListener("click",()=>{
- if(sb)sb.auth.signOut();else{document.getElementById("userBox").hidden=true;document.getElementById("authBtns").hidden=false;}
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ if(sb){const {error}=await sb.auth.signOut();if(error)msg.textContent=error.message}
+ else{document.getElementById("userBox").hidden=true;document.getElementById("authBtns").hidden=false;}
 });
 if(sb){
  sb.auth.getSession().then(({data})=>showUser(data.session));
@@ -1030,22 +1072,24 @@ function extractIndicator(text){
  try{const u=new URL(/^https?:\/\//i.test(m[0])?m[0]:"https://"+m[0]);return u.hostname.toLowerCase().replace(/^www\./,"")}catch(e){return ""}
 }
 function scannerLabel(){return ({url:"URL",message:"Message",email:"Email",screenshot:"Screenshot",qr:"QR code",file:"File / media"})[location.hash.slice(1)]||"Scan"}
+function visibleHistory(){return currentUser&&Array.isArray(cloudHistory)?cloudHistory:getHistory()}
 function saveScanSummary(o){
  const score=typeof o.score==="number"?Math.max(0,Math.min(100,o.score)):null;
  const item={id:(Date.now()+Math.random()).toString(36),date:new Date().toISOString(),scanner:scannerLabel(),title:o.title||TITLE[o.lv||level(score||0)],level:o.lv||level(score||0),score,indicator:currentIndicator||"",signals:(o.reasons||[]).filter(x=>!/^Text we read:|^The QR code contains:/i.test(x)).length};
  const h=getHistory();h.unshift(item);putHistory(h);renderVault();renderDNA();
+ if(currentUser&&sb)void saveCloudScan(item);
 }
 function renderVault(){
- const host=$("vaultList");if(!host)return;host.replaceChildren();const h=getHistory();
+ const host=$("vaultList");if(!host)return;host.replaceChildren();const h=visibleHistory();
  if(!h.length){host.append(el("p","fine","No scans saved yet. Complete a scan to see its summary here."));return}
  h.forEach(x=>{const d=el("div","workspace-item");const top=el("strong",null,x.title);const meta=el("p","fine",new Date(x.date).toLocaleString()+" · "+x.scanner+" scanner · "+(x.score==null?"No score":x.score+"/100 risk score")+(x.indicator?" · "+x.indicator:""));d.append(top,meta);host.append(d)})
 }
 function renderDNA(){
- const host=$("dnaResults");if(!host)return;host.replaceChildren();const h=getHistory().filter(x=>x.indicator);const groups={};h.forEach(x=>(groups[x.indicator]??=[]).push(x));const entries=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);
+ const host=$("dnaResults");if(!host)return;host.replaceChildren();const h=visibleHistory().filter(x=>x.indicator);const groups={};h.forEach(x=>(groups[x.indicator]??=[]).push(x));const entries=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);
  if(!entries.length){host.append(el("p","fine","No matching domains or file fingerprints have been collected yet. Scan a link, message, email or QR code first."));return}
  entries.forEach(([key,items])=>{const d=el("div","workspace-item");const title=el("strong",null,key);const meta=el("p","fine",items.length+" saved observation"+(items.length===1?"":"s")+" · "+items.map(x=>x.scanner).join(", "));const status=el("p","fine",items.length>1?"Repeated indicator in your local scan history — review these events together.":"Seen once in your local history — no repeated connection established.");d.append(title,meta,status);host.append(d)})
 }
-function exportHistory(){const data={product:"ScamShield",exportedAt:new Date().toISOString(),notice:"Local scan summaries only. Original message/file contents are not included.",scans:getHistory()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=el("a");a.href=url;a.download="scamshield-scan-history.json";a.click();URL.revokeObjectURL(url)}
+function exportHistory(){const data={product:"ScamShield",exportedAt:new Date().toISOString(),notice:"Scan summaries only. Original message/file contents are not included.",scans:visibleHistory()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=el("a");a.href=url;a.download="scamshield-scan-history.json";a.click();URL.revokeObjectURL(url)}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const ADV={safe:"We found no warning signs. Still, only go ahead if you were expecting it.",care:"Some things look wrong. Do not enter details or pay. Ask someone you trust first.",bad:"Do not tap, reply or pay. Delete it. If you already did, see “I think I’ve been scammed” below."};
 const TITLE={safe:"Looks safe",care:"Be careful",bad:"Likely a scam"};
@@ -1258,7 +1302,15 @@ document.querySelector('[data-w="money"]').click();
 /* Local workspaces */
 $("refreshDNA").addEventListener("click",renderDNA);
 $("exportHistory").addEventListener("click",exportHistory);
-$("clearHistory").addEventListener("click",()=>{if(confirm("Delete all scan summaries saved in this browser?")){localStorage.removeItem(HISTORY_KEY);renderVault();renderDNA()}});
+$("clearHistory").addEventListener("click",async()=>{
+ if(!confirm(currentUser?"Delete all scan summaries saved to your account and this browser?":"Delete all scan summaries saved in this browser?"))return;
+ localStorage.removeItem(HISTORY_KEY);
+ if(currentUser&&sb){
+  const {error}=await sb.from("scan_history").delete().eq("user_id",currentUser.id);
+  if(error){console.warn("Cloud history could not be deleted:",error.message);alert("Browser history was cleared, but cloud history could not be deleted. Please try again.");}
+  else await loadCloudHistory();
+ }else{renderVault();renderDNA()}
+});
 $("makeDraft").addEventListener("click",()=>{
  const date=$("incidentDate").value.trim(),amount=$("incidentAmount").value.trim(),ref=$("incidentRef").value.trim(),platform=$("incidentPlatform").value.trim(),desc=$("incidentDescription").value.trim();
  if(!desc){$("complaintDraft").value="Please describe what happened first.";return}
