@@ -2577,7 +2577,51 @@ function setupReviewDashboard(){
  getDemoReviewRows();
  $("demoRequestReviewBtn").addEventListener("click",requestDemoFalsePositive);
  $("resetReviewDemoBtn").addEventListener("click",()=>{
-  saveDe
+  saveDemoReviewRows(phase2DemoSeed());
+  renderReviewDashboard();
+  $("demoRequestStatus").textContent="Demo reset. The false-positive challenge is ready to replay.";
+ });
+ $("reviewSearch").addEventListener("input",renderReviewDashboard);
+ $("reviewFilter").addEventListener("change",renderReviewDashboard);
+ $("closeReviewDialog").addEventListener("click",()=>$("reviewDetailDialog").close());
+ $("reviewDecisionForm").addEventListener("submit",saveReviewDecision);
+ $("markReviewResolvedBtn").addEventListener("click",markReviewResolved);
+ $("reviewDetailDialog").addEventListener("click",event=>{if(event.target===$("reviewDetailDialog"))$("reviewDetailDialog").close()});
+ renderReviewDashboard();
+ if(reviewPollTimer)clearInterval(reviewPollTimer);
+ reviewPollTimer=setInterval(()=>{if(location.hash==="#defence")void loadReviewRequests()},12000);
+}
+
+/* Local workspaces */
+$("refreshDNA").addEventListener("click",renderDNA);
+$("exportHistory").addEventListener("click",exportHistory);
+$("clearHistory").addEventListener("click",async()=>{
+ if(!confirm(currentUser?"Delete all scan summaries saved to your account and this browser?":"Delete all scan summaries saved in this browser?"))return;
+ localStorage.removeItem(HISTORY_KEY);
+ if(currentUser&&sb){
+  const {error}=await sb.from("scan_history").delete().eq("user_id",currentUser.id);
+  if(error){console.warn("Cloud history could not be deleted:",error.message);alert("Browser history was cleared, but cloud history could not be deleted. Please try again.");}
+  else await loadCloudHistory();
+ }else{renderVault();renderDNA()}
+});
+$("makeDraft").addEventListener("click",()=>{
+ const date=$("incidentDate").value.trim(),amount=$("incidentAmount").value.trim(),ref=$("incidentRef").value.trim(),platform=$("incidentPlatform").value.trim(),desc=$("incidentDescription").value.trim();
+ if(!desc){$("complaintDraft").value="Please describe what happened first.";return}
+ const lines=["CYBERCRIME COMPLAINT — DRAFT ONLY","","I wish to report a suspected cybercrime / online fraud.","Incident date / time: "+(date||"Not provided"),"Amount involved: "+(amount||"Not provided"),"Bank / app / platform: "+(platform||"Not provided"),"Transaction reference / UTR: "+(ref||"Not provided"),"","Description of incident:",desc,"","I can provide relevant screenshots, messages, transaction records and other evidence to the investigating authority.","I request that the incident be recorded and investigated.","","This draft has not been submitted. For financial fraud, call 1930 immediately and report through https://cybercrime.gov.in/."];
+ $("complaintDraft").value=lines.join("\n");
+});
+$("copyDraft").addEventListener("click",async()=>{const t=$("complaintDraft");if(!t.value){t.value="Generate the draft first.";return}try{await navigator.clipboard.writeText(t.value);$("copyDraft").textContent="Copied ✓";setTimeout(()=>$("copyDraft").textContent="Copy draft",1800)}catch(e){t.focus();t.select();document.execCommand("copy");$("copyDraft").textContent="Copy selected text"}});
+function updateBusinessProgress(){const inputs=[...document.querySelectorAll("[data-business-check]")];const count=inputs.filter(x=>x.checked).length;$("businessProgress").textContent=count+" of "+inputs.length+" controls completed";try{localStorage.setItem("scamshield_business_checks",JSON.stringify(inputs.map(x=>x.checked)))}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem("scamshield_business_checks")||"[]");document.querySelectorAll("[data-business-check]").forEach((x,i)=>x.checked=!!saved[i])}catch(e){}
+document.querySelectorAll("[data-business-check]").forEach(x=>x.addEventListener("change",updateBusinessProgress));
+$("resetBusiness").addEventListener("click",()=>{document.querySelectorAll("[data-business-check]").forEach(x=>x.checked=false);updateBusinessProgress()});updateBusinessProgress();
+$("submitQuiz").addEventListener("click",()=>{let score=0,answered=0;["q1","q2","q3"].forEach(q=>{const v=document.querySelector('input[name="'+q+'"]:checked');if(v){answered++;score+=Number(v.value)}});$("quizResult").textContent=answered<3?"Answer all 3 questions to see your score.":"You scored "+score+"/3. "+(score===3?"Excellent — you chose the safer action each time.":"Review the safety rules above and try again.")});
+renderVault();renderDNA();
+setupReviewDashboard();
+route();
+</script>
+
+
 <!-- Floating Gemini help chat -->
 <button id="geminiHelpLauncher" class="gemini-help-launcher" type="button" aria-label="Ask Gemini for help" aria-expanded="false" aria-controls="geminiHelpPanel">
  <span class="gemini-help-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><defs><linearGradient id="geminiHelpGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiHelpGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span>
@@ -2700,50 +2744,5 @@ function setupReviewDashboard(){
  });
 })();
 </script>
-
-moReviewRows(phase2DemoSeed());
-  renderReviewDashboard();
-  $("demoRequestStatus").textContent="Demo reset. The false-positive challenge is ready to replay.";
- });
- $("reviewSearch").addEventListener("input",renderReviewDashboard);
- $("reviewFilter").addEventListener("change",renderReviewDashboard);
- $("closeReviewDialog").addEventListener("click",()=>$("reviewDetailDialog").close());
- $("reviewDecisionForm").addEventListener("submit",saveReviewDecision);
- $("markReviewResolvedBtn").addEventListener("click",markReviewResolved);
- $("reviewDetailDialog").addEventListener("click",event=>{if(event.target===$("reviewDetailDialog"))$("reviewDetailDialog").close()});
- renderReviewDashboard();
- if(reviewPollTimer)clearInterval(reviewPollTimer);
- reviewPollTimer=setInterval(()=>{if(location.hash==="#defence")void loadReviewRequests()},12000);
-}
-
-/* Local workspaces */
-$("refreshDNA").addEventListener("click",renderDNA);
-$("exportHistory").addEventListener("click",exportHistory);
-$("clearHistory").addEventListener("click",async()=>{
- if(!confirm(currentUser?"Delete all scan summaries saved to your account and this browser?":"Delete all scan summaries saved in this browser?"))return;
- localStorage.removeItem(HISTORY_KEY);
- if(currentUser&&sb){
-  const {error}=await sb.from("scan_history").delete().eq("user_id",currentUser.id);
-  if(error){console.warn("Cloud history could not be deleted:",error.message);alert("Browser history was cleared, but cloud history could not be deleted. Please try again.");}
-  else await loadCloudHistory();
- }else{renderVault();renderDNA()}
-});
-$("makeDraft").addEventListener("click",()=>{
- const date=$("incidentDate").value.trim(),amount=$("incidentAmount").value.trim(),ref=$("incidentRef").value.trim(),platform=$("incidentPlatform").value.trim(),desc=$("incidentDescription").value.trim();
- if(!desc){$("complaintDraft").value="Please describe what happened first.";return}
- const lines=["CYBERCRIME COMPLAINT — DRAFT ONLY","","I wish to report a suspected cybercrime / online fraud.","Incident date / time: "+(date||"Not provided"),"Amount involved: "+(amount||"Not provided"),"Bank / app / platform: "+(platform||"Not provided"),"Transaction reference / UTR: "+(ref||"Not provided"),"","Description of incident:",desc,"","I can provide relevant screenshots, messages, transaction records and other evidence to the investigating authority.","I request that the incident be recorded and investigated.","","This draft has not been submitted. For financial fraud, call 1930 immediately and report through https://cybercrime.gov.in/."];
- $("complaintDraft").value=lines.join("\n");
-});
-$("copyDraft").addEventListener("click",async()=>{const t=$("complaintDraft");if(!t.value){t.value="Generate the draft first.";return}try{await navigator.clipboard.writeText(t.value);$("copyDraft").textContent="Copied ✓";setTimeout(()=>$("copyDraft").textContent="Copy draft",1800)}catch(e){t.focus();t.select();document.execCommand("copy");$("copyDraft").textContent="Copy selected text"}});
-function updateBusinessProgress(){const inputs=[...document.querySelectorAll("[data-business-check]")];const count=inputs.filter(x=>x.checked).length;$("businessProgress").textContent=count+" of "+inputs.length+" controls completed";try{localStorage.setItem("scamshield_business_checks",JSON.stringify(inputs.map(x=>x.checked)))}catch(e){}}
-try{const saved=JSON.parse(localStorage.getItem("scamshield_business_checks")||"[]");document.querySelectorAll("[data-business-check]").forEach((x,i)=>x.checked=!!saved[i])}catch(e){}
-document.querySelectorAll("[data-business-check]").forEach(x=>x.addEventListener("change",updateBusinessProgress));
-$("resetBusiness").addEventListener("click",()=>{document.querySelectorAll("[data-business-check]").forEach(x=>x.checked=false);updateBusinessProgress()});updateBusinessProgress();
-$("submitQuiz").addEventListener("click",()=>{let score=0,answered=0;["q1","q2","q3"].forEach(q=>{const v=document.querySelector('input[name="'+q+'"]:checked');if(v){answered++;score+=Number(v.value)}});$("quizResult").textContent=answered<3?"Answer all 3 questions to see your score.":"You scored "+score+"/3. "+(score===3?"Excellent — you chose the safer action each time.":"Review the safety rules above and try again.")});
-renderVault();renderDNA();
-setupReviewDashboard();
-route();
-</script>
-
 </body>
 </html>
