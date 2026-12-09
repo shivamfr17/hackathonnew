@@ -103,6 +103,23 @@ dialog p{margin-bottom:22px}
 .gemini-loading-title{font-size:20px;line-height:1.25;color:#1f3b6e;font-weight:800}
 .gemini-loading-sub{font-size:13px;color:#657895;margin-top:4px}
 .gemini-loading-file{font-size:12px;color:#607493;overflow-wrap:anywhere}
+.gemini-loading-card{gap:18px;position:relative;overflow:hidden}
+.gemini-loading-row{align-items:center}
+.gemini-loading-copy{min-width:0;flex:1}
+.scan-live-pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:900;letter-spacing:.08em;color:#16734f;background:#e8f8f0;border-radius:999px;padding:4px 9px;margin:0 0 7px}
+.scan-live-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#18a66b;box-shadow:0 0 0 3px rgba(24,166,107,.13);animation:scan-pulse 1.2s ease-in-out infinite}
+.scan-progress-track{height:7px;border-radius:99px;background:#e4edff;overflow:hidden}
+.scan-progress-track i{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#3478f0,#7cafff,#3478f0);animation:scan-sweep 1.35s ease-in-out infinite}
+.scan-stage-list{display:flex;flex-wrap:wrap;gap:8px}
+.scan-stage-list span{font-size:11px;font-weight:700;color:#8392aa;background:#f1f5fb;border:1px solid #e2eaf7;border-radius:999px;padding:6px 10px}
+.scan-stage-list span.is-current{color:#245dc1;background:#edf4ff;border-color:#bcd2fa}
+.scan-stage-list span.is-done{color:#16734f;background:#e8f8f0;border-color:#c6ecd9}
+.scan-elapsed{font-variant-numeric:tabular-nums}
+.go:disabled{opacity:.76;cursor:wait;filter:saturate(.8)}
+@keyframes scan-sweep{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@keyframes scan-pulse{50%{opacity:.35;transform:scale(.78)}}
+@media(prefers-reduced-motion:reduce){.scan-progress-track i,.scan-live-pill:before{animation:none}.scan-progress-track i{width:100%;opacity:.5}}
+
 @keyframes gemini-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.gemini-spinner{animation:none;border-top-color:#3478f0}}
 .panel label{display:block;font-weight:700;color:var(--ink);margin-bottom:8px}
@@ -1120,6 +1137,7 @@ const ADV={safe:"We found no warning signs. Still, only go ahead if you were exp
 const TITLE={safe:"Looks safe",care:"Be careful",bad:"Likely a scam"};
 function list(items){const ul=el("ul");items.forEach(t=>ul.append(el("li",null,t)));return ul}
 function show(o){
+ finishScanProgress();
  const lv=o.lv||level(o.score||0);
  if(!o.skipHistory && ["#url","#message","#email","#screenshot","#qr","#file"].includes(location.hash))saveScanSummary({...o,lv});
  const box=el("div","res "+lv);
@@ -1162,7 +1180,62 @@ function addNote(o,text){
  o.note=[o.note,text].filter(Boolean).join(" ");
  return o;
 }
+let scanProgressStartedAt=0;
+let scanProgressTimer=null;
+let scanProgressCard=null;
+function updateScanProgress(phase,heading,subtitle){
+ if(!scanProgressCard)return;
+ scanProgressCard.dataset.phase=phase;
+ const title=scanProgressCard.querySelector(".gemini-loading-title");
+ const sub=scanProgressCard.querySelector(".gemini-loading-sub");
+ const elapsed=scanProgressCard.querySelector(".scan-elapsed");
+ if(title&&heading)title.textContent=heading;
+ if(sub&&subtitle)sub.textContent=subtitle;
+ const order={local:0,gemini:1};
+ const active=order[phase]??1;
+ scanProgressCard.querySelectorAll("[data-scan-step]").forEach((step,i)=>{
+  step.classList.toggle("is-current",i===active);
+  step.classList.toggle("is-done",i<active);
+ });
+ if(elapsed)elapsed.textContent="Elapsed: "+Math.floor((Date.now()-scanProgressStartedAt)/1000)+"s";
+}
+function startScanProgress(scanner,file=null){
+ finishScanProgress();
+ scanProgressStartedAt=Date.now();
+ const names={url:"website link",message:"message",email:"email",screenshot:"screenshot",qr:"QR code",file:"file or media"};
+ const card=el("div","res care gemini-loading-card");
+ const top=el("div","gemini-loading-row");
+ const spinner=el("span","gemini-spinner");spinner.setAttribute("aria-hidden","true");
+ const copy=el("div","gemini-loading-copy");
+ copy.append(el("p","gemini-loading-model","SCAMSHIELD SCAN"));
+ const live=el("span","scan-live-pill","LIVE");
+ copy.append(live);
+ copy.append(el("h3","gemini-loading-title","Starting your "+(names[scanner]||"content")+" scan"));
+ copy.append(el("p","gemini-loading-sub","Preparing the scanner and checking your input…"));
+ top.append(spinner,copy);
+ card.append(top);
+ const track=el("div","scan-progress-track");track.append(el("i"));card.append(track);
+ const steps=el("div","scan-stage-list");
+ [["local","1  Local checks"],["gemini","2  Gemini AI analysis"]].forEach(([key,label])=>{
+  const item=el("span",null,label);item.dataset.scanStep=key;steps.append(item);
+ });
+ card.append(steps);
+ if(file&&file.name)card.append(el("p","gemini-loading-file","File: "+file.name));
+ const elapsed=el("p","gemini-loading-file scan-elapsed","Elapsed: 0s");card.append(elapsed);
+ card.setAttribute("role","status");card.setAttribute("aria-live","polite");
+ resBox.replaceChildren(card);scanProgressCard=card;
+ updateScanProgress("local","Starting your "+(names[scanner]||"content")+" scan","Preparing the scanner and checking your input…");
+ card.scrollIntoView({behavior:"smooth",block:"nearest"});
+ scanProgressTimer=setInterval(()=>{
+  if(elapsed)elapsed.textContent="Elapsed: "+Math.floor((Date.now()-scanProgressStartedAt)/1000)+"s";
+ },500);
+}
 function showGeminiLoading(scanner,base={},file=null){
+ if(!scanProgressCard)startScanProgress(scanner,file);
+ if(file&&file.name&&!scanProgressCard.querySelector(".gemini-loading-file:not(.scan-elapsed)")){
+  scanProgressCard.append(el("p","gemini-loading-file","File: "+file.name));
+ }
+ if(base.preview&&!scanProgressCard.contains(base.preview))scanProgressCard.append(base.preview);
  const isImage=!!(file&&file.type&&file.type.startsWith("image/"));
  const isVideo=!!(file&&file.type&&file.type.startsWith("video/"));
  const isAudio=!!(file&&file.type&&file.type.startsWith("audio/"));
@@ -1174,22 +1247,13 @@ function showGeminiLoading(scanner,base={},file=null){
   scanner==="url"?"Gemini is checking this website link":
   scanner==="email"?"Gemini is reviewing this email":
   scanner==="message"?"Gemini is analysing this message":"Gemini is checking your content";
- const card=el("div","res care gemini-loading-card");
- const row=el("div","gemini-loading-row");
- const spinner=el("span","gemini-spinner");
- spinner.setAttribute("aria-hidden","true");
- const copy=el("div","gemini-loading-copy");
- copy.append(el("p","gemini-loading-model","GEMINI 3.8 FLASH"));
- copy.append(el("h3","gemini-loading-title",heading));
- copy.append(el("p","gemini-loading-sub","Looking for phishing, impersonation, payment tricks and suspicious requests…"));
- row.append(spinner,copy);
- card.append(row);
- if(file&&file.name)card.append(el("p","gemini-loading-file","File: "+file.name));
- if(base.preview)card.append(base.preview);
- card.setAttribute("role","status");
- card.setAttribute("aria-live","polite");
- resBox.replaceChildren(card);
- card.scrollIntoView({behavior:"smooth",block:"nearest"});
+ scanProgressCard.querySelector(".gemini-loading-model").textContent="GEMINI 3.8 FLASH";
+ scanProgressCard.querySelector(".scan-live-pill").textContent="LIVE ANALYSIS";
+ updateScanProgress("gemini",heading,"Connecting to Gemini and preparing the analysis…");
+}
+function finishScanProgress(){
+ if(scanProgressTimer){clearInterval(scanProgressTimer);scanProgressTimer=null}
+ scanProgressCard=null;
 }
 async function runGeminiScan(base,scanner,options={},file=null){
  showGeminiLoading(scanner,base,file);
@@ -1228,6 +1292,7 @@ async function addGeminiAnalysis(base,scanner,{content="",file=null}={}){
   }
  }
  try{
+  updateScanProgress("gemini","Gemini is analysing your content","Reviewing suspicious patterns, sender claims and payment requests…");
   const {data,error}=await sb.functions.invoke("scamshield-gemini",{body});
   if(error){
    let message=error.message||"Gemini request failed.";
@@ -1376,32 +1441,76 @@ document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{
  if(k==="email"){$("in-from").value=EX.from;$("in-email").value=EX.email}
  else $("in-"+k).value=EX[k];
 });
+let scanInProgress=false;
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=async()=>{
+ if(scanInProgress)return;
  const k=b.dataset.go;
+ const required={
+  link:()=>!!$("in-link").value.trim(),
+  message:()=>!!$("in-message").value.trim(),
+  email:()=>!!($("in-email").value.trim()||$("in-from").value.trim()),
+  shot:()=>$("in-shot").files.length>0,
+  qr:()=>$("in-qr").files.length>0,
+  file:()=>$("in-file").files.length>0
+ };
+ if(required[k]&&!required[k]()){
+  const messages={link:"Paste a link first.",message:"Paste a message first.",email:"Paste the email first.",shot:"Add a screenshot first.",qr:"Add a photo of the QR code first.",file:"Add a file first."};
+  return need(messages[k]||"Add something to scan first.");
+ }
+ scanInProgress=true;
+ const buttons=[...document.querySelectorAll("[data-go]")];
+ buttons.forEach(button=>{
+  button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;
+  button.disabled=true;
+  if(button===b){button.textContent="Scanning…";button.setAttribute("aria-busy","true")}
+ });
+ const selectedFile=k==="shot"?$("in-shot").files[0]:k==="qr"?$("in-qr").files[0]:k==="file"?$("in-file").files[0]:null;
+ startScanProgress(k,selectedFile);
+ // Give the browser two paint frames so the loading panel appears before OCR,
+ // QR decoding, hashing or any other scanner work begins.
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
  try{
+  updateScanProgress("local","Running local safety checks","Checking the input for common warning signs…");
   if(k==="link"){
-   const v=$("in-link").value.trim();if(!v)return need("Paste a link first.");
+   const v=$("in-link").value.trim();
    currentIndicator=extractIndicator(v);const a=analyzeUrl(v);a.empty="No warning signs matched the rules in this link.";a.note="Local link checks do not open the website, follow redirects or query a live phishing database.";await runGeminiScan(a,"url",{content:"URL to review: "+v});
   }else if(k==="message"){
-   const v=$("in-message").value.trim();if(!v)return need("Paste a message first.");
+   const v=$("in-message").value.trim();
    currentIndicator=extractIndicator(v);const a=analyzeMessage(v);a.empty="No warning signs matched the rules in this message.";a.note="Verify unexpected requests through a trusted channel.";await runGeminiScan(a,"message",{content:v});
   }else if(k==="email"){
    const body=$("in-email").value.trim(),from=$("in-from").value.trim();
-   if(!body&&!from)return need("Paste the email first.");
    currentIndicator=extractIndicator((from||"")+" "+body);const a=analyzeEmail(from,body);a.empty="No warning signs matched the rules in this email.";a.note="The sender's identity and email headers are not independently verified. Do not open unexpected attachments.";await runGeminiScan(a,"email",{content:"From: "+from+"\nEmail body:\n"+body});
   }else if(k==="shot"){
-   const f=$("in-shot").files[0];if(!f)return need("Add a screenshot first.");
-   currentIndicator="";const a=await checkShot(f);const extracted=(a.reasons||[]).find(x=>String(x).startsWith("Text we read:"))||"";await runGeminiScan(a,"screenshot",{content:extracted,file:f},f);
+   const f=selectedFile;
+   updateScanProgress("local","Reading screenshot with OCR","Extracting text from the screenshot before the safety review…");
+   const a=await checkShot(f);
+   const extracted=(a.reasons||[]).find(x=>String(x).startsWith("Text we read:"))||"";
+   await runGeminiScan(a,"screenshot",{content:extracted,file:f},f);
   }else if(k==="qr"){
-   const f=$("in-qr").files[0];if(!f)return need("Add a photo of the QR code first.");
+   const f=selectedFile;
+   updateScanProgress("local","Reading the QR code","Decoding the QR image without opening its destination…");
    const data=await readQR(f);
-   if(!data)return show({lv:"care",title:"No QR code found",advice:"Try a clearer, closer photo of just the QR code."});
+   if(!data){show({lv:"care",title:"No QR code found",advice:"Try a clearer, closer photo of just the QR code."});return}
    currentIndicator=extractIndicator(data);await runGeminiScan(checkQRText(data),"qr",{content:"Decoded QR content: "+data,file:f},f);
   }else{
-   const f=$("in-file").files[0];if(!f)return need("Add a file first.");
-   currentIndicator="";const a=/^(image|video|audio)\//.test(f.type)?await checkMedia(f):await checkFile(f);const meta="File name: "+f.name+"\nMIME type: "+(f.type||"unknown")+"\nSize: "+f.size+" bytes.";await runGeminiScan(a,"file",{content:meta,file:f},f);
+   const f=selectedFile;
+   updateScanProgress("local","Inspecting your file","Checking file details and preparing its preview…");
+   currentIndicator="";
+   const a=/^(image|video|audio)\//.test(f.type)?await checkMedia(f):await checkFile(f);
+   const meta="File name: "+f.name+"\nMIME type: "+(f.type||"unknown")+"\nSize: "+f.size+" bytes.";
+   await runGeminiScan(a,"file",{content:meta,file:f},f);
   }
- }catch(e){show({lv:"care",title:"Could not check this",advice:"Something went wrong. Try again or use a different file."})}
+ }catch(e){
+  show({lv:"care",title:"Could not check this",advice:"Something went wrong. Try again or use a different file."});
+ }finally{
+  finishScanProgress();
+  scanInProgress=false;
+  buttons.forEach(button=>{
+   button.disabled=false;
+   button.textContent=button.dataset.idleLabel||button.textContent;
+   button.removeAttribute("aria-busy");
+  });
+ }
 });
 
 /* Pages: scanner list or one scanner (#url, #message, #email, #screenshot, #qr, #file) */
