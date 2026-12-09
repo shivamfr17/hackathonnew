@@ -623,6 +623,124 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
  .gemini-header-brand{padding:5px 8px}
 }
 
+
+/* PHASE 2 — Digital Defence Protocol */
+.defence-command{scroll-margin-top:100px}
+.defence-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:12px 0 18px}
+.defence-heading h2{font-size:clamp(29px,4vw,44px);margin:0 0 8px}
+.defence-eyebrow{font-size:10px;letter-spacing:.16em;font-weight:900;color:#7feb95;margin:0 0 6px}
+.defence-system-state{display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #31583a;border-radius:999px;background:#0a1b0d;color:#b1ffc0;font-size:10px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.defence-state-dot{width:8px;height:8px;border-radius:50%;background:#4df17b;box-shadow:0 0 0 4px rgba(77,241,123,.13)}
+.defence-notice{padding:11px 14px;margin:0 0 16px;border:1px solid #2b5233;border-radius:12px;background:#0a190c;color:#a9c9af;font-size:12px}
+.defence-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}
+.defence-stat{min-width:0;padding:15px 13px;border:1px solid #294a30;border-radius:14px;background:linear-gradient(145deg,#0c1b10,#08120a);box-shadow:inset 0 1px 0 rgba(200,255,205,.035)}
+.defence-stat span{display:block;font-size:9px;letter-spacing:.09em;font-weight:900;color:#91b499;line-height:1.35;min-height:24px}
+.defence-stat strong{display:block;font-size:27px;line-height:1.1;color:#ecffef;margin:8px 0 5px;font-variant-numeric:tabular-nums}
+.defence-stat small{display:block;color:#86a68d;font-size:10px;line-height:1.4}
+.defence-stat.jarvis-stat{border-color:#246b78;box-shadow:inset 0 0 18px rgba(50,201,223,.045)}
+.defence-stat.jarvis-stat span,.defence-stat.jarvis-stat strong{color:#8ceeff}
+.defence-stat.ultron-stat{border-color:#71363b;box-shadow:inset 0 0 18px rgba(240,67,79,.045)}
+.defence-stat.ultron-stat span,.defence-stat.ultron-stat strong{color:#ff8991}
+.threat-indicator-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 20px;border:1px solid #41572d;border-radius:16px;background:linear-gradient(110deg,#101f10,#10180c 62%,#1a1510);margin:14px 0 20px}
+.threat-indicator-copy h3{font-size:24px;color:#c7ff8a;margin:0 0 4px;letter-spacing:.08em}
+.threat-indicator-copy p:last-child{font-size:12px;color:#a5bd99;margin:0}
+.threat-indicator-meter{width:min(45%,360px);display:flex;align-items:center;gap:12px}
+.threat-indicator-meter strong{white-space:nowrap;color:#d9efb5;font-size:12px;font-variant-numeric:tabular-nums}
+.threat-indicator-track{height:12px;flex:1;border-radius:999px;background:#273521;overflow:hidden;border:1px solid #3e5a34}
+.threat-indicator-track i{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#32d36a,#b6e84d,#ee5056);transition:width .35s ease}
+.false-positive-demo{padding:19px 20px;border:1px solid #47703d;border-radius:16px;background:linear-gradient(145deg,#102015,#0b160e);margin:18px 0 22px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.demo-header,.review-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.demo-header h3,.review-panel-heading h3{font-size:21px;color:#edffef;margin:0 0 5px}
+.demo-only-badge{font-size:9px;font-weight:900;letter-spacing:.12em;color:#c6ff9a;background:#1a351a;border:1px solid #567c42;border-radius:999px;padding:6px 9px;white-space:nowrap}
+.demo-message{margin:13px 0;padding:15px 17px;border-left:3px solid #78e68b;border-radius:0 12px 12px 0;background:#08140b;color:#d8eddb;font-size:14px;line-height:1.7}
+.demo-auto-result{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+.demo-auto-result span{font-size:9px;letter-spacing:.1em;font-weight:900;color:#92ad97}
+.demo-auto-result strong{font-size:11px;color:#ff8b92;background:#37191d;border:1px solid #75353b;border-radius:999px;padding:5px 9px}
+.demo-auto-result b{font-size:12px;color:#ffb7a0}
+.demo-actions{align-items:center}
+.demo-actions .go{padding:10px 19px}
+.defence-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.defence-zone{min-width:0;padding:17px;border-radius:18px;background:#08150b;border:1px solid #2d4c34;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.jarvis-zone{background:linear-gradient(145deg,#0b1c1c,#071511 75%);border-color:#286b72;box-shadow:0 0 25px rgba(40,190,210,.06)}
+.ultron-zone{background:linear-gradient(145deg,#1a1012,#100d0f 75%);border-color:#74353c;box-shadow:0 0 25px rgba(230,55,70,.05)}
+.defence-zone-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;margin-bottom:12px;border-bottom:1px solid rgba(160,210,170,.14)}
+.defence-zone-heading h3{font-size:19px;letter-spacing:.07em;margin:0 0 4px;color:#eaffed}
+.jarvis-zone .defence-zone-heading h3,.jarvis-zone .defence-eyebrow{color:#82eafa}
+.ultron-zone .defence-zone-heading h3,.ultron-zone .defence-eyebrow{color:#ff7d88}
+.defence-zone-heading p:last-child{font-size:11px;color:#9eb6a3;margin:0}
+.zone-count{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#10251a;border:1px solid #3b6643;color:#dcffe1;font-size:17px;font-weight:900}
+.jarvis-zone .zone-count{background:#0c2b31;border-color:#317b85;color:#9af1ff}
+.ultron-zone .zone-count{background:#35191d;border-color:#813a41;color:#ff9aa1}
+.defence-report-list{display:grid;gap:10px;min-width:0}
+.defence-report-card{padding:13px;border:1px solid #2b4831;border-radius:13px;background:rgba(3,12,6,.72);animation:defence-report-in .22s ease-out both;min-width:0}
+.jarvis-zone .defence-report-card{border-color:#255961;background:rgba(4,23,25,.75)}
+.ultron-zone .defence-report-card{border-color:#573137;background:rgba(24,10,13,.76)}
+.defence-report-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.defence-report-code{font-size:10px;font-weight:900;letter-spacing:.05em;color:#d5eed9;overflow-wrap:anywhere}
+.defence-report-label{font-size:9px;font-weight:900;border-radius:999px;padding:4px 7px;background:#14281a;color:#b9f3c1;border:1px solid #365c3c;white-space:nowrap}
+.defence-report-label.alert{background:#3a171c;color:#ff9ba3;border-color:#7b363f}
+.defence-report-label.wait{background:#332910;color:#ffe1a1;border-color:#79602b}
+.defence-report-excerpt{font-size:12px;color:#a7c0ad;line-height:1.55;margin:9px 0;overflow-wrap:anywhere}
+.defence-report-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#89a892;font-size:10px}
+.defence-report-meta strong{color:#d0e8d4}
+.defence-score{height:5px;background:#1c3020;border-radius:99px;overflow:hidden;margin:10px 0 5px}
+.defence-score i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#41d873,#c5e868)}
+.ultron-zone .defence-score i{background:linear-gradient(90deg,#e8a24c,#ee4959)}
+.defence-card-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.defence-open-btn{padding:7px 11px;border:1px solid #47754e;border-radius:9px;background:#102316;color:#c9ffd1;font-size:10px;font-weight:800}
+.jarvis-zone .defence-open-btn{border-color:#347985;background:#0b2830;color:#a9f2ff}
+.ultron-zone .defence-open-btn{border-color:#86434b;background:#2b1519;color:#ffb2b7}
+.defence-empty{padding:18px 10px;text-align:center;color:#7f9a85;font-size:12px;border:1px dashed #314b35;border-radius:12px}
+.review-panel{padding:18px;margin:18px 0;border:1px solid #2c4b32;border-radius:17px;background:linear-gradient(145deg,#0b190e,#08120a);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.review-panel-heading{align-items:center;margin-bottom:14px}
+.review-panel-heading .fine{margin:4px 0 0;max-width:650px}
+.reviewer-access-label,.activity-live{font-size:9px;letter-spacing:.1em;font-weight:900;color:#a7f7b5;border:1px solid #345d3c;background:#102418;padding:7px 9px;border-radius:999px;white-space:nowrap}
+.activity-live{color:#8debb0}
+.review-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,230px);gap:10px;margin:12px 0 16px}
+.review-filters input,.review-filters select,.review-decision-form select,.review-decision-form textarea{
+ width:100%;font:inherit;color:#e4f8e7;background:#050e07;border:1px solid #31563a;border-radius:10px;padding:11px 13px;min-width:0
+}
+.review-filters input::placeholder,.review-decision-form textarea::placeholder{color:#78977e}
+.review-activity-list{display:grid;gap:0}
+.review-activity-item{display:flex;align-items:flex-start;gap:12px;padding:11px 2px;border-bottom:1px solid rgba(130,180,140,.13)}
+.review-activity-item:last-child{border-bottom:0}
+.review-activity-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#55e27c;margin-top:5px;box-shadow:0 0 0 4px rgba(85,226,124,.09)}
+.review-activity-item strong{display:block;font-size:11px;color:#d8f0dc}
+.review-activity-item small{display:block;font-size:10px;color:#809b86;margin-top:3px}
+.review-status-pill{font-size:9px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.review-status-pill.pending{color:#ffd58b}.review-status-pill.reviewed{color:#91e8fa}.review-status-pill.resolved{color:#90efaa}
+.review-dialog-close{width:34px;height:34px;border:1px solid #42644a;border-radius:10px;background:#0a1a0d;color:#dfffe4;font-size:22px;line-height:1}
+.review-detail-dialog{
+ width:min(92vw,720px);max-width:720px;max-height:88vh;overflow:auto;padding:22px;
+ border:1px solid #47724e!important;border-radius:18px!important;
+ background:linear-gradient(145deg,#0b1a0e,#070f09)!important;color:#d5ead9!important;
+}
+.review-detail-dialog::backdrop{background:rgba(0,0,0,.76);backdrop-filter:blur(4px)}
+.review-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #294a30}
+.review-dialog-header h3{color:#f0fff2;font-size:20px;margin:0}
+.review-modal-body{display:grid;gap:12px}
+.review-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.review-detail-field{min-width:0;padding:10px;border:1px solid #294831;border-radius:10px;background:#0b190e}
+.review-detail-field span{display:block;color:#88a88e;font-size:9px;font-weight:900;letter-spacing:.08em;margin-bottom:5px}
+.review-detail-field strong{display:block;color:#e1f5e4;font-size:12px;overflow-wrap:anywhere}
+.review-original-box{padding:13px;border:1px solid #385b3d;border-radius:11px;background:#040c06}
+.review-original-box strong{display:block;color:#9af3aa;font-size:10px;letter-spacing:.1em;margin-bottom:7px}
+.review-original-box pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d4e8d7;font:12px/1.6 inherit;margin:0;max-height:210px;overflow:auto}
+.review-decision-form{display:grid;gap:9px;margin-top:18px;padding-top:15px;border-top:1px solid #294a30}
+.review-decision-form label{color:#c8e5cd;font-weight:800;font-size:11px}
+.review-decision-form textarea{resize:vertical;min-height:95px}
+.review-decision-form button{padding:10px 16px}
+@keyframes defence-report-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){.defence-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.defence-columns{grid-template-columns:1fr}.threat-indicator-panel{align-items:flex-start;flex-direction:column}.threat-indicator-meter{width:100%}.defence-heading{flex-direction:column}.review-panel-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.defence-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.defence-stat{padding:12px 10px}.defence-stat strong{font-size:24px}.review-filters{grid-template-columns:1fr}.review-detail-dialog{padding:16px}.review-detail-grid{grid-template-columns:1fr}.false-positive-demo{padding:15px}.demo-header{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.defence-report-card{animation:none}.threat-indicator-track i{transition:none}}
+
+.result-review-cta{margin-top:16px;padding:14px;border:1px solid #47704a;border-radius:13px;background:linear-gradient(120deg,#0b1e10,#0b170d)}
+.result-review-cta strong{display:block;color:#e4ffe8;font-size:13px}
+.result-review-cta p{margin:5px 0 10px;color:#a3c9aa}
+.result-review-button{padding:9px 16px;font-size:12px}
+.result-review-button:disabled{opacity:.72;cursor:default}
 </style>
 </head>
 <body>
@@ -643,6 +761,7 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
  <nav aria-label="Main">
   <a href="#home" data-i="home">Home</a>
    <a href="#check" data-i="nav1">Check something</a>
+  <a href="#defence">Defence Centre</a>
   <a href="#learn" data-i="nav2">Learn</a>
   <a href="#help" data-i="nav3">Get help</a>
   <div class="lang">
@@ -994,6 +1113,99 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
  </div>
 </section>
 
+<section id="defence" class="sec tool-workspace defence-command" hidden>
+ <a class="back" href="#check">← Back to scanners</a>
+ <div class="defence-heading">
+  <div>
+   <p class="defence-eyebrow">PHASE 02 / CONFIDENTIAL SURPRISE</p>
+   <h2>J.A.R.V.I.S. vs U.L.T.R.O.N.</h2>
+   <p class="lead">Digital Defence Protocol · Automated detection with accountable human verification.</p>
+  </div>
+  <div class="defence-system-state"><span class="defence-state-dot"></span><span id="defenceAccessBadge">DEMO SYSTEM READY</span></div>
+ </div>
+ <div id="defenceNotice" class="defence-notice" role="status">Simulated reports are stored only in this browser. Real reports use your signed-in ScamShield account.</div>
+
+ <div class="defence-stats" id="reviewStats" aria-live="polite">
+  <article class="defence-stat"><span>TOTAL REPORTS</span><strong id="statTotal">0</strong><small>Demo + live records</small></article>
+  <article class="defence-stat"><span>AUTO-FLAGGED</span><strong id="statFlagged">0</strong><small>Original scanner result</small></article>
+  <article class="defence-stat"><span>AWAITING REVIEW</span><strong id="statPending">0</strong><small>Not yet cleared</small></article>
+  <article class="defence-stat jarvis-stat"><span>MANUALLY CLEARED</span><strong id="statCleared">0</strong><small>Verified legitimate</small></article>
+  <article class="defence-stat ultron-stat"><span>CONFIRMED SUSPICIOUS</span><strong id="statSuspicious">0</strong><small>Human-confirmed threats</small></article>
+  <article class="defence-stat"><span>INCONCLUSIVE</span><strong id="statInconclusive">0</strong><small>Needs more evidence</small></article>
+ </div>
+
+ <section class="threat-indicator-panel">
+  <div class="threat-indicator-copy">
+   <p class="defence-eyebrow">OVERALL THREAT INDICATOR</p>
+   <h3 id="threatLevelText">GUARDED</h3>
+   <p id="threatSummary">Pending and unresolved reports remain in U.L.T.R.O.N.</p>
+  </div>
+  <div class="threat-indicator-meter" aria-label="Overall threat indicator">
+   <div class="threat-indicator-track"><i id="threatIndicatorFill"></i></div>
+   <strong id="threatIndicatorScore">0 / 100</strong>
+  </div>
+ </section>
+
+ <section class="false-positive-demo">
+  <div class="demo-header">
+   <div><p class="defence-eyebrow">MANDATORY HACKATHON DEMONSTRATION</p><h3>False-positive challenge</h3></div>
+   <span class="demo-only-badge">SIMULATED DATA</span>
+  </div>
+  <p class="fine">This sample is intentionally labelled SUSPICIOUS by a simulated rule-based result even though the wording is designed to be a legitimate utility-bill notification. Request review to send it to the U.L.T.R.O.N. queue.</p>
+  <blockquote class="demo-message">“MSEDCL: Your monthly electricity bill is ready. Open the official MSEDCL mobile app to view the bill and payment details. Never share your OTP or UPI PIN with anyone.”</blockquote>
+  <div class="demo-auto-result"><span>ORIGINAL AUTOMATED CLASSIFICATION</span><strong>SUSPICIOUS</strong><b>82 / 100</b></div>
+  <div class="row demo-actions">
+   <button class="go" id="demoRequestReviewBtn" type="button">Request review</button>
+   <span id="demoRequestStatus" class="fine" aria-live="polite">Step 1–3: inspect the false positive, then request human review.</span>
+  </div>
+ </section>
+
+ <div class="defence-columns">
+  <section class="defence-zone jarvis-zone">
+   <div class="defence-zone-heading"><div><p class="defence-eyebrow">J.A.R.V.I.S.</p><h3>CLEARED CONTENT</h3><p>Human-verified legitimate reports only.</p></div><span id="jarvisCount" class="zone-count">0</span></div>
+   <div id="jarvisReports" class="defence-report-list" aria-live="polite"></div>
+  </section>
+  <section class="defence-zone ultron-zone">
+   <div class="defence-zone-heading"><div><p class="defence-eyebrow">U.L.T.R.O.N.</p><h3>THREAT &amp; UNRESOLVED</h3><p>Suspicious, pending and inconclusive reports stay here.</p></div><span id="ultronCount" class="zone-count">0</span></div>
+   <div id="ultronReports" class="defence-report-list" aria-live="polite"></div>
+  </section>
+ </div>
+
+ <section id="reviewQueuePanel" class="review-panel">
+  <div class="review-panel-heading"><div><p class="defence-eyebrow">ADMIN / REVIEWER CONSOLE</p><h3>Review dashboard</h3><p class="fine">Open a report, inspect the original content and preserve the automated result while recording a human decision.</p></div><span class="reviewer-access-label">REVIEWER CONTROL</span></div>
+  <div class="review-filters">
+   <input id="reviewSearch" type="search" placeholder="Search report ID, content or indicator…" aria-label="Search reports">
+   <select id="reviewFilter" aria-label="Filter reports">
+    <option value="all">All reports</option><option value="pending">Pending review</option><option value="SUSPICIOUS">Suspicious</option><option value="LEGITIMATE">Legitimate</option><option value="INCONCLUSIVE">Inconclusive</option>
+   </select>
+  </div>
+  <div id="reviewQueue" class="defence-report-list" aria-live="polite"></div>
+ </section>
+
+ <section class="review-panel" id="myReviewRequestsPanel">
+  <div class="review-panel-heading"><div><p class="defence-eyebrow">REPORTER TRACKING</p><h3>My review requests</h3><p class="fine">Follow pending, reviewed and resolved decisions for reports submitted from this account.</p></div></div>
+  <div id="myReviewRequests" class="defence-report-list" aria-live="polite"></div>
+ </section>
+
+ <section class="review-panel">
+  <div class="review-panel-heading"><div><p class="defence-eyebrow">AUDIT TRAIL</p><h3>Live activity log</h3><p class="fine">Generated from report submission, reviewer decision and resolution timestamps.</p></div><span class="activity-live">● ACTIVITY</span></div>
+  <div id="reviewActivity" class="review-activity-list" aria-live="polite"></div>
+ </section>
+</section>
+
+<dialog id="reviewDetailDialog" class="review-detail-dialog">
+ <div class="review-dialog-header"><div><p class="defence-eyebrow">REPORT INSPECTION</p><h3 id="reviewModalTitle">Report details</h3></div><button type="button" class="review-dialog-close" id="closeReviewDialog" aria-label="Close report details">×</button></div>
+ <div id="reviewModalBody" class="review-modal-body"></div>
+ <form id="reviewDecisionForm" class="review-decision-form">
+  <label for="reviewDecision">Human classification</label>
+  <select id="reviewDecision" required><option value="">Choose a classification</option><option value="SUSPICIOUS">SUSPICIOUS</option><option value="LEGITIMATE">LEGITIMATE</option><option value="INCONCLUSIVE">INCONCLUSIVE</option></select>
+  <label for="reviewReason">Reviewer explanation (required)</label>
+  <textarea id="reviewReason" rows="4" minlength="12" placeholder="Explain the evidence behind this decision. Minimum 12 characters." required></textarea>
+  <div class="row"><button class="go" type="submit" id="saveReviewDecisionBtn">Submit human decision</button><button class="ex" type="button" id="markReviewResolvedBtn">Mark resolved</button></div>
+  <p id="reviewDecisionMessage" class="fine" aria-live="polite"></p>
+ </form>
+</dialog>
+
 <section id="scanner" class="sec" hidden>
  <a class="back" href="#check">&larr; All scanners</a>
  <h2 id="scTitle"></h2>
@@ -1280,6 +1492,7 @@ function showUser(session){
   cloudHistory=null;
   renderVault();renderDNA();
  }
+ setTimeout(()=>{if(typeof loadReviewRequests==="function")void loadReviewRequests()},0);
 }
 document.getElementById("continueGuest").addEventListener("click",()=>{
  document.getElementById("authBtns").hidden=true;document.getElementById("userBox").hidden=false;
@@ -1424,6 +1637,16 @@ function show(o){
  if(o.tips){box.append(el("p","adv","How to check it yourself:"),list(o.tips))}
  (o.links||[]).forEach(l=>{const p=el("p","fine"),a=el("a",null,l[0]);a.href=l[1];a.target="_blank";a.rel="noopener";p.append(a);box.append(p)});
  if(o.note)box.append(el("p","fine",o.note));
+ if(o.reviewContent && (lv==="bad"||lv==="care")){
+  const reviewCta=el("div","result-review-cta");
+  reviewCta.append(el("strong",null,"Think this automated result is incorrect?"));
+  reviewCta.append(el("p","fine","Request a human review. The original automated classification and score will be preserved."));
+  const reviewButton=el("button","go result-review-button","Request human review");
+  reviewButton.type="button";
+  reviewButton.addEventListener("click",()=>requestHumanReview(o,reviewButton));
+  reviewCta.append(reviewButton);
+  box.append(reviewCta);
+ }
  resBox.replaceChildren(box);
  box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -1529,6 +1752,7 @@ function finishScanProgress(){
 async function runGeminiScan(base,scanner,options={},file=null){
  showGeminiLoading(scanner,base,file);
  const result=await addGeminiAnalysis(base,scanner,options);
+ result.reviewContent=String(options.content||"").slice(0,12000);
  show(result);
  return result;
 }
@@ -1793,7 +2017,7 @@ const SC={
  qr:{p:"qr",t:"QR Scanner",d:"Analyse QR codes without opening their destinations."},
  file:{p:"file",t:"File & Media Scanner",d:"Check files, photos, videos and voice notes."}
 };
-const TOOL_SECTIONS=["check","advanced-protection","help","learn","investigation","vault","business"];
+const TOOL_SECTIONS=["check","advanced-protection","help","learn","investigation","vault","business","defence"];
 function route(){
  const h=location.hash.slice(1),sc=SC[h];
  const onTools=!!sc||TOOL_SECTIONS.includes(h);
@@ -1808,7 +2032,7 @@ function route(){
    ["link","message","email","shot","qr","file"].forEach(p=>$("p-"+p).hidden=(p!==sc.p));
    window.scrollTo(0,0);
   }else if(h==="check")window.scrollTo(0,0);
-  else $(h).scrollIntoView();
+  else{$(h).scrollIntoView();if(h==="defence"&&typeof loadReviewRequests==="function")void loadReviewRequests();}
  }else if(h==="scams"&&$("scams"))$("scams").scrollIntoView();
  else window.scrollTo(0,0);
 }
