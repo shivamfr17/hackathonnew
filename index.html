@@ -684,6 +684,12 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 .defence-report-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:#89a892;font-size:10px}
 .defence-report-meta strong{color:#d0e8d4}
 .defence-score{height:5px;background:#1c3020;border-radius:99px;overflow:hidden;margin:10px 0 5px}
+.defence-signal-note{font-size:10px;line-height:1.5;color:#d6c28e;margin:7px 0 0;overflow-wrap:anywhere}
+.defence-review-note{font-size:10px;line-height:1.55;color:#b6f1c0;margin:8px 0 0;overflow-wrap:anywhere}
+.jarvis-zone .defence-review-note{color:#9defff}
+.defence-review-date{font-size:9px;color:#89a890;margin:6px 0 0}
+.jarvis-zone .defence-review-date{color:#83cbd8}
+
 .defence-score i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#41d873,#c5e868)}
 .ultron-zone .defence-score i{background:linear-gradient(90deg,#e8a24c,#ee4959)}
 .defence-card-actions{display:flex;justify-content:flex-end;margin-top:10px}
@@ -2153,6 +2159,15 @@ function reportCard(row,zone){
  meta.append(el("span",null,row.scanner+" scanner"),el("span",null,"·"),el("span",null,"Auto: "+row.automated_classification),el("span",null,"·"),el("strong",null,scoreText),el("span",null,"·"),el("span",null,reviewStatusLabel(row))); if(row.rule_classification&&row.rule_classification!==row.automated_classification)meta.append(el("span",null,"· Rule: "+row.rule_classification));
  if(row.is_demo)meta.append(el("span","demo-only-badge","SIMULATED"));
  card.append(meta);
+ if(row.automated_reasons&&row.automated_reasons.length){
+  card.append(el("p","defence-signal-note","SIGNAL · "+String(row.automated_reasons[0]).slice(0,190)));
+ }
+ if(row.reviewer_reason){
+  card.append(el("p","defence-review-note","REVIEWER EXPLANATION · "+String(row.reviewer_reason).slice(0,240)));
+ }
+ if(row.reviewed_at){
+  card.append(el("p","defence-review-date","Human review · "+reviewDate(row.reviewed_at)));
+ }
  if(row.automated_score!=null){
   const meter=el("div","defence-score"),fill=el("i");fill.style.width=Math.max(3,Math.min(100,row.automated_score))+"%";meter.append(fill);card.append(meter);
  }
