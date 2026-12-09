@@ -772,7 +772,7 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
  border:1px solid rgba(140,255,159,.62);border-radius:999px;
  background:linear-gradient(120deg,#07190c,#12391c 72%,#0b2512);
  color:#eaffed;box-shadow:0 10px 32px rgba(0,0,0,.45),0 0 22px rgba(53,230,111,.16);
- font:800 14px/1 inherit;letter-spacing:.01em;cursor:pointer;
+ font-family:inherit;font-size:14px;line-height:1;font-weight:800;letter-spacing:.01em;cursor:pointer;
  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
 }
 .gemini-help-launcher:hover{transform:translateY(-2px);border-color:#8cff9f;box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 28px rgba(53,230,111,.24)}
@@ -805,7 +805,7 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 .gemini-chat-row.typing .gemini-chat-bubble{color:#a4c6aa;font-style:italic}
 .gemini-chat-footnote{padding:0 14px 9px;color:#799c80;font-size:10px;line-height:1.4}
 .gemini-chat-form{display:flex;align-items:flex-end;gap:8px;padding:10px;border-top:1px solid rgba(140,255,159,.14);background:rgba(3,10,5,.82)}
-.gemini-chat-input{flex:1;min-width:0;max-height:100px;min-height:40px;resize:none;padding:10px 11px;border:1px solid #244b2d;border-radius:12px;background:#07140a;color:#e4f8e8;font:13px/1.4 inherit;outline:none}
+.gemini-chat-input{flex:1;min-width:0;max-height:100px;min-height:40px;resize:none;padding:10px 11px;border:1px solid #244b2d;border-radius:12px;background:#07140a;color:#e4f8e8;font-family:inherit;font-size:13px;line-height:1.4;outline:none}
 .gemini-chat-input:focus{border-color:#35e66f;box-shadow:0 0 0 2px rgba(53,230,111,.1)}
 .gemini-chat-input::placeholder{color:#789b7f}
 .gemini-chat-send{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid #35e66f;border-radius:12px;background:#174b25;color:#f0fff2;cursor:pointer}
@@ -2649,7 +2649,7 @@ function setupReviewDashboard(){
   if(sending)return;
   const message=input.value.trim();
   if(!message)return;
-  if(!window.sb||!window.currentUser){
+  if(typeof sb==="undefined"||!sb||!currentUser){
    addMessage("model","Please sign in with Google using the account button at the top of the page to chat with Gemini.");
    status.textContent="Sign-in is required for protected Gemini access.";
    return;
@@ -2665,7 +2665,7 @@ function setupReviewDashboard(){
   try{
    const languageMap={en:"English",hi:"Hindi",mr:"Marathi",bn:"Bengali",ta:"Tamil",te:"Telugu",gu:"Gujarati",kn:"Kannada",ml:"Malayalam",pa:"Punjabi"};
    const language=languageMap[document.getElementById("langSel")?.value]||"English";
-   const {data,error}=await window.sb.functions.invoke("scamshield-gemini",{
+   const {data,error}=await sb.functions.invoke("scamshield-gemini",{
     body:{action:"chat",messages:conversation,language}
    });
    typing.remove();
