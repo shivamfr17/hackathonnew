@@ -954,11 +954,17 @@ async function saveCloudScan(item){
  if(error){console.warn("Cloud scan summary could not be saved:",error.message);return}
  await loadCloudHistory();
 }
+// Always return OAuth users to the deployed GitHub Pages app.
+ // This prevents localhost:3000 from being used as the callback when testing locally.
+const SCAMSHIELD_PRODUCTION_URL="https://shivamfr17.github.io/hackathonnew/";
 async function signInWithGoogle(){
  if(!sb){msg.textContent="The security connection could not load. Please refresh and try again.";return}
  msg.textContent="Opening secure Google sign-in…";
  try{
-  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
+  const {error}=await sb.auth.signInWithOAuth({
+   provider:"google",
+   options:{redirectTo:SCAMSHIELD_PRODUCTION_URL}
+  });
   if(error)msg.textContent=error.message;
  }catch(e){msg.textContent="Sign-in could not start. Please try again."}
 }
