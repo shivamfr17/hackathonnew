@@ -725,7 +725,7 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 .review-detail-field strong{display:block;color:#e1f5e4;font-size:12px;overflow-wrap:anywhere}
 .review-original-box{padding:13px;border:1px solid #385b3d;border-radius:11px;background:#040c06}
 .review-original-box strong{display:block;color:#9af3aa;font-size:10px;letter-spacing:.1em;margin-bottom:7px}
-.review-original-box pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d4e8d7;font:12px/1.6 inherit;margin:0;max-height:210px;overflow:auto}
+.review-original-box pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d4e8d7;font-family:inherit;font-size:12px;line-height:1.6;margin:0;max-height:210px;overflow:auto}
 .review-decision-form{display:grid;gap:9px;margin-top:18px;padding-top:15px;border-top:1px solid #294a30}
 .review-decision-form label{color:#c8e5cd;font-weight:800;font-size:11px}
 .review-decision-form textarea{resize:vertical;min-height:95px}
@@ -1637,7 +1637,7 @@ function show(o){
  if(o.tips){box.append(el("p","adv","How to check it yourself:"),list(o.tips))}
  (o.links||[]).forEach(l=>{const p=el("p","fine"),a=el("a",null,l[0]);a.href=l[1];a.target="_blank";a.rel="noopener";p.append(a);box.append(p)});
  if(o.note)box.append(el("p","fine",o.note));
- if(o.reviewContent && (lv==="bad"||lv==="care")){
+ if(o.reviewContent && (lv==="bad"||lv==="care"||o.ruleClassification==="SUSPICIOUS"||o.ruleClassification==="CAUTION")){
   const reviewCta=el("div","result-review-cta");
   reviewCta.append(el("strong",null,"Think this automated result is incorrect?"));
   reviewCta.append(el("p","fine","Request a human review. The original automated classification and score will be preserved."));
@@ -1751,7 +1751,14 @@ function finishScanProgress(){
 }
 async function runGeminiScan(base,scanner,options={},file=null){
  showGeminiLoading(scanner,base,file);
+ const ruleLevel=base.lv||level(typeof base.score==="number"?base.score:0);
+ const ruleScore=typeof base.score==="number"?Math.max(0,Math.min(100,Math.round(base.score))):null;
  const result=await addGeminiAnalysis(base,scanner,options);
+ result.ruleClassification=ruleLevel==="bad"?"SUSPICIOUS":ruleLevel==="care"?"CAUTION":"SAFE";
+ result.ruleScore=ruleScore;
+ result.ruleTitle=String(base.title||"");
+ result.geminiClassification=result.ai?(result.ai.risk_level==="bad"?"SUSPICIOUS":result.ai.risk_level==="care"?"CAUTION":"SAFE"):null;
+ result.geminiScore=result.ai&&typeof result.ai.risk_score==="number"?Math.max(0,Math.min(100,Math.round(result.ai.risk_score))):null;
  result.reviewContent=String(options.content||"").slice(0,12000);
  show(result);
  return result;
@@ -2143,7 +2150,7 @@ function reportCard(row,zone){
  card.append(el("p","defence-report-excerpt",excerpt+(String(row.original_content||"").length>165?"…":"")));
  const scoreText=row.automated_score==null?"No automated score":row.automated_score+"/100";
  const meta=el("div","defence-report-meta");
- meta.append(el("span",null,row.scanner+" scanner"),el("span",null,"·"),el("span",null,"Auto: "+row.automated_classification),el("span",null,"·"),el("strong",null,scoreText),el("span",null,"·"),el("span",null,reviewStatusLabel(row)));
+ meta.append(el("span",null,row.scanner+" scanner"),el("span",null,"·"),el("span",null,"Auto: "+row.automated_classification),el("span",null,"·"),el("strong",null,scoreText),el("span",null,"·"),el("span",null,reviewStatusLabel(row))); if(row.rule_classification&&row.rule_classification!==row.automated_classification)meta.append(el("span",null,"· Rule: "+row.rule_classification));
  if(row.is_demo)meta.append(el("span","demo-only-badge","SIMULATED"));
  card.append(meta);
  if(row.automated_score!=null){
@@ -2189,7 +2196,7 @@ function renderFalsePositiveDemo(){
 }
 function renderReviewStats(rows){
  const total=rows.length;
- const flagged=rows.filter(row=>row.automated_classification!=="SAFE").length;
+ const flagged=rows.filter(row=>row.automated_classification!=="SAFE"||row.rule_classification==="SUSPICIOUS"||row.rule_classification==="CAUTION").length;
  const pending=rows.filter(row=>row.review_status==="pending").length;
  const cleared=rows.filter(row=>row.reviewer_classification==="LEGITIMATE").length;
  const suspicious=rows.filter(row=>row.reviewer_classification==="SUSPICIOUS").length;
@@ -2304,6 +2311,7 @@ async function requestHumanReview(result,button){
  if(!content){alert("No reviewable text or file details were captured for this scan.");return}
  const levelValue=result.lv||"care";
  const classification=levelValue==="bad"?"SUSPICIOUS":levelValue==="care"?"CAUTION":"SAFE";
+ const ruleClassification=result.ruleClassification||(levelValue==="bad"?"SUSPICIOUS":levelValue==="care"?"CAUTION":"SAFE");
  const reasons=[...(result.reasons||[])];
  if(result.ai&&Array.isArray(result.ai.reasons))reasons.push(...result.ai.reasons);
  button.disabled=true;button.textContent="Submitting review…";
@@ -2313,7 +2321,12 @@ async function requestHumanReview(result,button){
   original_content:content,
   automated_classification:classification,
   automated_score:typeof result.score==="number"?Math.max(0,Math.min(100,Math.round(result.score))):null,
-  automated_title:String(result.title||"Automated scan result").slice(0,300),
+  rule_classification:ruleClassification,
+  rule_score:typeof result.ruleScore==="number"?result.ruleScore:null,
+  gemini_classification:result.geminiClassification||null,
+  gemini_score:typeof result.geminiScore==="number"?result.geminiScore:null,
+  gemini_summary:result.ai&&result.ai.summary?String(result.ai.summary).slice(0,2000):null,
+  automated_title:String(result.title||result.ruleTitle||"Automated scan result").slice(0,300),
   automated_reasons:reasons.slice(0,30).map(value=>String(value).slice(0,500)),
   indicator:currentIndicator||null
  };
@@ -2363,14 +2376,21 @@ function openReviewDetails(row){
  grid.append(
   reviewField("SCANNER",row.scanner),
   reviewField("SUBMITTED",reviewDate(row.created_at)),
-  reviewField("ORIGINAL AUTOMATED CLASSIFICATION",row.automated_classification),
-  reviewField("ORIGINAL RISK SCORE",row.automated_score==null?"No score":row.automated_score+"/100"),
+  reviewField("AUTOMATED RESULT",row.automated_classification),
+  reviewField("AUTOMATED RISK SCORE",row.automated_score==null?"No score":row.automated_score+"/100"),
+  reviewField("ORIGINAL RULE CHECK",row.rule_classification||row.automated_classification),
+  reviewField("RULE CHECK SCORE",row.rule_score==null?"No score":row.rule_score+"/100"),
+  reviewField("GEMINI SECOND OPINION",row.gemini_classification||"Not available"),
+  reviewField("GEMINI SCORE",row.gemini_score==null?"Not available":row.gemini_score+"/100"),
   reviewField("HUMAN CLASSIFICATION",reviewClassificationLabel(row)),
   reviewField("REVIEW STATUS",reviewStatusLabel(row)),
   reviewField("REPORT ID",row.report_code),
   reviewField("SOURCE",row.is_demo?"SIMULATED DEMO":"LIVE SUPABASE")
  );
  body.append(grid);
+ if(row.gemini_summary){
+  const geminiNote=el("div","review-original-box");geminiNote.append(el("strong",null,"GEMINI SECOND-OPINION SUMMARY"),el("p",null,row.gemini_summary));body.append(geminiNote);
+ }
  const original=el("div","review-original-box");
  original.append(el("strong",null,"ORIGINAL SUBMITTED CONTENT"));
  const pre=el("pre");pre.textContent=String(row.original_content||"");original.append(pre);body.append(original);
