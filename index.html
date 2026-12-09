@@ -119,6 +119,51 @@ dialog p{margin-bottom:22px}
 @keyframes scan-sweep{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
 @keyframes scan-pulse{50%{opacity:.35;transform:scale(.78)}}
 @media(prefers-reduced-motion:reduce){.scan-progress-track i,.scan-live-pill:before{animation:none}.scan-progress-track i{width:100%;opacity:.5}}
+/* Compact Gemini assistant window shown while a scan is running */
+.gemini-mini-window{
+ width:min(100%,390px);
+ max-width:390px;
+ margin:16px 0;
+ overflow:hidden;
+ border:1px solid #dce4f3;
+ border-radius:18px;
+ background:#fff;
+ box-shadow:0 12px 34px rgba(31,59,110,.12);
+ color:#334155;
+ animation:gemini-mini-enter .22s ease-out both;
+}
+.gemini-mini-header{
+ min-height:62px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:11px 14px;
+ border-bottom:1px solid #edf1f8;
+ background:linear-gradient(110deg,#fff,#f8faff);
+}
+.gemini-mini-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.gemini-mini-logo{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:#f1f5ff}
+.gemini-mini-logo svg{display:block;width:25px;height:25px}
+.gemini-mini-brand-text{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.gemini-mini-name{font-size:15px;font-weight:800;color:#27364d}
+.gemini-mini-version{font-size:11px;font-weight:700;color:#8290a5}
+.gemini-mini-window .scan-live-pill{margin:0;font-size:9px;padding:5px 8px;white-space:nowrap}
+.gemini-mini-body{display:flex;flex-direction:column;gap:12px;padding:14px}
+.gemini-mini-window .gemini-loading-row{gap:11px;align-items:center}
+.gemini-mini-window .gemini-spinner{width:28px;height:28px;flex:0 0 28px;border-width:3px}
+.gemini-mini-window .gemini-loading-title{font-size:14px;line-height:1.35;font-weight:750;color:#25334a}
+.gemini-mini-window .gemini-loading-sub{font-size:12px;line-height:1.45;color:#718096;margin-top:3px}
+.gemini-mini-window .scan-progress-track{height:4px}
+.gemini-mini-window .scan-stage-list{gap:6px}
+.gemini-mini-window .scan-stage-list span{font-size:10px;padding:4px 8px}
+.gemini-mini-window .gemini-loading-file{font-size:10px;margin:0;overflow-wrap:anywhere}
+.gemini-mini-window img,.gemini-mini-window video{display:block;max-width:100%;max-height:105px;object-fit:contain;border-radius:10px;background:#f6f8fc}
+.gemini-mini-window audio{width:100%;max-width:100%}
+@keyframes gemini-mini-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.gemini-mini-window{width:100%;max-width:100%}.gemini-mini-body{padding:12px}}
+@media(prefers-reduced-motion:reduce){.gemini-mini-window{animation:none}}
+
 
 @keyframes gemini-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.gemini-spinner{animation:none;border-top-color:#3478f0}}
@@ -1203,28 +1248,36 @@ function startScanProgress(scanner,file=null){
  finishScanProgress();
  scanProgressStartedAt=Date.now();
  const names={url:"website link",message:"message",email:"email",screenshot:"screenshot",qr:"QR code",file:"file or media"};
- const card=el("div","res care gemini-loading-card");
- const top=el("div","gemini-loading-row");
+ const card=el("div","gemini-mini-window");
+ const header=el("div","gemini-mini-header");
+ const brand=el("div","gemini-mini-brand");
+ const logo=el("span","gemini-mini-logo");
+ logo.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="geminiMiniGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiMiniGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg>';
+ const brandText=el("div","gemini-mini-brand-text");
+ brandText.append(el("strong","gemini-mini-name","Gemini"),el("span","gemini-mini-version","3.8 Flash"));
+ brand.append(logo,brandText);
+ const live=el("span","scan-live-pill","WORKING");
+ header.append(brand,live);
+ const body=el("div","gemini-mini-body");
+ const row=el("div","gemini-loading-row");
  const spinner=el("span","gemini-spinner");spinner.setAttribute("aria-hidden","true");
  const copy=el("div","gemini-loading-copy");
- copy.append(el("p","gemini-loading-model","SCAMSHIELD SCAN"));
- const live=el("span","scan-live-pill","LIVE");
- copy.append(live);
  copy.append(el("h3","gemini-loading-title","Starting your "+(names[scanner]||"content")+" scan"));
- copy.append(el("p","gemini-loading-sub","Preparing the scanner and checking your input…"));
- top.append(spinner,copy);
- card.append(top);
- const track=el("div","scan-progress-track");track.append(el("i"));card.append(track);
+ copy.append(el("p","gemini-loading-sub","Preparing the scanner…"));
+ row.append(spinner,copy);
+ body.append(row);
+ const track=el("div","scan-progress-track");track.append(el("i"));body.append(track);
  const steps=el("div","scan-stage-list");
- [["local","1  Local checks"],["gemini","2  Gemini AI analysis"]].forEach(([key,label])=>{
+ [["local","Local check"],["gemini","Gemini AI"]].forEach(([key,label])=>{
   const item=el("span",null,label);item.dataset.scanStep=key;steps.append(item);
  });
- card.append(steps);
- if(file&&file.name)card.append(el("p","gemini-loading-file","File: "+file.name));
- const elapsed=el("p","gemini-loading-file scan-elapsed","Elapsed: 0s");card.append(elapsed);
+ body.append(steps);
+ if(file&&file.name)body.append(el("p","gemini-loading-file","File: "+file.name));
+ const elapsed=el("p","gemini-loading-file scan-elapsed","Elapsed: 0s");body.append(elapsed);
+ card.append(header,body);
  card.setAttribute("role","status");card.setAttribute("aria-live","polite");
  resBox.replaceChildren(card);scanProgressCard=card;
- updateScanProgress("local","Starting your "+(names[scanner]||"content")+" scan","Preparing the scanner and checking your input…");
+ updateScanProgress("local","Starting your "+(names[scanner]||"content")+" scan","Checking your input for common warning signs…");
  card.scrollIntoView({behavior:"smooth",block:"nearest"});
  scanProgressTimer=setInterval(()=>{
   if(elapsed)elapsed.textContent="Elapsed: "+Math.floor((Date.now()-scanProgressStartedAt)/1000)+"s";
@@ -1233,9 +1286,9 @@ function startScanProgress(scanner,file=null){
 function showGeminiLoading(scanner,base={},file=null){
  if(!scanProgressCard)startScanProgress(scanner,file);
  if(file&&file.name&&!scanProgressCard.querySelector(".gemini-loading-file:not(.scan-elapsed)")){
-  scanProgressCard.append(el("p","gemini-loading-file","File: "+file.name));
+  scanProgressCard.querySelector(".gemini-mini-body").append(el("p","gemini-loading-file","File: "+file.name));
  }
- if(base.preview&&!scanProgressCard.contains(base.preview))scanProgressCard.append(base.preview);
+ if(base.preview&&!scanProgressCard.contains(base.preview))scanProgressCard.querySelector(".gemini-mini-body").append(base.preview);
  const isImage=!!(file&&file.type&&file.type.startsWith("image/"));
  const isVideo=!!(file&&file.type&&file.type.startsWith("video/"));
  const isAudio=!!(file&&file.type&&file.type.startsWith("audio/"));
@@ -1247,7 +1300,7 @@ function showGeminiLoading(scanner,base={},file=null){
   scanner==="url"?"Gemini is checking this website link":
   scanner==="email"?"Gemini is reviewing this email":
   scanner==="message"?"Gemini is analysing this message":"Gemini is checking your content";
- scanProgressCard.querySelector(".gemini-loading-model").textContent="GEMINI 3.8 FLASH";
+ scanProgressCard.querySelector(".gemini-mini-version").textContent="3.8 Flash";
  scanProgressCard.querySelector(".scan-live-pill").textContent="LIVE ANALYSIS";
  updateScanProgress("gemini",heading,"Connecting to Gemini and preparing the analysis…");
 }
