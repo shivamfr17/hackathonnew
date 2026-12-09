@@ -747,6 +747,23 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 .result-review-cta p{margin:5px 0 10px;color:#a3c9aa}
 .result-review-button{padding:9px 16px;font-size:12px}
 .result-review-button:disabled{opacity:.72;cursor:default}
+
+/* Gemini-first scanner call-to-action */
+.gemini-scan-button{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:10px;
+ min-width:205px;padding:11px 19px!important;
+ background:linear-gradient(110deg,#174b25,#2ac45b)!important;
+ color:#f0fff2!important;border:1px solid #71ed87!important;
+ box-shadow:0 0 18px rgba(76,235,112,.16),inset 0 1px 0 rgba(225,255,225,.12)!important;
+ font-weight:850;letter-spacing:.01em;
+}
+.gemini-scan-button:hover{background:linear-gradient(110deg,#216a32,#44e876)!important;box-shadow:0 0 23px rgba(76,235,112,.24)!important}
+.gemini-scan-icon{display:inline-grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border-radius:7px;background:rgba(245,255,250,.94)}
+.gemini-scan-icon svg{display:block;width:20px;height:20px}
+.gemini-scan-button .gemini-button-label{white-space:nowrap}
+.gemini-scan-button:disabled{opacity:.82;cursor:wait;filter:none}
+@media(max-width:560px){.gemini-scan-button{width:100%;min-width:0}}
+
 </style>
 </head>
 <body>
@@ -1162,6 +1179,7 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
   <div class="demo-auto-result"><span>ORIGINAL AUTOMATED CLASSIFICATION</span><strong>SUSPICIOUS</strong><b>82 / 100</b></div>
   <div class="row demo-actions">
    <button class="go" id="demoRequestReviewBtn" type="button">Request review</button>
+   <button class="ex" id="resetReviewDemoBtn" type="button">Reset demo</button>
    <span id="demoRequestStatus" class="fine" aria-live="polite">Step 1–3: inspect the false positive, then request human review.</span>
   </div>
  </section>
@@ -1221,35 +1239,35 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
  <div class="panel" id="p-link">
   <label for="in-link">Paste the link</label>
   <input id="in-link" type="text" placeholder="https://example.com/offer" autocomplete="off">
-  <div class="row"><button class="go" data-go="link">Check link</button><button class="ex" data-ex="link">Try an example</button></div>
+  <div class="row"><button class="go gemini-scan-button" data-go="link" type="button"><span class="gemini-scan-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="geminiScanGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiScanGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span><span class="gemini-button-label">Check with Gemini</span></button><button class="ex" data-ex="link">Try an example</button></div>
  </div>
  <div class="panel" id="p-message" hidden>
   <label for="in-message">Paste the message</label>
   <textarea id="in-message" placeholder="Paste the SMS, WhatsApp or email text here"></textarea>
-  <div class="row"><button class="go" data-go="message">Check message</button><button class="ex" data-ex="message">Try an example</button></div>
+  <div class="row"><button class="go gemini-scan-button" data-go="message" type="button"><span class="gemini-scan-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="geminiScanGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiScanGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span><span class="gemini-button-label">Check with Gemini</span></button><button class="ex" data-ex="message">Try an example</button></div>
  </div>
  <div class="panel" id="p-email" hidden>
   <label for="in-from">Sender address (the “From” address)</label>
   <input id="in-from" type="text" placeholder="support@example.com" autocomplete="off">
   <label for="in-email" style="margin-top:14px">Paste the email text</label>
   <textarea id="in-email" placeholder="Paste the email here"></textarea>
-  <div class="row"><button class="go" data-go="email">Check email</button><button class="ex" data-ex="email">Try an example</button></div>
+  <div class="row"><button class="go gemini-scan-button" data-go="email" type="button"><span class="gemini-scan-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="geminiScanGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiScanGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span><span class="gemini-button-label">Check with Gemini</span></button><button class="ex" data-ex="email">Try an example</button></div>
  </div>
  <div class="panel" id="p-shot" hidden>
   <label for="in-shot">Add a screenshot of the message</label>
   <input id="in-shot" type="file" accept="image/*">
-  <div class="row"><button class="go" data-go="shot">Read and check</button></div>
+  <div class="row"><button class="go gemini-scan-button" data-go="shot" type="button"><span class="gemini-scan-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="geminiScanGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiScanGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span><span class="gemini-button-label">Check with Gemini</span></button></div>
   <p class="fine" id="shotStatus" aria-live="polite"></p>
  </div>
  <div class="panel" id="p-qr" hidden>
   <label for="in-qr">Add a photo or screenshot of the QR code</label>
   <input id="in-qr" type="file" accept="image/*">
-  <div class="row"><button class="go" data-go="qr">Check QR code</button></div>
+  <div class="row"><button class="go gemini-scan-button" data-go="qr" type="button"><span class="gemini-scan-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="geminiScanGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiScanGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span><span class="gemini-button-label">Check with Gemini</span></button></div>
  </div>
  <div class="panel" id="p-file" hidden>
   <label for="in-file">Add a file, photo, video or voice note</label>
   <input id="in-file" type="file">
-  <div class="row"><button class="go" data-go="file">Check it</button></div>
+  <div class="row"><button class="go gemini-scan-button" data-go="file" type="button"><span class="gemini-scan-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><defs><linearGradient id="geminiScanGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiScanGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-2.8 6-6Z"/></svg></span><span class="gemini-button-label">Check with Gemini</span></button></div>
  </div>
  <div id="result" aria-live="polite"></div>
 </section>
@@ -1509,7 +1527,13 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{
  else{document.getElementById("userBox").hidden=true;document.getElementById("authBtns").hidden=false;}
 });
 if(sb){
- sb.auth.getSession().then(({data})=>showUser(data.session));
+ sb.auth.getSession().then(async({data})=>{
+  let session=data.session;
+  if(session&&session.user&&!(session.user.app_metadata&&session.user.app_metadata.role==="reviewer")){
+   try{const refreshed=await sb.auth.refreshSession();if(refreshed.data&&refreshed.data.session)session=refreshed.data.session}catch(e){}
+  }
+  showUser(session);
+ });
  sb.auth.onAuthStateChange((_e,session)=>showUser(session));
 }
 </script>
@@ -1968,9 +1992,14 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=async()=>{
  scanInProgress=true;
  const buttons=[...document.querySelectorAll("[data-go]")];
  buttons.forEach(button=>{
-  button.dataset.idleLabel=button.dataset.idleLabel||button.textContent;
+  button.dataset.idleLabel=button.dataset.idleLabel||"Check with Gemini";
   button.disabled=true;
-  if(button===b){button.textContent="Scanning…";button.setAttribute("aria-busy","true")}
+  const label=button.querySelector(".gemini-button-label");
+  if(button===b){
+   if(label)label.textContent="Scanning…";
+   else button.textContent="Scanning…";
+   button.setAttribute("aria-busy","true");
+  }
  });
  const selectedFile=k==="shot"?$("in-shot").files[0]:k==="qr"?$("in-qr").files[0]:k==="file"?$("in-file").files[0]:null;
  startScanProgress(k,selectedFile);
@@ -2015,7 +2044,9 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=async()=>{
   scanInProgress=false;
   buttons.forEach(button=>{
    button.disabled=false;
-   button.textContent=button.dataset.idleLabel||button.textContent;
+   const label=button.querySelector(".gemini-button-label");
+   if(label)label.textContent=button.dataset.idleLabel||"Check with Gemini";
+   else button.textContent=button.dataset.idleLabel||button.textContent;
    button.removeAttribute("aria-busy");
   });
  }
@@ -2276,11 +2307,11 @@ function renderReviewDashboard(){
   currentUser?
   "Signed in as a reporter. You can track your own real submissions. Demo reports can be reviewed locally; live reports require reviewer access to classify.":
   "Guest mode: the simulated Phase 2 demonstration is fully interactive in this browser. Sign in to submit and track real review requests.";
- $("reviewQueuePanel").hidden=!reviewer;
- if(reviewer){
-  if(visible.length)$("reviewQueue").replaceChildren(...visible.map(row=>reportCard(row,"queue")));
-  else addEmpty($("reviewQueue"),"No matching reports in the review queue.");
- }
+ $("reviewQueuePanel").hidden=false;
+ $("reviewQueuePanel").querySelector(".reviewer-access-label").textContent=reviewer?"REVIEWER CONTROL · LIVE + DEMO":"SIMULATED REVIEWER MODE";
+ const queueRows=reviewer?visible:visible.filter(row=>row.is_demo);
+ if(queueRows.length)$("reviewQueue").replaceChildren(...queueRows.map(row=>reportCard(row,"queue")));
+ else addEmpty($("reviewQueue"),reviewer?"No matching reports in the review queue.":"Demo reports will appear here. Live reports are visible to their owner and reviewers only.");
  const ownRows=currentUser?reviewCloudRows.filter(row=>row.user_id===currentUser.id):[];
  if(!currentUser){
   addEmpty($("myReviewRequests"),"Sign in to see and track review requests submitted from your account. The simulated demo is available above.");
@@ -2324,24 +2355,23 @@ async function requestHumanReview(result,button){
  }
  const content=String(result.reviewContent||"").trim().slice(0,12000);
  if(!content){alert("No reviewable text or file details were captured for this scan.");return}
- const levelValue=result.lv||"care";
- const classification=levelValue==="bad"?"SUSPICIOUS":levelValue==="care"?"CAUTION":"SAFE";
  const ruleClassification=result.ruleClassification||(levelValue==="bad"?"SUSPICIOUS":levelValue==="care"?"CAUTION":"SAFE");
+ const ruleScore=typeof result.ruleScore==="number"?result.ruleScore:null;
+ const classification=ruleClassification;
  const reasons=[...(result.reasons||[])];
- if(result.ai&&Array.isArray(result.ai.reasons))reasons.push(...result.ai.reasons);
  button.disabled=true;button.textContent="Submitting review…";
  const payload={
   user_id:currentUser.id,
   scanner:scannerLabel(),
   original_content:content,
   automated_classification:classification,
-  automated_score:typeof result.score==="number"?Math.max(0,Math.min(100,Math.round(result.score))):null,
+  automated_score:ruleScore,
   rule_classification:ruleClassification,
   rule_score:typeof result.ruleScore==="number"?result.ruleScore:null,
   gemini_classification:result.geminiClassification||null,
   gemini_score:typeof result.geminiScore==="number"?result.geminiScore:null,
   gemini_summary:result.ai&&result.ai.summary?String(result.ai.summary).slice(0,2000):null,
-  automated_title:String(result.title||result.ruleTitle||"Automated scan result").slice(0,300),
+  automated_title:String(result.ruleTitle||result.title||"Automated scan result").slice(0,300),
   automated_reasons:reasons.slice(0,30).map(value=>String(value).slice(0,500)),
   indicator:currentIndicator||null
  };
@@ -2493,6 +2523,11 @@ async function markReviewResolved(){
 function setupReviewDashboard(){
  getDemoReviewRows();
  $("demoRequestReviewBtn").addEventListener("click",requestDemoFalsePositive);
+ $("resetReviewDemoBtn").addEventListener("click",()=>{
+  saveDemoReviewRows(phase2DemoSeed());
+  renderReviewDashboard();
+  $("demoRequestStatus").textContent="Demo reset. The false-positive challenge is ready to replay.";
+ });
  $("reviewSearch").addEventListener("input",renderReviewDashboard);
  $("reviewFilter").addEventListener("change",renderReviewDashboard);
  $("closeReviewDialog").addEventListener("click",()=>$("reviewDetailDialog").close());
