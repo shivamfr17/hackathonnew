@@ -578,15 +578,68 @@ button:disabled{filter:saturate(.78)}
 :focus-visible{outline-color:#80ff95}
 @media(prefers-reduced-motion:reduce){.logo svg{filter:none}}
 
+/* Persistent Gemini identity in the shared site header */
+body > .wrap:first-child{
+ position:sticky;
+ top:0;
+ z-index:1000;
+ max-width:none;
+ padding:0 clamp(16px,calc((100vw - 1240px)/2 + 28px),80px);
+ background:rgba(3,10,5,.94);
+ border-bottom:1px solid rgba(91,220,112,.28);
+ box-shadow:0 8px 24px rgba(0,0,0,.28);
+ backdrop-filter:blur(16px);
+ -webkit-backdrop-filter:blur(16px);
+}
+body > .wrap:first-child header{max-width:1240px;margin:0 auto}
+.brand-group{display:flex;align-items:center;gap:16px;min-width:0}
+.gemini-header-brand{
+ display:inline-flex;align-items:center;gap:8px;
+ padding:7px 13px 7px 9px;
+ border:1px solid rgba(105,240,133,.42);
+ border-radius:13px;
+ background:linear-gradient(115deg,rgba(18,48,25,.96),rgba(8,24,12,.96));
+ box-shadow:0 0 16px rgba(66,234,105,.12),inset 0 1px 0 rgba(205,255,211,.08);
+ white-space:nowrap;
+}
+.gemini-header-sparkle{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px}
+.gemini-header-sparkle svg{width:25px;height:25px;display:block;filter:drop-shadow(0 0 5px rgba(119,193,255,.30))}
+.gemini-header-copy{display:flex;flex-direction:column;line-height:1.05;gap:3px}
+.gemini-header-copy strong{font-size:14px;font-weight:850;letter-spacing:.01em;color:#effff1}
+.gemini-header-copy small{font-size:8px;letter-spacing:.09em;font-weight:850;color:#98f6a9}
+@media(max-width:900px){
+ body > .wrap:first-child{padding:0 18px}
+ .brand-group{gap:10px}
+ .gemini-header-brand{padding:6px 9px 6px 7px;gap:6px}
+ .gemini-header-sparkle,.gemini-header-sparkle svg{width:22px;height:22px}
+ .gemini-header-sparkle{flex-basis:22px}
+ .gemini-header-copy small{font-size:7px}
+}
+@media(max-width:560px){
+ body > .wrap:first-child header{padding:12px 0;gap:10px}
+ .brand-group{width:100%;justify-content:space-between}
+ .logo{font-size:25px}
+ nav{width:100%;justify-content:space-between;gap:10px}
+ .gemini-header-brand{padding:5px 8px}
+}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
+ <div class="brand-group">
  <a class="logo" href="#home" aria-label="ScamShield home">
   <svg viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1 31 6v11c0 9-6 16-14 20C9 33 3 26 3 17V6z" fill="#3478f0"/><path d="M17 8 25 11v6c0 5-3.5 9-8 11.5C12.500 26 9 22 9 17v-6z" fill="#fff"/></svg>
   ScamShield
  </a>
+ <div class="gemini-header-brand" aria-label="Powered by Google Gemini 3.8 Flash">
+  <span class="gemini-header-sparkle" aria-hidden="true">
+   <svg viewBox="0 0 40 40"><defs><linearGradient id="geminiHeaderGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".48" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiHeaderGradient)" d="M20 2.5c2.5 9.4 5.6 12.5 17.5 17.5C25.6 25 22.5 28.1 20 37.5 17.5 28.1 14.4 25 2.5 20 14.4 15 17.5 11.9 20 2.5Z"/><path fill="#72a5f8" d="M33.3 2.8c.9 3.2 2 4.3 6 6-4 1.7-5.1 2.8-6 6-.9-3.2-2-4.3-6-6 4-1.7 5.1-4.3 6-6Z"/></svg>
+  </span>
+  <span class="gemini-header-copy"><strong>Gemini</strong><small>POWERED BY · 3.8 FLASH</small></span>
+ </div>
+</div>
  <nav aria-label="Main">
   <a href="#home" data-i="home">Home</a>
    <a href="#check" data-i="nav1">Check something</a>
