@@ -828,6 +828,72 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
  #check .sc .open{font-size:12px}
 }
 </style>
+
+<style id="scannerChooserMobileFix">
+/* Force a compact mobile scanner chooser independently of the main theme CSS. */
+#view-tools #check .grid{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:14px!important;
+}
+#view-tools #check .sc{
+ min-width:0!important;
+ width:100%!important;
+}
+#view-tools #check .sc img{
+ display:block!important;
+ width:100%!important;
+ height:112px!important;
+ object-fit:contain!important;
+}
+#view-tools #check .sc .txt{
+ padding:12px!important;
+}
+#view-tools #check .sc h3{
+ font-size:16px!important;
+ line-height:1.2!important;
+}
+#view-tools #check .sc p{
+ font-size:13px!important;
+ line-height:1.35!important;
+ margin:5px 0 8px!important;
+}
+#view-tools #check .sc .open{
+ font-size:12px!important;
+}
+@media(max-width:900px){
+ #view-tools #check .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+ }
+}
+@media(max-width:560px){
+ #view-tools #check .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+ }
+ #view-tools #check .sc img{
+  height:68px!important;
+ }
+ #view-tools #check .sc .txt{
+  padding:9px!important;
+ }
+ #view-tools #check .sc h3{
+  font-size:12px!important;
+  line-height:1.2!important;
+ }
+ #view-tools #check .sc p{
+  font-size:10px!important;
+  line-height:1.3!important;
+  margin:4px 0 6px!important;
+ }
+ #view-tools #check .sc .open{
+  font-size:10px!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
