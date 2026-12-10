@@ -2733,7 +2733,7 @@ route();
    typing.remove();
    conversation.pop();
    addMessage("model","I couldn't connect to Gemini: "+(error.message||"Please try again."));
-   status.textContent="Check your connection and try again.";
+   status.textContent=/429|quota|rate limit|RESOURCE_EXHAUSTED/i.test(error.message||"")?"Google Gemini API quota/rate limit reached. Check the linked project in Google AI Studio.":"Check your connection and try again.";
   }finally{
    sending=false;sendButton.disabled=false;input.disabled=false;input.focus();
   }
