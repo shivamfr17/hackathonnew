@@ -1481,12 +1481,12 @@ function route(){
     loader.setAttribute("aria-hidden","true");
     loader.classList.remove("is-leaving");
     pageTransitionTimer=null;
-   },150);
+   },180);
   }
  };
 
  if(loader){
-  pageTransitionTimer=window.setTimeout(renderPage,260);
+  pageTransitionTimer=window.setTimeout(renderPage,500);
  }else{
   renderPage();
  }
