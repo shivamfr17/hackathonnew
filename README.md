@@ -55,11 +55,15 @@ hackathonnew/
 ├── docs/
 │   └── ARCHITECTURE.md             # Frontend and service architecture
 │
+├── scripts/
+│   └── validate_site.py            # Dependency-free HTML and asset checks
+├── SECURITY.md                     # Security reporting and boundaries
 └── supabase/
-    ├── README.md                   # Backend setup and deployment notes
+    ├── README.md                   # Backend setup and migration notes
     └── migrations/
-        └── 20261210000000_create_profiles.sql
-                                    # Profiles table and user-scoped RLS
+        ├── 20261210000000_create_profiles.sql
+        ├── 20261210152732_harden_public_table_grants.sql
+        └── 20261210152847_optimise_review_request_policies.sql
 ```
 
 ### Frontend file responsibilities
@@ -69,7 +73,7 @@ hackathonnew/
 - `assets/js/app.js` contains language handling, Supabase client setup, authentication, local detection rules, scanner workflows and Gemini chat integration.
 - `assets/images/`, `assets/icons/` and `assets/videos/` are reserved for static media. Keep media files in these folders rather than embedding large files into HTML.
 
-The app uses plain browser technologies; there is no npm build step or bundler required.
+The app uses plain browser technologies; there is no npm build step or bundler required. GitHub Actions checks JavaScript syntax and validates HTML IDs, local assets, and the absence of inline script/event-handler code.
 
 ## Run locally
 
@@ -123,7 +127,8 @@ No build command is needed.
 - Local checks are heuristic and do not visit links or query a live phishing database.
 - Gemini requests send the submitted text or supported media to Google through the Edge Function. Do not submit passwords, OTPs, UPI PINs, full payment-card details or other secrets.
 - The Gemini API key must remain in Supabase Function Secrets.
-- Keep Row Level Security enabled for user data. The profile migration grants authenticated users access only to their own profile.
+- Keep Row Level Security enabled for user data and grant browser roles only the operations they need. The database hardening migration removes anonymous table access and unnecessary bulk privileges.
+- Read [SECURITY.md](SECURITY.md) before changing authentication, database policies or the Gemini function.
 - A SHA-256 hash is a file fingerprint; calculating it does not scan a file for malware.
 - Gemini can be inaccurate. Verify important claims through an organisation's official website, app or phone number.
 
