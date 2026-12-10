@@ -796,6 +796,15 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 }
 </style>
 
+
+<style id="homeNavigationCleanup">
+/* The homepage already has a primary scanner button; hide redundant nav links there only. */
+body.home-screen nav a[href="#home"],
+body.home-screen nav a[href="#check"]{
+ display:none!important;
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -1818,6 +1827,7 @@ const TOOL_SECTIONS=["check","help","learn","investigation","vault","complaint",
 function route(){
  const h=location.hash.slice(1)||"home",sc=SC[h];
  const isToolPage=!!sc||TOOL_SECTIONS.includes(h);
+ document.body.classList.toggle("home-screen",h==="home");
 
  // Treat each main tool section as its own page: only the selected view is visible.
  $("view-home").hidden=isToolPage;
