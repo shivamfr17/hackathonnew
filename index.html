@@ -1883,22 +1883,26 @@ const SC={
 };
 const TOOL_SECTIONS=["check","help","learn","investigation","vault","business"];
 function route(){
- const h=location.hash.slice(1),sc=SC[h];
- const onTools=!!sc||TOOL_SECTIONS.includes(h);
- $("view-home").hidden=onTools;
- $("view-tools").hidden=!onTools;
+ const h=location.hash.slice(1)||"home",sc=SC[h];
+ const isToolPage=!!sc||TOOL_SECTIONS.includes(h);
+
+ // Treat each main tool section as its own page: only the selected view is visible.
+ $("view-home").hidden=isToolPage;
+ $("view-tools").hidden=!isToolPage;
  resBox.replaceChildren();
- if(onTools){
-  TOOL_SECTIONS.forEach(i=>$(i).hidden=!!sc);
-  $("scanner").hidden=!sc;
-  if(sc){
-   $("scTitle").textContent=sc.t;$("scDesc").textContent=sc.d;
-   ["link","message","email","shot","qr","file"].forEach(p=>$("p-"+p).hidden=(p!==sc.p));
-   window.scrollTo(0,0);
-  }else if(h==="check")window.scrollTo(0,0);
-  else{$(h).scrollIntoView();}
- }else if(h==="scams"&&$("scams"))$("scams").scrollIntoView();
- else window.scrollTo(0,0);
+
+ TOOL_SECTIONS.forEach(id=>{
+  const section=$(id);
+  if(section)section.hidden=!!sc||id!==h;
+ });
+ $("scanner").hidden=!sc;
+
+ if(sc){
+  $("scTitle").textContent=sc.t;
+  $("scDesc").textContent=sc.d;
+  ["link","message","email","shot","qr","file"].forEach(p=>$("p-"+p).hidden=(p!==sc.p));
+ }
+ window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 window.addEventListener("hashchange",route);
 
