@@ -523,11 +523,67 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 /* The homepage uses its hero actions; keep the header minimal. */
 body.home-screen .nav-links,
 body.home-screen .nav-menu-toggle{display:none!important;}
+
+
+/* Branded page-transition loading state */
+.page-loading-overlay{
+ position:fixed;inset:0;z-index:100000;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+ padding:24px;background:rgba(3,10,5,.88);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ opacity:1;transition:opacity .14s ease;
+}
+.page-loading-overlay[hidden]{display:none!important}
+.page-loading-overlay.is-leaving{opacity:0;pointer-events:none}
+.page-loader-card{
+ display:flex;align-items:center;gap:12px;min-width:min(270px,calc(100vw - 48px));
+ padding:16px 18px;border:1px solid rgba(140,255,159,.24);border-radius:17px;
+ background:linear-gradient(145deg,#0b2111,#061009);
+ box-shadow:0 16px 45px rgba(0,0,0,.38),0 0 28px rgba(53,230,111,.09);
+}
+.page-loader-mark{display:grid;place-items:center;width:39px;height:43px;flex:0 0 39px}
+.page-loader-mark svg{width:100%;height:100%;filter:drop-shadow(0 0 9px rgba(83,239,120,.2))}
+.page-loader-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.page-loader-copy strong{color:#effff1;font-size:14px;letter-spacing:.01em}
+.page-loader-copy small{color:#9ebda5;font-size:11px}
+.page-loader-spinner{
+ width:18px;height:18px;flex:0 0 18px;border:2px solid rgba(140,255,159,.18);
+ border-top-color:#62ef83;border-right-color:#62ef83;border-radius:50%;
+ animation:page-loader-spin .72s linear infinite;
+}
+.page-loader-track{display:block;width:min(270px,calc(100vw - 48px));height:3px;overflow:hidden;border-radius:999px;background:rgba(140,255,159,.12)}
+.page-loader-track i{display:block;width:35%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#238b43,#8cff9f);animation:page-loader-progress .82s ease-in-out infinite}
+@keyframes page-loader-spin{to{transform:rotate(360deg)}}
+@keyframes page-loader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+@media(prefers-reduced-motion:reduce){
+ .page-loading-overlay{transition:none}
+ .page-loader-spinner,.page-loader-track i{animation:none}
+ .page-loader-track i{width:100%}
+}
 </style>
 
 
 </head>
 <body>
+
+<!-- Lightweight page-transition loader -->
+<div id="pageLoadingOverlay" class="page-loading-overlay" role="status" aria-live="polite" aria-hidden="true" hidden>
+ <div class="page-loader-card">
+  <span class="page-loader-mark" aria-hidden="true">
+   <svg viewBox="0 0 40 44" fill="none">
+    <path d="M20 2 36 8v12c0 10-6.8 17.2-16 22C10.8 37.2 4 30 4 20V8L20 2Z" fill="#123b20" stroke="#54ed79" stroke-width="2"/>
+    <path d="m12.5 22 5 5 10-11" stroke="#baffc6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+  </span>
+  <span class="page-loader-copy">
+   <strong>ScamShield</strong>
+   <small id="pageLoadingLabel">Preparing your page…</small>
+  </span>
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+ </div>
+ <span class="page-loader-track" aria-hidden="true"><i></i></span>
+</div>
+
 <div class="wrap">
 <header>
  <div class="brand-group">
@@ -1375,30 +1431,65 @@ const SC={
  file:{p:"file",t:"File & Media Scanner",d:"Check files, photos, videos and voice notes."}
 };
 const TOOL_SECTIONS=["check","help","learn"];
+let pageTransitionTimer=null;
+let pageTransitionSequence=0;
 function route(){
+ const token=++pageTransitionSequence;
+ if(pageTransitionTimer!==null)clearTimeout(pageTransitionTimer);
+
  const h=location.hash.slice(1)||"home",sc=SC[h];
- document.body.classList.remove("nav-open");
- const menuToggle=$("navMenuToggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
- const isToolPage=!!sc||TOOL_SECTIONS.includes(h);
- document.body.classList.toggle("home-screen",h==="home");
-
- // Treat each main tool section as its own page: only the selected view is visible.
- $("view-home").hidden=isToolPage;
- $("view-tools").hidden=!isToolPage;
- resBox.replaceChildren();
-
- TOOL_SECTIONS.forEach(id=>{
-  const section=$(id);
-  if(section)section.hidden=!!sc||id!==h;
- });
- $("scanner").hidden=!sc;
-
- if(sc){
-  $("scTitle").textContent=sc.t;
-  $("scDesc").textContent=sc.d;
-  ["link","message","email","shot","qr","file"].forEach(p=>$("p-"+p).hidden=(p!==sc.p));
+ const loader=$("pageLoadingOverlay");
+ const loadingLabel=$("pageLoadingLabel");
+ if(loader){
+  const names={home:"Loading home",check:"Opening scanners",learn:"Loading safety lessons",help:"Opening safety help"};
+  loadingLabel.textContent=sc?"Opening "+sc.t:(names[h]||"Preparing your page…");
+  loader.hidden=false;
+  loader.setAttribute("aria-hidden","false");
+  loader.classList.remove("is-leaving");
  }
- window.scrollTo({top:0,left:0,behavior:"instant"});
+
+ const renderPage=()=>{
+  if(token!==pageTransitionSequence)return;
+  document.body.classList.remove("nav-open");
+  const menuToggle=$("navMenuToggle");if(menuToggle)menuToggle.setAttribute("aria-expanded","false");
+  const isToolPage=!!sc||TOOL_SECTIONS.includes(h);
+  document.body.classList.toggle("home-screen",h==="home");
+
+  // Treat each main tool section as its own page: only the selected view is visible.
+  $("view-home").hidden=isToolPage;
+  $("view-tools").hidden=!isToolPage;
+  resBox.replaceChildren();
+
+  TOOL_SECTIONS.forEach(id=>{
+   const section=$(id);
+   if(section)section.hidden=!!sc||id!==h;
+  });
+  $("scanner").hidden=!sc;
+
+  if(sc){
+   $("scTitle").textContent=sc.t;
+   $("scDesc").textContent=sc.d;
+   ["link","message","email","shot","qr","file"].forEach(p=>$("p-"+p).hidden=(p!==sc.p));
+  }
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+
+  if(loader){
+   loader.classList.add("is-leaving");
+   pageTransitionTimer=window.setTimeout(()=>{
+    if(token!==pageTransitionSequence)return;
+    loader.hidden=true;
+    loader.setAttribute("aria-hidden","true");
+    loader.classList.remove("is-leaving");
+    pageTransitionTimer=null;
+   },150);
+  }
+ };
+
+ if(loader){
+  pageTransitionTimer=window.setTimeout(renderPage,260);
+ }else{
+  renderPage();
+ }
 }
 const navMenuToggle=$("navMenuToggle");
 if(navMenuToggle){
