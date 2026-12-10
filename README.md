@@ -41,24 +41,7 @@ A small floating **Ask Gemini** button opens a chat panel. It can explain ScamSh
 
 Chat messages are held in the current page session; this implementation does not save chat history to the database.
 
-### 4. Defence Centre — J.A.R.V.I.S. vs U.L.T.R.O.N.
-
-The Phase 2 Defence Centre demonstrates a human-review workflow:
-
-1. A user runs a scan and receives an automated result.
-2. For an eligible result, the user can request human review.
-3. The original content and automated result are submitted to Supabase as a pending review request.
-4. A reviewer can inspect the report, choose **SUSPICIOUS**, **LEGITIMATE** or **INCONCLUSIVE**, and provide a written reason.
-5. A reviewed report can be marked resolved.
-
-**Important: the Defence Centre contains both real and simulated records.**
-
-- Live review requests are stored in the Supabase `review_requests` table.
-- Sample/demo reports (including the false-positive challenge) are stored in the browser's `localStorage` and are labelled as simulated.
-- A normal signed-in user can track their own live requests. Reviewer controls require the signed-in user's Supabase JWT to contain `app_metadata.role = "reviewer"`.
-- Demo review actions update only the local demo records; they do not create or update real database reports.
-
-### 5. Evidence, learning and help
+### 4. Evidence, learning and help
 
 - **Evidence Vault:** shows saved scan summaries and can export them as JSON. Guest summaries are stored in the browser; signed-in summaries are stored in Supabase.
 - **Scam DNA:** groups matching domains and file fingerprints found in saved scan summaries. A match is a lead for review, not proof of a connection or identity.
@@ -83,7 +66,7 @@ ScamShield was built as a lightweight static web application. The frontend is a 
 | Vanilla JavaScript | Navigation, local rules, validation, UI updates and browser storage |
 | Supabase JavaScript client v2 | Browser connection to Supabase |
 | Supabase Auth | Google OAuth sign-in and session handling |
-| Supabase Postgres + Row Level Security (RLS) | Profiles, scan summaries and human-review records |
+| Supabase Postgres + Row Level Security (RLS) | User profiles and scan summaries |
 | Supabase Edge Functions (Deno) | Protected server-side Gemini requests |
 | Google Gemini 3.8 Flash API | AI-assisted analysis and the floating chat assistant |
 | Tesseract.js 5.1.1 | OCR text extraction from screenshots |
@@ -104,9 +87,6 @@ flowchart TD
     G --> H[AI analysis returned to browser]
     C --> I[Combined result]
     H --> I
-    I --> J[User may request human review]
-    J --> K[Supabase review_requests]
-    K --> L[Reviewer decision and resolution]
 ```
 
 The floating chat follows a shorter path: the browser sends the conversation to the authenticated `scamshield-gemini` Edge Function, which calls Gemini and returns the response.
@@ -141,14 +121,13 @@ The connected backend currently uses these public tables:
 | --- | --- |
 | `profiles` | User display name and avatar details linked to the authenticated Supabase user |
 | `scan_history` | Scan summaries: scanner, title, risk level, score, indicator, signal count and timestamp |
-| `review_requests` | Submitted content, original automated result, review status, human classification, reviewer explanation and timestamps |
+| `review_requests` | Legacy table from the retired Defence Centre. The current frontend no longer submits or displays review requests; existing records are preserved. |
 
-Row Level Security is enabled on these tables. Policies restrict profile and scan-history access to the owning user. Review-request policies allow users to submit and read their own requests, while users with the reviewer role can read all requests and update human decisions.
+Row Level Security is enabled on the tables. Policies restrict profile and scan-history access to the owning user. The legacy `review_requests` table retains its existing access policies, but the current website no longer exposes its review interface.
 
 **Data handling:**
 - Normal scan history stores summaries, not the original message or original uploaded file.
-- When a user explicitly requests a human review, the review request stores the submitted content and the automated result in Supabase.
-- Demo review records are saved in browser `localStorage`.
+- Existing rows in the legacy `review_requests` table are left untouched; the current frontend no longer creates or manages review requests.
 - Chat history is kept in page memory and is not written to a ScamShield database table.
 - For Gemini analysis, the relevant text or supported media is sent to Google through the Edge Function. Do not submit passwords, OTPs, UPI PINs, full card details or other secrets.
 
@@ -185,15 +164,14 @@ The live website is already connected to its Supabase project. To run your own c
 Then configure:
 
 1. Enable Google as an OAuth provider in Supabase Auth and add your website URL to the allowed redirect URLs.
-2. Create the `profiles`, `scan_history` and `review_requests` tables with the required columns, foreign keys and RLS policies described above.
+2. Create the `profiles` and `scan_history` tables with the required columns, foreign keys and RLS policies described above. The legacy `review_requests` table is not required by the current frontend.
 3. Deploy a Supabase Edge Function named `scamshield-gemini` with JWT verification enabled.
 4. Add `GEMINI_API_KEY` as a **Supabase Function Secret**. Never put this secret in `index.html`, GitHub or a public README.
 5. Set the Edge Function CORS allow-list to your website origin.
-6. Grant reviewer access through the trusted Supabase `app_metadata.role` claim. Do not let a normal client update its own reviewer role.
 
 The Edge Function supports two actions: scanner analysis (including supported media) and chat. Gemini media uploads are limited to 8 MB by the current backend.
 
-> The deployed Edge Function source and exact SQL migration scripts are not currently included in this repository, so a fresh Supabase project needs those backend assets to be provisioned separately before Gemini and live review features will work.
+> The deployed Edge Function source and exact SQL migration scripts are not currently included in this repository, so a fresh Supabase project needs those backend assets to be provisioned separately before Gemini features will work.
 
 ## Deploy to GitHub Pages
 
