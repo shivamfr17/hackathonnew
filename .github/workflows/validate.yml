@@ -5,9 +5,17 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -20,43 +28,5 @@ jobs:
       - name: Check JavaScript syntax
         run: node --check assets/js/app.js
 
-      - name: Verify local asset references
-        run: |
-          python - <<'PY'
-          from html.parser import HTMLParser
-          from pathlib import Path
-          from urllib.parse import urlsplit
-
-          root = Path(".").resolve()
-          html = Path("index.html").read_text(encoding="utf-8")
-
-          class AssetChecker(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.references = []
-
-              def handle_starttag(self, tag, attrs):
-                  attrs = dict(attrs)
-                  for key in ("src", "href"):
-                      value = attrs.get(key, "")
-                      if not value or value.startswith(("#", "http://", "https://", "data:", "mailto:", "tel:", "javascript:")):
-                          continue
-                      path = urlsplit(value).path
-                      if path:
-                          self.references.append((tag, key, path))
-
-          checker = AssetChecker()
-          checker.feed(html)
-          missing = []
-          for tag, attr, value in checker.references:
-              target = (root / value.lstrip("/")).resolve()
-              if root not in target.parents and target != root:
-                  missing.append(f"{tag} {attr} escapes repository: {value}")
-              elif not target.exists():
-                  missing.append(f"missing {tag} {attr}: {value}")
-
-          if missing:
-              raise SystemExit("\n".join(missing))
-
-          print(f"Checked {len(checker.references)} local asset references.")
-          PY
+      - name: Validate HTML and local assets
+        run: python scripts/validate_site.py
