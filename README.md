@@ -41,15 +41,12 @@ A small floating **Ask Gemini** button opens a chat panel. It can explain ScamSh
 
 Chat messages are held in the current page session; this implementation does not save chat history to the database.
 
-### 4. Evidence, learning and help
+### 4. Learn and Get Help
 
-- **Evidence Vault:** shows saved scan summaries and can export them as JSON. Guest summaries are stored in the browser; signed-in summaries are stored in Supabase.
-- **Scam DNA:** groups matching domains and file fingerprints found in saved scan summaries. A match is a lead for review, not proof of a connection or identity.
-- **Learn:** short cyber-safety lessons and a quick quiz.
-- **Business checklist:** a practical checklist for account, email, device, backup and incident readiness.
-- **Get help:** step-by-step guidance for common situations such as lost money, shared OTP/PIN, clicked links, suspicious apps and hacked accounts. The page links to India's cybercrime helpline **1930** and [cybercrime.gov.in](https://cybercrime.gov.in/).
+- **Learn:** short cyber-safety lessons and a quick safety quiz.
+- **Get Help:** step-by-step guidance for common situations such as lost money, sharing an OTP/PIN, clicking a suspicious link, installing an unknown app or a hacked account. It links to India's cybercrime helpline **1930** and [cybercrime.gov.in](https://cybercrime.gov.in/).
 
-The website interface includes language options for English, Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam and Punjabi. Gemini requests are also given the currently selected language.
+The header offers English, Hindi, Marathi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam and Punjabi. Gemini requests use the selected language. On mobile, the navigation is collapsed into a Menu control; on the homepage, the hero buttons provide the main actions.
 
 ---
 
@@ -63,10 +60,10 @@ ScamShield was built as a lightweight static web application. The frontend is a 
 | --- | --- |
 | HTML5 | Page structure, scanner forms, dialogs and workspaces |
 | CSS3 | Responsive layout, components, scanner states and visual theme |
-| Vanilla JavaScript | Navigation, local rules, validation, UI updates and browser storage |
+| Vanilla JavaScript | Page routing, local rule checks, validation, scanner interactions and UI updates |
 | Supabase JavaScript client v2 | Browser connection to Supabase |
 | Supabase Auth | Google OAuth sign-in and session handling |
-| Supabase Postgres + Row Level Security (RLS) | User profiles and scan summaries |
+| Supabase Postgres + Row Level Security (RLS) | Authenticated user profiles; legacy scan-history data from the earlier version remains stored but is no longer used by the current frontend |
 | Supabase Edge Functions (Deno) | Protected server-side Gemini requests |
 | Google Gemini 3.8 Flash API | AI-assisted analysis and the floating chat assistant |
 | Tesseract.js 5.1.1 | OCR text extraction from screenshots |
@@ -115,19 +112,19 @@ The Supabase Edge Function is deployed in the connected Supabase project and is 
 
 ### Supabase tables
 
-The connected backend currently uses these public tables:
+The connected project contains the following public tables. The current frontend actively uses the profile table; the other tables are retained from earlier versions:
 
 | Table | Purpose |
 | --- | --- |
 | `profiles` | User display name and avatar details linked to the authenticated Supabase user |
-| `scan_history` | Scan summaries: scanner, title, risk level, score, indicator, signal count and timestamp |
-| `review_requests` | Legacy table from the retired Defence Centre. The current frontend no longer submits or displays review requests; existing records are preserved. |
+| `scan_history` | Legacy scan-summary table. The cleaned frontend no longer writes new scan summaries or displays a history screen; existing rows are preserved. |
+| `review_requests` | Legacy table from the retired Defence Centre. The current frontend no longer submits or displays review requests; existing rows are preserved. |
 
-Row Level Security is enabled on the tables. Policies restrict profile and scan-history access to the owning user. The legacy `review_requests` table retains its existing access policies, but the current website no longer exposes its review interface.
+Row Level Security is enabled on the Supabase tables. Profile access is restricted to the authenticated user. The legacy `scan_history` and `review_requests` tables and their existing policies are left untouched; the cleaned website no longer exposes their former screens or client workflows.
 
 **Data handling:**
-- Normal scan history stores summaries, not the original message or original uploaded file.
-- Existing rows in the legacy `review_requests` table are left untouched; the current frontend no longer creates or manages review requests.
+- The current frontend does not save new scan-history records. Any earlier rows in the legacy `scan_history` table remain in Supabase and are not deleted by this cleanup.
+- Existing rows in the legacy `review_requests` table are also preserved. The current frontend no longer creates or manages review requests.
 - Chat history is kept in page memory and is not written to a ScamShield database table.
 - For Gemini analysis, the relevant text or supported media is sent to Google through the Edge Function. Do not submit passwords, OTPs, UPI PINs, full card details or other secrets.
 
@@ -164,7 +161,7 @@ The live website is already connected to its Supabase project. To run your own c
 Then configure:
 
 1. Enable Google as an OAuth provider in Supabase Auth and add your website URL to the allowed redirect URLs.
-2. Create the `profiles` and `scan_history` tables with the required columns, foreign keys and RLS policies described above. The legacy `review_requests` table is not required by the current frontend.
+2. Create the `profiles` table with its required columns and RLS policies. The legacy `scan_history` and `review_requests` tables are not required by the cleaned frontend.
 3. Deploy a Supabase Edge Function named `scamshield-gemini` with JWT verification enabled.
 4. Add `GEMINI_API_KEY` as a **Supabase Function Secret**. Never put this secret in `index.html`, GitHub or a public README.
 5. Set the Edge Function CORS allow-list to your website origin.
