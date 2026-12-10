@@ -741,12 +741,68 @@ input::placeholder,textarea::placeholder{color:#82718f!important}
  h3,.sc h3,.card h3{font-size:13px!important}
  body > .wrap:first-child header{padding:12px 0;gap:10px}
 }
+
+/* Professional typography refinement: pixel font removed from the UI */
+body,button,input,textarea,select,label,.fine,.lead,.sub,.tag{
+ font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ letter-spacing:normal;
+}
+h1,h2,h3,h4,h5,h6,.logo,.page-loader-copy strong,.gemini-header-copy strong,
+.gemini-mini-name,.gemini-chat-head-copy strong{
+ font-family:"Space Grotesk","Inter",sans-serif!important;
+ font-weight:650!important;
+ letter-spacing:-.045em!important;
+ text-transform:none!important;
+}
+h1{
+ font-size:clamp(32px,4.2vw,50px)!important;
+ line-height:1.12!important;
+ letter-spacing:-.055em!important;
+}
+h2,.sec h2,.hub h1{
+ font-size:clamp(25px,3.1vw,36px)!important;
+ line-height:1.2!important;
+ letter-spacing:-.04em!important;
+}
+h3,.sc h3,.card h3{
+ font-size:clamp(16px,1.45vw,19px)!important;
+ line-height:1.3!important;
+ letter-spacing:-.025em!important;
+}
+.logo{font-size:29px!important;font-weight:700!important;letter-spacing:-.055em!important}
+.nav-links a,.btn-login,.btn-account,.nav-menu-toggle,.go,.ex,.tab,.open,
+.gemini-scan-button,.gemini-help-launcher{
+ font-family:"Inter",system-ui,sans-serif!important;
+ font-weight:600!important;
+ letter-spacing:-.015em!important;
+}
+.badge,.gemini-header-copy small,.gemini-mini-version,.page-loader-copy small{
+ font-family:"IBM Plex Mono",monospace!important;
+ font-size:10px;
+ font-weight:600;
+ letter-spacing:.055em;
+}
+p,.sub,.lead,.fine,.note,.gemini-chat-bubble,.gemini-chat-input,.gemini-chat-status{
+ font-family:"Inter",system-ui,sans-serif!important;
+ font-size:inherit;
+ line-height:1.65;
+}
+.sc p,.card p,.panel p{font-size:14px;line-height:1.55}
+input,textarea,select{font-size:14px!important;line-height:1.5!important}
+button,.btn-login,.btn-account{font-size:14px}
+@media(max-width:560px){
+ h1{font-size:clamp(29px,8vw,38px)!important;line-height:1.15!important}
+ h2,.sec h2,.hub h1{font-size:clamp(23px,6.2vw,29px)!important;line-height:1.22!important}
+ h3,.sc h3,.card h3{font-size:15px!important;line-height:1.3!important}
+ .logo{font-size:25px!important}
+ .sc p,.card p,.panel p{font-size:12px;line-height:1.5}
+}
 </style>
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
