@@ -742,12 +742,6 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 @media(max-width:560px){.defence-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.defence-stat{padding:12px 10px}.defence-stat strong{font-size:24px}.review-filters{grid-template-columns:1fr}.review-detail-dialog{padding:16px}.review-detail-grid{grid-template-columns:1fr}.false-positive-demo{padding:15px}.demo-header{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.defence-report-card{animation:none}.threat-indicator-track i{transition:none}}
 
-.result-review-cta{margin-top:16px;padding:14px;border:1px solid #47704a;border-radius:13px;background:linear-gradient(120deg,#0b1e10,#0b170d)}
-.result-review-cta strong{display:block;color:#e4ffe8;font-size:13px}
-.result-review-cta p{margin:5px 0 10px;color:#a3c9aa}
-.result-review-button{padding:9px 16px;font-size:12px}
-.result-review-button:disabled{opacity:.72;cursor:default}
-
 /* Gemini-first scanner call-to-action */
 .gemini-scan-button{
  display:inline-flex!important;align-items:center;justify-content:center;gap:10px;
@@ -837,7 +831,6 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
  <nav aria-label="Main">
   <a href="#home" data-i="home">Home</a>
    <a href="#check" data-i="nav1">Check something</a>
-  <a href="#defence">Defence Centre</a>
   <a href="#learn" data-i="nav2">Learn</a>
   <a href="#help" data-i="nav3">Get help</a>
   <div class="lang">
@@ -1071,99 +1064,9 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
  </div>
 </section>
 
-<section id="defence" class="sec tool-workspace defence-command" hidden>
- <a class="back" href="#check">← Back to scanners</a>
- <div class="defence-heading">
-  <div>
-   <p class="defence-eyebrow">PHASE 02 / CONFIDENTIAL SURPRISE</p>
-   <h2>J.A.R.V.I.S. vs U.L.T.R.O.N.</h2>
-   <p class="lead">Digital Defence Protocol · Automated detection with accountable human verification.</p>
-  </div>
-  <div class="defence-system-state"><span class="defence-state-dot"></span><span id="defenceAccessBadge">DEMO SYSTEM READY</span></div>
- </div>
- <div id="defenceNotice" class="defence-notice" role="status">Simulated reports are stored only in this browser. Real reports use your signed-in ScamShield account.</div>
 
- <div class="defence-stats" id="reviewStats" aria-live="polite">
-  <article class="defence-stat"><span>TOTAL REPORTS</span><strong id="statTotal">0</strong><small>Demo + live records</small></article>
-  <article class="defence-stat"><span>AUTO-FLAGGED</span><strong id="statFlagged">0</strong><small>Original scanner result</small></article>
-  <article class="defence-stat"><span>AWAITING REVIEW</span><strong id="statPending">0</strong><small>Not yet cleared</small></article>
-  <article class="defence-stat jarvis-stat"><span>MANUALLY CLEARED</span><strong id="statCleared">0</strong><small>Verified legitimate</small></article>
-  <article class="defence-stat ultron-stat"><span>CONFIRMED SUSPICIOUS</span><strong id="statSuspicious">0</strong><small>Human-confirmed threats</small></article>
-  <article class="defence-stat"><span>INCONCLUSIVE</span><strong id="statInconclusive">0</strong><small>Needs more evidence</small></article>
- </div>
 
- <section class="threat-indicator-panel">
-  <div class="threat-indicator-copy">
-   <p class="defence-eyebrow">OVERALL THREAT INDICATOR</p>
-   <h3 id="threatLevelText">GUARDED</h3>
-   <p id="threatSummary">Pending and unresolved reports remain in U.L.T.R.O.N.</p>
-  </div>
-  <div class="threat-indicator-meter" aria-label="Overall threat indicator">
-   <div class="threat-indicator-track"><i id="threatIndicatorFill"></i></div>
-   <strong id="threatIndicatorScore">0 / 100</strong>
-  </div>
- </section>
 
- <section class="false-positive-demo">
-  <div class="demo-header">
-   <div><p class="defence-eyebrow">MANDATORY HACKATHON DEMONSTRATION</p><h3>False-positive challenge</h3></div>
-   <span class="demo-only-badge">SIMULATED DATA</span>
-  </div>
-  <p class="fine">This sample is intentionally labelled SUSPICIOUS by a simulated rule-based result even though the wording is designed to be a legitimate utility-bill notification. Request review to send it to the U.L.T.R.O.N. queue.</p>
-  <blockquote class="demo-message">“MSEDCL: Your monthly electricity bill is ready. Open the official MSEDCL mobile app to view the bill and payment details. Never share your OTP or UPI PIN with anyone.”</blockquote>
-  <div class="demo-auto-result"><span>ORIGINAL AUTOMATED CLASSIFICATION</span><strong>SUSPICIOUS</strong><b>82 / 100</b></div>
-  <div class="row demo-actions">
-   <button class="go" id="demoRequestReviewBtn" type="button">Request review</button>
-   <button class="ex" id="resetReviewDemoBtn" type="button">Reset demo</button>
-   <span id="demoRequestStatus" class="fine" aria-live="polite">Step 1–3: inspect the false positive, then request human review.</span>
-  </div>
- </section>
-
- <div class="defence-columns">
-  <section class="defence-zone jarvis-zone">
-   <div class="defence-zone-heading"><div><p class="defence-eyebrow">J.A.R.V.I.S.</p><h3>CLEARED CONTENT</h3><p>Human-verified legitimate reports only.</p></div><span id="jarvisCount" class="zone-count">0</span></div>
-   <div id="jarvisReports" class="defence-report-list" aria-live="polite"></div>
-  </section>
-  <section class="defence-zone ultron-zone">
-   <div class="defence-zone-heading"><div><p class="defence-eyebrow">U.L.T.R.O.N.</p><h3>THREAT &amp; UNRESOLVED</h3><p>Suspicious, pending and inconclusive reports stay here.</p></div><span id="ultronCount" class="zone-count">0</span></div>
-   <div id="ultronReports" class="defence-report-list" aria-live="polite"></div>
-  </section>
- </div>
-
- <section id="reviewQueuePanel" class="review-panel">
-  <div class="review-panel-heading"><div><p class="defence-eyebrow">ADMIN / REVIEWER CONSOLE</p><h3>Review dashboard</h3><p class="fine">Open a report, inspect the original content and preserve the automated result while recording a human decision.</p></div><span class="reviewer-access-label">REVIEWER CONTROL</span></div>
-  <div class="review-filters">
-   <input id="reviewSearch" type="search" placeholder="Search report ID, content or indicator…" aria-label="Search reports">
-   <select id="reviewFilter" aria-label="Filter reports">
-    <option value="all">All reports</option><option value="pending">Pending review</option><option value="SUSPICIOUS">Suspicious</option><option value="LEGITIMATE">Legitimate</option><option value="INCONCLUSIVE">Inconclusive</option>
-   </select>
-  </div>
-  <div id="reviewQueue" class="defence-report-list" aria-live="polite"></div>
- </section>
-
- <section class="review-panel" id="myReviewRequestsPanel">
-  <div class="review-panel-heading"><div><p class="defence-eyebrow">REPORTER TRACKING</p><h3>My review requests</h3><p class="fine">Follow pending, reviewed and resolved decisions for reports submitted from this account.</p></div></div>
-  <div id="myReviewRequests" class="defence-report-list" aria-live="polite"></div>
- </section>
-
- <section class="review-panel">
-  <div class="review-panel-heading"><div><p class="defence-eyebrow">AUDIT TRAIL</p><h3>Live activity log</h3><p class="fine">Generated from report submission, reviewer decision and resolution timestamps.</p></div><span class="activity-live">● ACTIVITY</span></div>
-  <div id="reviewActivity" class="review-activity-list" aria-live="polite"></div>
- </section>
-</section>
-
-<dialog id="reviewDetailDialog" class="review-detail-dialog">
- <div class="review-dialog-header"><div><p class="defence-eyebrow">REPORT INSPECTION</p><h3 id="reviewModalTitle">Report details</h3></div><button type="button" class="review-dialog-close" id="closeReviewDialog" aria-label="Close report details">×</button></div>
- <div id="reviewModalBody" class="review-modal-body"></div>
- <form id="reviewDecisionForm" class="review-decision-form">
-  <label for="reviewDecision">Human classification</label>
-  <select id="reviewDecision" required><option value="">Choose a classification</option><option value="SUSPICIOUS">SUSPICIOUS</option><option value="LEGITIMATE">LEGITIMATE</option><option value="INCONCLUSIVE">INCONCLUSIVE</option></select>
-  <label for="reviewReason">Reviewer explanation (required)</label>
-  <textarea id="reviewReason" rows="4" minlength="12" placeholder="Explain the evidence behind this decision. Minimum 12 characters." required></textarea>
-  <div class="row"><button class="go" type="submit" id="saveReviewDecisionBtn">Submit human decision</button><button class="ex" type="button" id="markReviewResolvedBtn">Mark resolved</button></div>
-  <p id="reviewDecisionMessage" class="fine" aria-live="polite"></p>
- </form>
-</dialog>
 
 <section id="scanner" class="sec" hidden>
  <a class="back" href="#check">&larr; All scanners</a>
@@ -1451,7 +1354,6 @@ function showUser(session){
   cloudHistory=null;
   renderVault();renderDNA();
  }
- setTimeout(()=>{if(typeof loadReviewRequests==="function")void loadReviewRequests()},0);
 }
 document.getElementById("continueGuest").addEventListener("click",()=>{
  document.getElementById("authBtns").hidden=true;document.getElementById("userBox").hidden=false;
@@ -1462,13 +1364,7 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{
  else{document.getElementById("userBox").hidden=true;document.getElementById("authBtns").hidden=false;}
 });
 if(sb){
- sb.auth.getSession().then(async({data})=>{
-  let session=data.session;
-  if(session&&session.user&&!(session.user.app_metadata&&session.user.app_metadata.role==="reviewer")){
-   try{const refreshed=await sb.auth.refreshSession();if(refreshed.data&&refreshed.data.session)session=refreshed.data.session}catch(e){}
-  }
-  showUser(session);
- });
+ sb.auth.getSession().then(({data})=>showUser(data.session));
  sb.auth.onAuthStateChange((_e,session)=>showUser(session));
 }
 </script>
@@ -1602,16 +1498,6 @@ function show(o){
  if(o.tips){box.append(el("p","adv","How to check it yourself:"),list(o.tips))}
  (o.links||[]).forEach(l=>{const p=el("p","fine"),a=el("a",null,l[0]);a.href=l[1];a.target="_blank";a.rel="noopener";p.append(a);box.append(p)});
  if(o.note)box.append(el("p","fine",o.note));
- if(o.reviewContent && (lv==="bad"||lv==="care"||o.ruleClassification==="SUSPICIOUS"||o.ruleClassification==="CAUTION")){
-  const reviewCta=el("div","result-review-cta");
-  reviewCta.append(el("strong",null,"Think this automated result is incorrect?"));
-  reviewCta.append(el("p","fine","Request a human review. The original automated classification and score will be preserved."));
-  const reviewButton=el("button","go result-review-button","Request human review");
-  reviewButton.type="button";
-  reviewButton.addEventListener("click",()=>requestHumanReview(o,reviewButton));
-  reviewCta.append(reviewButton);
-  box.append(reviewCta);
- }
  resBox.replaceChildren(box);
  box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
@@ -1724,7 +1610,6 @@ async function runGeminiScan(base,scanner,options={},file=null){
  result.ruleTitle=String(base.title||"");
  result.geminiClassification=result.ai?(result.ai.risk_level==="bad"?"SUSPICIOUS":result.ai.risk_level==="care"?"CAUTION":"SAFE"):null;
  result.geminiScore=result.ai&&typeof result.ai.risk_score==="number"?Math.max(0,Math.min(100,Math.round(result.ai.risk_score))):null;
- result.reviewContent=String(options.content||"").slice(0,12000);
  show(result);
  return result;
 }
@@ -1996,7 +1881,7 @@ const SC={
  qr:{p:"qr",t:"QR Scanner",d:"Analyse QR codes without opening their destinations."},
  file:{p:"file",t:"File & Media Scanner",d:"Check files, photos, videos and voice notes."}
 };
-const TOOL_SECTIONS=["check","help","learn","investigation","vault","business","defence"];
+const TOOL_SECTIONS=["check","help","learn","investigation","vault","business"];
 function route(){
  const h=location.hash.slice(1),sc=SC[h];
  const onTools=!!sc||TOOL_SECTIONS.includes(h);
@@ -2011,7 +1896,7 @@ function route(){
    ["link","message","email","shot","qr","file"].forEach(p=>$("p-"+p).hidden=(p!==sc.p));
    window.scrollTo(0,0);
   }else if(h==="check")window.scrollTo(0,0);
-  else{$(h).scrollIntoView();if(h==="defence"&&typeof loadReviewRequests==="function")void loadReviewRequests();}
+  else{$(h).scrollIntoView();}
  }else if(h==="scams"&&$("scams"))$("scams").scrollIntoView();
  else window.scrollTo(0,0);
 }
@@ -2030,449 +1915,6 @@ document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
  $("steps").replaceChildren(...STEPS[b.dataset.w].map(t=>el("li",null,t)));
 });
 document.querySelector('[data-w="money"]').click();
-
-/* ---------- Phase 2: Human review + J.A.R.V.I.S. / U.L.T.R.O.N. ---------- */
-const REVIEW_DEMO_STORAGE_KEY="scamshield_phase2_demo_reviews_v1";
-const FALSE_POSITIVE_DEMO_CODE="DEMO-FP-001";
-const FALSE_POSITIVE_DEMO_CONTENT="MSEDCL: Your monthly electricity bill is ready. Open the official MSEDCL mobile app to view the bill and payment details. Never share your OTP or UPI PIN with anyone.";
-let reviewDemoRows=[];
-let reviewCloudRows=[];
-let selectedReviewReport=null;
-let reviewLoadInFlight=false;
-let reviewPollTimer=null;
-
-function isScamShieldReviewer(){
- return !!(currentUser&&currentUser.app_metadata&&currentUser.app_metadata.role==="reviewer");
-}
-function phase2DemoSeed(){
- const now=Date.now();
- return [
-  {
-   id:"demo-ultron-001",report_code:"DEMO-ULTRON-001",user_id:"DEMO_USER",scanner:"Message",
-   original_content:"Your parcel delivery is paused. Pay a small re-delivery fee through this shortened link and share the OTP to release the package.",
-   automated_classification:"SUSPICIOUS",automated_score:94,automated_title:"Parcel fee and OTP request",
-   automated_reasons:["Unexpected payment request","Shortened destination hides the real website","Requests an OTP to release a parcel"],
-   review_status:"reviewed",reviewer_classification:"SUSPICIOUS",
-   reviewer_reason:"The message asks for an unexpected fee through a shortened link and requests an OTP. These are strong social-engineering indicators.",
-   reviewer_id:"DEMO_REVIEWER",reviewed_at:new Date(now-55*60000).toISOString(),resolved_at:null,
-   created_at:new Date(now-85*60000).toISOString(),updated_at:new Date(now-55*60000).toISOString(),is_demo:true
-  },
-  {
-   id:"demo-ultron-002",report_code:"DEMO-ULTRON-002",user_id:"DEMO_USER",scanner:"Email",
-   original_content:"A caller says they are from a bank security team and claims there may be an issue with my account. No link, account detail or call-back number was provided.",
-   automated_classification:"CAUTION",automated_score:51,automated_title:"Unverified bank identity",
-   automated_reasons:["Sender identity is not independently verified","The message has too little context to establish intent"],
-   review_status:"reviewed",reviewer_classification:"INCONCLUSIVE",
-   reviewer_reason:"There is not enough verifiable evidence to confirm that the caller is a scammer or a genuine bank representative. Verify through the official number.",
-   reviewer_id:"DEMO_REVIEWER",reviewed_at:new Date(now-36*60000).toISOString(),resolved_at:null,
-   created_at:new Date(now-62*60000).toISOString(),updated_at:new Date(now-36*60000).toISOString(),is_demo:true
-  },
-  {
-   id:"demo-ultron-003",report_code:"DEMO-ULTRON-003",user_id:"DEMO_USER",scanner:"URL",
-   original_content:"A message contains a shortened link claiming that a KYC update is needed, but the destination has not yet been checked by a human reviewer.",
-   automated_classification:"SUSPICIOUS",automated_score:78,automated_title:"Possible KYC phishing link",
-   automated_reasons:["Shortened link hides the destination","KYC and account-update wording can be used in phishing"],
-   review_status:"pending",reviewer_classification:null,reviewer_reason:null,
-   reviewer_id:null,reviewed_at:null,resolved_at:null,created_at:new Date(now-18*60000).toISOString(),updated_at:new Date(now-18*60000).toISOString(),is_demo:true
-  }
- ];
-}
-function getDemoReviewRows(){
- try{
-  const saved=localStorage.getItem(REVIEW_DEMO_STORAGE_KEY);
-  if(saved){
-   const parsed=JSON.parse(saved);
-   if(Array.isArray(parsed)){reviewDemoRows=parsed;return reviewDemoRows}
-  }
- }catch(e){console.warn("Demo review storage unavailable:",e)}
- reviewDemoRows=phase2DemoSeed();
- saveDemoReviewRows(reviewDemoRows);
- return reviewDemoRows;
-}
-function saveDemoReviewRows(rows){
- reviewDemoRows=rows;
- try{localStorage.setItem(REVIEW_DEMO_STORAGE_KEY,JSON.stringify(rows))}catch(e){console.warn("Demo review data could not be saved:",e)}
-}
-function allReviewRows(){
- const map=new Map();
- [...reviewDemoRows,...reviewCloudRows].forEach(row=>map.set(row.report_code,row));
- return [...map.values()].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-}
-function reviewDate(value){
- if(!value)return "Not recorded";
- const date=new Date(value);
- return Number.isNaN(date.getTime())?"Not recorded":date.toLocaleString();
-}
-function reviewStatusLabel(row){
- return row.review_status==="pending"?"PENDING":
-  row.review_status==="resolved"?"RESOLVED":"REVIEWED";
-}
-function reviewClassificationLabel(row){
- return row.reviewer_classification||"AWAITING REVIEW";
-}
-function reportCard(row,zone){
- const card=el("article","defence-report-card");
- const top=el("div","defence-report-top");
- top.append(el("strong","defence-report-code",row.report_code));
- const classification=row.reviewer_classification||"PENDING";
- const pillClass=classification==="SUSPICIOUS"?"alert":(!row.reviewer_classification?"wait":(classification==="INCONCLUSIVE"?"wait":""));
- top.append(el("span","defence-report-label "+pillClass,classification));
- card.append(top);
- const excerpt=String(row.original_content||"").replace(/\s+/g," ").slice(0,165);
- card.append(el("p","defence-report-excerpt",excerpt+(String(row.original_content||"").length>165?"…":"")));
- const scoreText=row.automated_score==null?"No automated score":row.automated_score+"/100";
- const meta=el("div","defence-report-meta");
- meta.append(el("span",null,row.scanner+" scanner"),el("span",null,"·"),el("span",null,"Auto: "+row.automated_classification),el("span",null,"·"),el("strong",null,scoreText),el("span",null,"·"),el("span",null,reviewStatusLabel(row))); if(row.rule_classification&&row.rule_classification!==row.automated_classification)meta.append(el("span",null,"· Rule: "+row.rule_classification));
- if(row.is_demo)meta.append(el("span","demo-only-badge","SIMULATED"));
- card.append(meta);
- if(row.automated_reasons&&row.automated_reasons.length){
-  card.append(el("p","defence-signal-note","SIGNAL · "+String(row.automated_reasons[0]).slice(0,190)));
- }
- if(row.reviewer_reason){
-  card.append(el("p","defence-review-note","REVIEWER EXPLANATION · "+String(row.reviewer_reason).slice(0,240)));
- }
- if(row.reviewed_at){
-  card.append(el("p","defence-review-date","Human review · "+reviewDate(row.reviewed_at)));
- }
- if(row.automated_score!=null){
-  const meter=el("div","defence-score"),fill=el("i");fill.style.width=Math.max(3,Math.min(100,row.automated_score))+"%";meter.append(fill);card.append(meter);
- }
- const actions=el("div","defence-card-actions");
- const open=el("button","defence-open-btn","Inspect report");open.type="button";
- open.addEventListener("click",()=>openReviewDetails(row));
- actions.append(open);card.append(actions);
- return card;
-}
-function addEmpty(host,text){
- host.replaceChildren(el("p","defence-empty",text));
-}
-function filteredReviewRows(rows){
- const q=($("reviewSearch")?.value||"").trim().toLowerCase();
- const filter=$("reviewFilter")?.value||"all";
- return rows.filter(row=>{
-  if(filter==="pending"&&row.review_status!=="pending")return false;
-  if(["SUSPICIOUS","LEGITIMATE","INCONCLUSIVE"].includes(filter)&&row.reviewer_classification!==filter)return false;
-  if(!q)return true;
-  return [row.report_code,row.original_content,row.scanner,row.indicator,row.automated_title,row.automated_classification,row.reviewer_classification]
-   .filter(Boolean).join(" ").toLowerCase().includes(q);
- });
-}
-function renderFalsePositiveDemo(){
- const candidate=reviewDemoRows.find(row=>row.report_code===FALSE_POSITIVE_DEMO_CODE);
- const button=$("demoRequestReviewBtn"),status=$("demoRequestStatus");
- if(!button||!status)return;
- if(!candidate){
-  button.disabled=false;button.hidden=false;button.textContent="Request review";
-  status.textContent="Step 1–3: inspect the false positive, then request human review.";
- }else{
-  button.disabled=true;button.hidden=false;button.textContent="Review requested";
-  if(candidate.reviewer_classification==="LEGITIMATE"){
-   status.textContent="Human decision: LEGITIMATE · This report has moved to J.A.R.V.I.S.";
-  }else if(candidate.reviewer_classification){
-   status.textContent="Human decision: "+candidate.reviewer_classification+" · This report remains in U.L.T.R.O.N.";
-  }else{
-   status.textContent="Report "+candidate.report_code+" is pending in U.L.T.R.O.N. Open it in the reviewer dashboard.";
-  }
- }
-}
-function renderReviewStats(rows){
- const total=rows.length;
- const flagged=rows.filter(row=>row.automated_classification!=="SAFE"||row.rule_classification==="SUSPICIOUS"||row.rule_classification==="CAUTION").length;
- const pending=rows.filter(row=>row.review_status==="pending").length;
- const cleared=rows.filter(row=>row.reviewer_classification==="LEGITIMATE").length;
- const suspicious=rows.filter(row=>row.reviewer_classification==="SUSPICIOUS").length;
- const inconclusive=rows.filter(row=>row.reviewer_classification==="INCONCLUSIVE").length;
- $("statTotal").textContent=total;
- $("statFlagged").textContent=flagged;
- $("statPending").textContent=pending;
- $("statCleared").textContent=cleared;
- $("statSuspicious").textContent=suspicious;
- $("statInconclusive").textContent=inconclusive;
- const threat=total?Math.min(100,Math.round((pending*70+suspicious*100+inconclusive*45)/total)):0;
- const threatLabel=threat>=65?"HIGH ALERT":threat>=35?"ELEVATED":"GUARDED";
- $("threatLevelText").textContent=threatLabel;
- $("threatIndicatorScore").textContent=threat+" / 100";
- $("threatIndicatorFill").style.width=threat+"%";
- $("threatSummary").textContent=total?
-  pending+" pending · "+suspicious+" confirmed suspicious · "+inconclusive+" inconclusive. Only human-verified legitimate reports are cleared.":
-  "No reports yet. Run the demo or submit a flagged scan for review.";
-}
-function renderReviewActivity(rows){
- const host=$("reviewActivity");
- const events=[];
- rows.forEach(row=>{
-  events.push({time:row.created_at,code:row.report_code,description:"Review request received",source:row.is_demo?"SIMULATED":"LIVE"});
-  if(row.reviewer_classification){
-   events.push({time:row.reviewed_at||row.updated_at,code:row.report_code,description:"Human decision: "+row.reviewer_classification,source:row.is_demo?"SIMULATED":"LIVE"});
-  }
-  if(row.review_status==="resolved"&&row.resolved_at){
-   events.push({time:row.resolved_at,code:row.report_code,description:"Report marked resolved",source:row.is_demo?"SIMULATED":"LIVE"});
-  }
- });
- events.sort((a,b)=>new Date(b.time)-new Date(a.time));
- if(!events.length){addEmpty(host,"No review activity yet.");return}
- host.replaceChildren();
- events.slice(0,12).forEach(event=>{
-  const item=el("div","review-activity-item");
-  item.append(el("span","review-activity-dot"));
-  const copy=el("div");
-  copy.append(el("strong",null,event.description+" · "+event.code));
-  copy.append(el("small",null,reviewDate(event.time)+" · "+event.source));
-  item.append(copy);host.append(item);
- });
-}
-function renderReviewDashboard(){
- if(!$("defence"))return;
- const rows=allReviewRows();
- const visible=filteredReviewRows(rows);
- renderReviewStats(rows);
- renderFalsePositiveDemo();
- $("jarvisCount").textContent=visible.filter(row=>row.reviewer_classification==="LEGITIMATE").length;
- $("ultronCount").textContent=visible.filter(row=>row.reviewer_classification!=="LEGITIMATE").length;
- const jarvis=visible.filter(row=>row.reviewer_classification==="LEGITIMATE");
- const ultron=visible.filter(row=>row.reviewer_classification!=="LEGITIMATE");
- if(jarvis.length){$("jarvisReports").replaceChildren(...jarvis.map(row=>reportCard(row,"jarvis")))}
- else addEmpty($("jarvisReports"),"No human-verified legitimate reports yet. Pending reports are never shown here.");
- if(ultron.length){$("ultronReports").replaceChildren(...ultron.map(row=>reportCard(row,"ultron")))}
- else addEmpty($("ultronReports"),"No suspicious or unresolved reports currently in this view.");
- const reviewer=isScamShieldReviewer();
- $("defenceAccessBadge").textContent=reviewer?"REVIEWER ACCESS ACTIVE":(currentUser?"USER ACCESS · DEMO REVIEW ENABLED":"GUEST · DEMO REVIEW ENABLED");
- $("defenceNotice").textContent=reviewer?
-  "Reviewer access active. Live Supabase submissions and simulated demo records are shown separately; original automated results are read-only.":
-  currentUser?
-  "Signed in as a reporter. You can track your own real submissions. Demo reports can be reviewed locally; live reports require reviewer access to classify.":
-  "Guest mode: the simulated Phase 2 demonstration is fully interactive in this browser. Sign in to submit and track real review requests.";
- $("reviewQueuePanel").hidden=false;
- $("reviewQueuePanel").querySelector(".reviewer-access-label").textContent=reviewer?"REVIEWER CONTROL · LIVE + DEMO":"SIMULATED REVIEWER MODE";
- const queueRows=reviewer?visible:visible.filter(row=>row.is_demo);
- if(queueRows.length)$("reviewQueue").replaceChildren(...queueRows.map(row=>reportCard(row,"queue")));
- else addEmpty($("reviewQueue"),reviewer?"No matching reports in the review queue.":"Demo reports will appear here. Live reports are visible to their owner and reviewers only.");
- const ownRows=currentUser?reviewCloudRows.filter(row=>row.user_id===currentUser.id):[];
- if(!currentUser){
-  addEmpty($("myReviewRequests"),"Sign in to see and track review requests submitted from your account. The simulated demo is available above.");
- }else if(ownRows.length){
-  $("myReviewRequests").replaceChildren(...ownRows.map(row=>reportCard(row,"mine")));
- }else{
-  addEmpty($("myReviewRequests"),"You have not submitted a live review request yet.");
- }
- renderReviewActivity(rows);
-}
-async function loadReviewRequests(){
- if(reviewLoadInFlight)return;
- reviewLoadInFlight=true;
- try{
-  if(sb&&currentUser){
-   let query=sb.from("review_requests").select("*").order("created_at",{ascending:false}).limit(300);
-   if(!isScamShieldReviewer())query=query.eq("user_id",currentUser.id);
-   const {data,error}=await query;
-   if(error){
-    console.warn("Review requests could not be loaded:",error.message);
-    $("defenceNotice").textContent="Review records could not be refreshed from Supabase: "+error.message+" · Simulated demo remains available.";
-   }else{
-    reviewCloudRows=data||[];
-   }
-  }else{
-   reviewCloudRows=[];
-  }
- }catch(error){
-  console.warn("Review dashboard refresh failed:",error);
- }finally{
-  reviewLoadInFlight=false;
-  renderReviewDashboard();
- }
-}
-async function requestHumanReview(result,button){
- if(button.disabled)return;
- if(!currentUser||!sb){
-  alert("Please sign in with Google before submitting a real review request. The simulated demo can be used without sign-in.");
-  openPopup("login");
-  return;
- }
- const content=String(result.reviewContent||"").trim().slice(0,12000);
- if(!content){alert("No reviewable text or file details were captured for this scan.");return}
- const ruleClassification=result.ruleClassification||(levelValue==="bad"?"SUSPICIOUS":levelValue==="care"?"CAUTION":"SAFE");
- const ruleScore=typeof result.ruleScore==="number"?result.ruleScore:null;
- const classification=ruleClassification;
- const reasons=[...(result.reasons||[])];
- button.disabled=true;button.textContent="Submitting review…";
- const payload={
-  user_id:currentUser.id,
-  scanner:scannerLabel(),
-  original_content:content,
-  automated_classification:classification,
-  automated_score:ruleScore,
-  rule_classification:ruleClassification,
-  rule_score:typeof result.ruleScore==="number"?result.ruleScore:null,
-  gemini_classification:result.geminiClassification||null,
-  gemini_score:typeof result.geminiScore==="number"?result.geminiScore:null,
-  gemini_summary:result.ai&&result.ai.summary?String(result.ai.summary).slice(0,2000):null,
-  automated_title:String(result.ruleTitle||result.title||"Automated scan result").slice(0,300),
-  automated_reasons:reasons.slice(0,30).map(value=>String(value).slice(0,500)),
-  indicator:currentIndicator||null
- };
- try{
-  const {data,error}=await sb.from("review_requests").insert(payload).select("id,report_code,review_status,created_at").single();
-  if(error)throw error;
-  button.textContent="Review requested · "+data.report_code;
-  button.classList.add("review-submitted");
-  const status=el("p","fine","Your review request "+data.report_code+" has been saved as PENDING. Track it in the Defence Centre.");
-  button.parentElement.append(status);
-  await loadReviewRequests();
- }catch(error){
-  console.error("Review request submission failed:",error);
-  button.disabled=false;button.textContent="Request human review";
-  alert("Your review request could not be saved: "+(error.message||"Please sign in again and retry."));
- }
-}
-function requestDemoFalsePositive(){
- const rows=getDemoReviewRows();
- if(rows.some(row=>row.report_code===FALSE_POSITIVE_DEMO_CODE)){
-  renderReviewDashboard();return;
- }
- const now=new Date().toISOString();
- rows.unshift({
-  id:"demo-fp-001",report_code:FALSE_POSITIVE_DEMO_CODE,user_id:"DEMO_USER",scanner:"Message",
-  original_content:FALSE_POSITIVE_DEMO_CONTENT,
-  automated_classification:"SUSPICIOUS",automated_score:82,
-  automated_title:"Simulated false positive — utility bill message",
-  automated_reasons:["The simulated rule-based detector over-weighted account and payment wording.","The sample tells users to use the official app and explicitly says never to share OTPs or UPI PINs."],
-  review_status:"pending",reviewer_classification:null,reviewer_reason:null,reviewer_id:null,
-  reviewed_at:null,resolved_at:null,created_at:now,updated_at:now,is_demo:true
- });
- saveDemoReviewRows(rows);
- renderReviewDashboard();
-}
-function reviewField(label,value){
- const field=el("div","review-detail-field");
- field.append(el("span",null,label),el("strong",null,value==null||value===""?"Not recorded":String(value)));
- return field;
-}
-function openReviewDetails(row){
- selectedReviewReport=row;
- const dialog=$("reviewDetailDialog");
- $("reviewModalTitle").textContent=row.report_code;
- const body=$("reviewModalBody");body.replaceChildren();
- const grid=el("div","review-detail-grid");
- grid.append(
-  reviewField("SCANNER",row.scanner),
-  reviewField("SUBMITTED",reviewDate(row.created_at)),
-  reviewField("AUTOMATED RESULT",row.automated_classification),
-  reviewField("AUTOMATED RISK SCORE",row.automated_score==null?"No score":row.automated_score+"/100"),
-  reviewField("ORIGINAL RULE CHECK",row.rule_classification||row.automated_classification),
-  reviewField("RULE CHECK SCORE",row.rule_score==null?"No score":row.rule_score+"/100"),
-  reviewField("GEMINI SECOND OPINION",row.gemini_classification||"Not available"),
-  reviewField("GEMINI SCORE",row.gemini_score==null?"Not available":row.gemini_score+"/100"),
-  reviewField("HUMAN CLASSIFICATION",reviewClassificationLabel(row)),
-  reviewField("REVIEW STATUS",reviewStatusLabel(row)),
-  reviewField("REPORT ID",row.report_code),
-  reviewField("SOURCE",row.is_demo?"SIMULATED DEMO":"LIVE SUPABASE")
- );
- body.append(grid);
- if(row.gemini_summary){
-  const geminiNote=el("div","review-original-box");geminiNote.append(el("strong",null,"GEMINI SECOND-OPINION SUMMARY"),el("p",null,row.gemini_summary));body.append(geminiNote);
- }
- const original=el("div","review-original-box");
- original.append(el("strong",null,"ORIGINAL SUBMITTED CONTENT"));
- const pre=el("pre");pre.textContent=String(row.original_content||"");original.append(pre);body.append(original);
- if(row.automated_reasons&&row.automated_reasons.length){
-  const reasons=el("div","review-original-box");
-  reasons.append(el("strong",null,"AUTOMATED WARNING INDICATORS"));
-  const listEl=el("ul");row.automated_reasons.forEach(reason=>listEl.append(el("li",null,String(reason))));reasons.append(listEl);body.append(reasons);
- }
- if(row.reviewer_reason){
-  const note=el("div","review-original-box");note.append(el("strong",null,"REVIEWER EXPLANATION"),el("p",null,row.reviewer_reason));
-  note.append(el("p","fine","Reviewed: "+reviewDate(row.reviewed_at)));body.append(note);
- }
- const canReview=!!row.is_demo||isScamShieldReviewer();
- $("reviewDecisionForm").hidden=!canReview;
- $("reviewDecision").value=row.reviewer_classification||"";
- $("reviewReason").value=row.reviewer_reason||"";
- $("reviewDecisionMessage").textContent=canReview?"Submit a classification and explain the evidence. The original automated result is immutable.":"This report is read-only for your account. You can track its review status.";
- $("markReviewResolvedBtn").hidden=!(canReview&&row.review_status==="reviewed");
- if(!dialog.open)dialog.showModal();
-}
-async function saveReviewDecision(event){
- event.preventDefault();
- const row=selectedReviewReport;
- if(!row)return;
- const classification=$("reviewDecision").value;
- const reason=$("reviewReason").value.trim();
- if(!["SUSPICIOUS","LEGITIMATE","INCONCLUSIVE"].includes(classification)){
-  $("reviewDecisionMessage").textContent="Choose SUSPICIOUS, LEGITIMATE or INCONCLUSIVE.";return;
- }
- if(reason.length<12){
-  $("reviewDecisionMessage").textContent="Please enter a written reason of at least 12 characters.";return;
- }
- const now=new Date().toISOString();
- const save=$("saveReviewDecisionBtn");save.disabled=true;save.textContent="Saving decision…";
- try{
-  if(row.is_demo){
-   const rows=getDemoReviewRows();
-   const updated=rows.map(item=>item.id===row.id?{
-    ...item,reviewer_classification:classification,reviewer_reason:reason,
-    reviewer_id:"DEMO_REVIEWER",reviewed_at:now,review_status:"reviewed",resolved_at:null,updated_at:now
-   }:item);
-   saveDemoReviewRows(updated);
-  }else{
-   if(!isScamShieldReviewer())throw new Error("Reviewer access is required for live reports.");
-   const {error}=await sb.from("review_requests").update({
-    reviewer_classification:classification,reviewer_reason:reason,
-    reviewer_id:currentUser.id,reviewed_at:now,review_status:"reviewed",
-    resolved_at:null,updated_at:now
-   }).eq("id",row.id);
-   if(error)throw error;
-  }
-  $("reviewDetailDialog").close();
-  await loadReviewRequests();
- }catch(error){
-  $("reviewDecisionMessage").textContent=error.message||"The decision could not be saved.";
-  console.error("Reviewer decision save failed:",error);
- }finally{
-  save.disabled=false;save.textContent="Submit human decision";
- }
-}
-async function markReviewResolved(){
- const row=selectedReviewReport;
- if(!row||!row.reviewer_classification)return;
- const now=new Date().toISOString();
- const button=$("markReviewResolvedBtn");button.disabled=true;button.textContent="Updating…";
- try{
-  if(row.is_demo){
-   const rows=getDemoReviewRows();
-   saveDemoReviewRows(rows.map(item=>item.id===row.id?{...item,review_status:"resolved",resolved_at:now,updated_at:now}:item));
-  }else{
-   if(!isScamShieldReviewer())throw new Error("Reviewer access is required for live reports.");
-   const {error}=await sb.from("review_requests").update({
-    review_status:"resolved",resolved_at:now,updated_at:now
-   }).eq("id",row.id);
-   if(error)throw error;
-  }
-  $("reviewDetailDialog").close();
-  await loadReviewRequests();
- }catch(error){
-  $("reviewDecisionMessage").textContent=error.message||"Could not update the report status.";
- }finally{
-  button.disabled=false;button.textContent="Mark resolved";
- }
-}
-function setupReviewDashboard(){
- getDemoReviewRows();
- $("demoRequestReviewBtn").addEventListener("click",requestDemoFalsePositive);
- $("resetReviewDemoBtn").addEventListener("click",()=>{
-  saveDemoReviewRows(phase2DemoSeed());
-  renderReviewDashboard();
-  $("demoRequestStatus").textContent="Demo reset. The false-positive challenge is ready to replay.";
- });
- $("reviewSearch").addEventListener("input",renderReviewDashboard);
- $("reviewFilter").addEventListener("change",renderReviewDashboard);
- $("closeReviewDialog").addEventListener("click",()=>$("reviewDetailDialog").close());
- $("reviewDecisionForm").addEventListener("submit",saveReviewDecision);
- $("markReviewResolvedBtn").addEventListener("click",markReviewResolved);
- $("reviewDetailDialog").addEventListener("click",event=>{if(event.target===$("reviewDetailDialog"))$("reviewDetailDialog").close()});
- renderReviewDashboard();
- if(reviewPollTimer)clearInterval(reviewPollTimer);
- reviewPollTimer=setInterval(()=>{if(location.hash==="#defence")void loadReviewRequests()},12000);
-}
 
 /* Local workspaces */
 $("refreshDNA").addEventListener("click",renderDNA);
@@ -2499,7 +1941,6 @@ document.querySelectorAll("[data-business-check]").forEach(x=>x.addEventListener
 $("resetBusiness").addEventListener("click",()=>{document.querySelectorAll("[data-business-check]").forEach(x=>x.checked=false);updateBusinessProgress()});updateBusinessProgress();
 $("submitQuiz").addEventListener("click",()=>{let score=0,answered=0;["q1","q2","q3"].forEach(q=>{const v=document.querySelector('input[name="'+q+'"]:checked');if(v){answered++;score+=Number(v.value)}});$("quizResult").textContent=answered<3?"Answer all 3 questions to see your score.":"You scored "+score+"/3. "+(score===3?"Excellent — you chose the safer action each time.":"Review the safety rules above and try again.")});
 renderVault();renderDNA();
-setupReviewDashboard();
 route();
 </script>
 
