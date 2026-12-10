@@ -273,11 +273,7 @@ h1,h2,h3,.sec h2,.hub h1{color:#e8f9eb}
  box-shadow:0 12px 34px rgba(0,0,0,.30),inset 0 1px 0 rgba(170,255,180,.035);
 }
 .panel label,.card h3,.sc h3{color:#e3f6e6}
-.panel input[type=text],.panel textarea,
-#incidentDate,#incidentAmount,#incidentRef,#incidentPlatform,
-#complaintDraft,#incidentDescription{
- color:#e4f8e7;background:#050e07;border-color:#31563a;
-}
+.panel input[type=text],.panel textarea{color:#e4f8e7;background:#050e07;border-color:#31563a;}
 .panel input[type=text]::placeholder,.panel textarea::placeholder{color:#78977e}
 .panel input[type=file]{
  color:#cde4d1;background:#08160b;border-color:#3a7145;
@@ -351,11 +347,8 @@ footer{color:#8eaa94}
 .res h3{color:#e8f8eb}
 .meter{background:#1b3020}
 .fine{color:#a0bca6}
-.workspace-item{border-color:#294631}
-.workspace-item strong{color:#e1f5e4}
-.checklist label,.quiz-question label{color:#bdd7c2}
-.checklist input,.quiz-question input{accent-color:#48e978}
-#businessProgress,#quizResult{color:#8df6a0}
+
+.quiz-question label{color:#bdd7c2}.quiz-question input{accent-color:#48e978}#quizResult{color:#8df6a0}
 dialog::backdrop{background:rgba(1,7,3,.86)}
 dialog h2{color:#e8f8eb}
 .google{background:#0c1b0f;color:#effff1;border-color:#35583b}
@@ -614,7 +607,7 @@ body > .wrap:first-child header{max-width:1240px;margin:0 auto}
 #view-tools #check .sc p{font-size:13px!important;line-height:1.35!important;margin:5px 0 8px!important}
 #view-tools #check .sc .open{font-size:12px!important}
 .nav-links{display:flex;align-items:center;gap:16px}
-.nav-menu-toggle{display:none;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #315c39;border-radius:12px;background:#0b1c0f;color:#dff9e4;font:700 13px inherit}
+.nav-menu-toggle{display:none;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #315c39;border-radius:12px;background:#0b1c0f;color:#dff9e4;font-family:inherit;font-size:13px;font-weight:700}
 .nav-menu-toggle svg{width:16px;height:16px}
 .site-footer{margin-top:20px;border-top:1px solid rgba(140,255,159,.14);padding:18px 0 26px;color:#91ad97;font-size:12px;line-height:1.5}
 .site-footer .wrap{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;align-items:center}
@@ -1025,7 +1018,7 @@ const SUPABASE_URL="https://abwhnnjjcwqjrqlufhpm.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_u7NqATZQH2ZEzQZ-DGUSBg_aqnChDCL";
 let sb=null;
 let currentUser=null;
-let cloudHistory=null;
+
 if(window.supabase && window.supabase.createClient){
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
@@ -1040,28 +1033,6 @@ async function ensureProfile(user){
   id:user.id,display_name:displayName,avatar_url:avatarUrl,updated_at:new Date().toISOString()
  },{onConflict:"id"});
  if(error)console.warn("ScamShield profile sync failed:",error.message);
-}
-function mapCloudScan(row){
- return {id:row.id,date:row.created_at,scanner:row.scanner,title:row.title,
-  level:row.risk_level,score:row.risk_score,indicator:row.indicator||"",signals:row.signal_count||0};
-}
-async function loadCloudHistory(){
- if(!sb||!currentUser){cloudHistory=null;renderVault();renderDNA();return}
- const {data,error}=await sb.from("scan_history")
-  .select("id,scanner,title,risk_level,risk_score,indicator,signal_count,created_at")
-  .eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(60);
- if(error){console.warn("Cloud scan history could not load:",error.message);return}
- cloudHistory=(data||[]).map(mapCloudScan);
- renderVault();renderDNA();
-}
-async function saveCloudScan(item){
- if(!sb||!currentUser)return;
- const {error}=await sb.from("scan_history").insert({
-  user_id:currentUser.id,scanner:item.scanner,title:item.title,risk_level:item.level,
-  risk_score:item.score,indicator:item.indicator||null,signal_count:item.signals
- });
- if(error){console.warn("Cloud scan summary could not be saved:",error.message);return}
- await loadCloudHistory();
 }
 // Always return OAuth users to the deployed GitHub Pages app.
  // This prevents localhost:3000 from being used as the callback when testing locally.
@@ -1086,13 +1057,13 @@ function showUser(session){
  document.getElementById("authBtns").hidden=!!u;
  document.getElementById("userBox").hidden=!u;
  if(u){
-  cloudHistory=[];
+  
   document.getElementById("userName").textContent=(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email||"";
   if(dlg.open)dlg.close();
-  setTimeout(()=>{ensureProfile(u).then(loadCloudHistory).catch(e=>console.warn("ScamShield account sync failed:",e))},0);
+  setTimeout(()=>{ensureProfile(u).catch(e=>console.warn("ScamShield account sync failed:",e))},0);
  }else{
-  cloudHistory=null;
-  renderVault();renderDNA();
+  
+  
  }
 }
 document.getElementById("continueGuest").addEventListener("click",()=>{
@@ -1180,35 +1151,6 @@ function analyzeEmail(from,body){
 /*PURE_END*/
 const $=id=>document.getElementById(id);
 const resBox=$("result");
-const HISTORY_KEY="scamshield_scan_history_v1";
-let currentIndicator="";
-function getHistory(){try{const v=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
-function putHistory(v){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(v.slice(0,60)))}catch(e){console.warn("Local history unavailable",e)}}
-function extractIndicator(text){
- const m=String(text||"").match(/(?:https?:\/\/|www\.)[^\s<>"']+/i);
- if(!m)return "";
- try{const u=new URL(/^https?:\/\//i.test(m[0])?m[0]:"https://"+m[0]);return u.hostname.toLowerCase().replace(/^www\./,"")}catch(e){return ""}
-}
-function scannerLabel(){return ({url:"URL",message:"Message",email:"Email",screenshot:"Screenshot",qr:"QR code",file:"File / media"})[location.hash.slice(1)]||"Scan"}
-function visibleHistory(){return currentUser?(Array.isArray(cloudHistory)?cloudHistory:[]):getHistory()}
-function saveScanSummary(o){
- const score=typeof o.score==="number"?Math.max(0,Math.min(100,o.score)):null;
- const item={id:(Date.now()+Math.random()).toString(36),date:new Date().toISOString(),scanner:scannerLabel(),title:o.title||TITLE[o.lv||level(score||0)],level:o.lv||level(score||0),score,indicator:currentIndicator||"",signals:(o.reasons||[]).filter(x=>!/^Text we read:|^The QR code contains:/i.test(x)).length};
- if(currentUser&&sb){void saveCloudScan(item);}
- else{const h=getHistory();h.unshift(item);putHistory(h);}
- renderVault();renderDNA();
-}
-function renderVault(){
- const host=$("vaultList");if(!host)return;host.replaceChildren();const h=visibleHistory();
- if(!h.length){host.append(el("p","fine","No scans saved yet. Complete a scan to see its summary here."));return}
- h.forEach(x=>{const d=el("div","workspace-item");const top=el("strong",null,x.title);const meta=el("p","fine",new Date(x.date).toLocaleString()+" · "+x.scanner+" scanner · "+(x.score==null?"No score":x.score+"/100 risk score")+(x.indicator?" · "+x.indicator:""));d.append(top,meta);host.append(d)})
-}
-function renderDNA(){
- const host=$("dnaResults");if(!host)return;host.replaceChildren();const h=visibleHistory().filter(x=>x.indicator);const groups={};h.forEach(x=>(groups[x.indicator]??=[]).push(x));const entries=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);
- if(!entries.length){host.append(el("p","fine","No matching domains or file fingerprints have been collected yet. Scan a link, message, email or QR code first."));return}
- entries.forEach(([key,items])=>{const d=el("div","workspace-item");const title=el("strong",null,key);const meta=el("p","fine",items.length+" saved observation"+(items.length===1?"":"s")+" · "+items.map(x=>x.scanner).join(", "));const status=el("p","fine",items.length>1?"Repeated indicator in your local scan history — review these events together.":"Seen once in your local history — no repeated connection established.");d.append(title,meta,status);host.append(d)})
-}
-function exportHistory(){const data={product:"ScamShield",exportedAt:new Date().toISOString(),notice:"Scan summaries only. Original message/file contents are not included.",scans:visibleHistory()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=el("a");a.href=url;a.download="scamshield-scan-history.json";a.click();URL.revokeObjectURL(url)}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const ADV={safe:"We found no warning signs. Still, only go ahead if you were expecting it.",care:"Some things look wrong. Do not enter details or pay. Ask someone you trust first.",bad:"Do not tap, reply or pay. Delete it. If you already did, see “I think I’ve been scammed” below."};
 const TITLE={safe:"Looks safe",care:"Be careful",bad:"Likely a scam"};
@@ -1216,7 +1158,7 @@ function list(items){const ul=el("ul");items.forEach(t=>ul.append(el("li",null,t
 function show(o){
  finishScanProgress();
  const lv=o.lv||level(o.score||0);
- if(!o.skipHistory && ["#url","#message","#email","#screenshot","#qr","#file"].includes(location.hash))saveScanSummary({...o,lv});
+
  const box=el("div","res "+lv);
  const h=el("h3");h.append(el("span","dot"),document.createTextNode(o.title||TITLE[lv]));box.append(h);
  if(typeof o.score==="number"){
@@ -1466,7 +1408,6 @@ async function checkFile(f){
  if(f.size<=100*1048576&&window.crypto&&crypto.subtle){
   const h=await crypto.subtle.digest("SHA-256",await f.arrayBuffer());
   const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  currentIndicator="SHA-256 "+hex;
   o.reasons.push("SHA-256 fingerprint calculated for this file.");
   o.links.push(["Look this file up on VirusTotal","https://www.virustotal.com/gui/file/"+hex]);
   o.note+=" The link below checks it against many antivirus tools (it only knows files others have already uploaded).";
@@ -1476,7 +1417,6 @@ async function checkFile(f){
 
 /* Media */
 async function checkMedia(f){
- currentIndicator="";
  const o={lv:"care",title:"Needs a human check",reasons:[],links:[],
   advice:"We cannot prove if this is real or fake. Look closely, and confirm with the sender by calling them on their usual number.",
   tips:["Faces: look at the eyes, teeth, ears and hands. Odd blinking or blur around the face are warning signs.",
@@ -1513,7 +1453,6 @@ async function checkShot(f){
   const r=await Tesseract.recognize(f,"eng",{logger:m=>{if(m.status==="recognizing text")st.textContent="Reading text… "+Math.round(m.progress*100)+"%"}});
   st.textContent="";
   const text=(r.data.text||"").trim();
-  currentIndicator=extractIndicator(text);
   if(text.length<10)return {lv:"care",title:"Could not read the text",advice:"Try a clearer, closer screenshot, or paste the words into the Message Scanner.",note:"The reader works best with English text."};
   const a=analyzeMessage(text);
   a.reasons.unshift("Text we read: "+text.replace(/\s+/g," ").slice(0,160)+(text.length>160?"…":""));
@@ -1569,14 +1508,11 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=async()=>{
  try{
   updateScanProgress("local","Running local safety checks","Checking the input for common warning signs…");
   if(k==="link"){
-   const v=$("in-link").value.trim();
-   currentIndicator=extractIndicator(v);const a=analyzeUrl(v);a.empty="No warning signs matched the rules in this link.";a.note="Local link checks do not open the website, follow redirects or query a live phishing database.";await runGeminiScan(a,"url",{content:"URL to review: "+v});
+   const v=$("in-link").value.trim();const a=analyzeUrl(v);a.empty="No warning signs matched the rules in this link.";a.note="Local link checks do not open the website, follow redirects or query a live phishing database.";await runGeminiScan(a,"url",{content:"URL to review: "+v});
   }else if(k==="message"){
-   const v=$("in-message").value.trim();
-   currentIndicator=extractIndicator(v);const a=analyzeMessage(v);a.empty="No warning signs matched the rules in this message.";a.note="Verify unexpected requests through a trusted channel.";await runGeminiScan(a,"message",{content:v});
+   const v=$("in-message").value.trim();const a=analyzeMessage(v);a.empty="No warning signs matched the rules in this message.";a.note="Verify unexpected requests through a trusted channel.";await runGeminiScan(a,"message",{content:v});
   }else if(k==="email"){
-   const body=$("in-email").value.trim(),from=$("in-from").value.trim();
-   currentIndicator=extractIndicator((from||"")+" "+body);const a=analyzeEmail(from,body);a.empty="No warning signs matched the rules in this email.";a.note="The sender's identity and email headers are not independently verified. Do not open unexpected attachments.";await runGeminiScan(a,"email",{content:"From: "+from+"\nEmail body:\n"+body});
+   const body=$("in-email").value.trim(),from=$("in-from").value.trim();const a=analyzeEmail(from,body);a.empty="No warning signs matched the rules in this email.";a.note="The sender's identity and email headers are not independently verified. Do not open unexpected attachments.";await runGeminiScan(a,"email",{content:"From: "+from+"\nEmail body:\n"+body});
   }else if(k==="shot"){
    const f=selectedFile;
    updateScanProgress("local","Reading screenshot with OCR","Extracting text from the screenshot before the safety review…");
@@ -1587,12 +1523,10 @@ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=async()=>{
    const f=selectedFile;
    updateScanProgress("local","Reading the QR code","Decoding the QR image without opening its destination…");
    const data=await readQR(f);
-   if(!data){show({lv:"care",title:"No QR code found",advice:"Try a clearer, closer photo of just the QR code."});return}
-   currentIndicator=extractIndicator(data);await runGeminiScan(checkQRText(data),"qr",{content:"Decoded QR content: "+data,file:f},f);
+   if(!data){show({lv:"care",title:"No QR code found",advice:"Try a clearer, closer photo of just the QR code."});return}await runGeminiScan(checkQRText(data),"qr",{content:"Decoded QR content: "+data,file:f},f);
   }else{
    const f=selectedFile;
    updateScanProgress("local","Inspecting your file","Checking file details and preparing its preview…");
-   currentIndicator="";
    const a=/^(image|video|audio)\//.test(f.type)?await checkMedia(f):await checkFile(f);
    const meta="File name: "+f.name+"\nMIME type: "+(f.type||"unknown")+"\nSize: "+f.size+" bytes.";
    await runGeminiScan(a,"file",{content:meta,file:f},f);
@@ -1675,7 +1609,7 @@ document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{
 document.querySelector('[data-w="money"]').click();
 
 $("submitQuiz").addEventListener("click",()=>{let score=0,answered=0;["q1","q2","q3"].forEach(q=>{const v=document.querySelector('input[name="'+q+'"]:checked');if(v){answered++;score+=Number(v.value)}});$("quizResult").textContent=answered<3?"Answer all 3 questions to see your score.":"You scored "+score+"/3. "+(score===3?"Excellent — you chose the safer action each time.":"Review the safety rules above and try again.")});
-renderVault();renderDNA();
+
 route();
 </script>
 
