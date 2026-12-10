@@ -42,6 +42,8 @@ hackathonnew/
 ├── README.md                      # Project overview and setup guide
 ├── CONTRIBUTING.md                # Contribution and code organisation guide
 ├── .gitignore                     # Local-only files and secrets to exclude
+├── .github/workflows/
+│   └── validate.yml               # Automated JavaScript and static-site checks
 │
 ├── assets/
 │   ├── css/
@@ -102,14 +104,14 @@ For a new Supabase project:
 
 1. Enable Google as an Auth provider and configure the OAuth credentials.
 2. Add the deployed website URL and any development URL to the Supabase Auth redirect allow-list.
-3. Apply the profile migration in `supabase/migrations/` using the Supabase SQL editor or Supabase CLI.
+3. Apply the SQL migrations in `supabase/migrations/` in timestamp order using the Supabase SQL editor or Supabase CLI.
 4. Deploy the `scamshield-gemini` Edge Function and enable JWT verification.
 5. Store `GEMINI_API_KEY` in Supabase Function Secrets, not in this repository.
 6. Configure the Edge Function CORS allow-list for the website origin.
 
 See [supabase/README.md](supabase/README.md) for details.
 
-**Backend boundary:** the Edge Function source is hosted in Supabase and is not included in this frontend repository. The migration in this repository documents and provisions the profile table used by the current frontend. Existing legacy database tables are not modified by this migration.
+**Backend boundary:** the Edge Function source is hosted in Supabase and is not included in this frontend repository. The profile migration bootstraps the table used by the current frontend. The later hardening and performance migrations adjust privileges, reviewer policies and indexes; they do not delete or rewrite legacy table records. The connected project also has older migration-history entries that are not a complete part of this frontend repository.
 
 ## Deploy with GitHub Pages
 
